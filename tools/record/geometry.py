@@ -5,8 +5,11 @@ All three are recorded from black boxes, never from a library under test:
 * `bounds`: the outline HarfBuzz draws (the same commands the `outlines` cases hold) is fed to fontTools'
   `BoundsPen` (the curves' exact extents) and `ControlBoundsPen` (every point). The control box is also
   checked against the glyph extents HarfBuzz itself reports (whole units, so to within one unit).
-* `kerning`: HarfBuzz shapes the two characters of a pair with `kern` on and with `kern` off; the left glyph's
-  advance differs by the pair adjustment. The recorder checks that shaping gave exactly the two glyphs asked.
+* `kerning`: the pair adjustment the font defines. For a font with a GPOS `kern` feature, HarfBuzz shapes the two
+  characters of a pair with `kern` on and with `kern` off, and the left glyph's advance differs by the pair value
+  (the recorder checks that shaping gave exactly the two glyphs asked). For a font whose only kerning is the legacy
+  `kern` table, the value is read from that table with fontTools, because shaping splits a legacy value between
+  the two glyphs; HarfBuzz's on-minus-off figure is then checked to be a share of it (the left half, rounded down).
 * `transform`: arithmetic over the recorded outline: `(x, y)` goes to `(a*x + c*y + e, b*x + d*y + f)`. The
   transforms use factors that are exact in binary floating point, so a library holding 32-bit floats agrees to
   the thousandth the judge compares.
@@ -15,9 +18,11 @@ All three are recorded from black boxes, never from a library under test:
 from __future__ import annotations
 
 import hashlib
+import io
 
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen, ControlBoundsPen
+from fontTools.ttLib import TTFont
 
 from record.variable import draw
 
@@ -155,6 +160,9 @@ def build(font_files, FONTS, tool_versions, case_json, spread, Face, outline_com
                     if loc:
                         f.set_variations(loc)
                     pairs, exp, nonzero = [], {}, 0
+                    tt = TTFont(io.BytesIO(data), fontNumber=index)
+                    legacy_only = "kern" in tt and not _gpos_has_kern(tt)
+                    names = tt.getGlyphOrder()
                     for p in PAIRS:
                         if ord(p[0]) not in cm or ord(p[1]) not in cm:
                             continue
@@ -164,6 +172,12 @@ def build(font_files, FONTS, tool_versions, case_json, spread, Face, outline_com
                         if on is None or on[0] != (gl, gr) or off[0] != (gl, gr):
                             continue  # the pair substitutes (ligature, contextual form): not a kerning question
                         k = on[1] - off[1]
+                        if legacy_only:
+                            # The font's own pair value; shaping gave a share of it.
+                            v = sum(t.kernTable.get((names[gl], names[gr]), 0) for t in tt["kern"].kernTables
+                                    if getattr(t, "coverage", 0) & 1 and hasattr(t, "kernTable"))
+                            assert k == v // 2 or k == 0 and v == 0, (path.name, p, k, v)
+                            k = v
                         pairs.append([gl, gr])
                         exp[f"{gl},{gr}"] = k
                         nonzero += k != 0
@@ -175,9 +189,15 @@ def build(font_files, FONTS, tool_versions, case_json, spread, Face, outline_com
                     files[f"{key}/kerning{suffix}/case.json"] = case_json(
                         f"own:parse/{key}/kerning{suffix}", "harfbuzz", [SPEC["gpos"], SPEC["kern"]], {
                             "type": "parse", "fonts": fonts, "args": args},
-                        {"kerning": exp}, dict(prov, note="advance of the left glyph, kern on minus kern off"),
+                        {"kerning": exp}, dict(prov, note="the font's pair value: GPOS kern x-advance of the first glyph (kern on minus kern off), or the legacy kern table value"),
                         requires=["parse-kerning"])
     return files
+
+
+def _gpos_has_kern(tt) -> bool:
+    if "GPOS" not in tt or tt["GPOS"].table.FeatureList is None:
+        return False
+    return any(r.FeatureTag == "kern" for r in tt["GPOS"].table.FeatureList.FeatureRecord)
 
 
 def _adv0(font, pair, features):

@@ -32,7 +32,7 @@ map applied to every point of every outline the `outlines` query answers: the po
 | `glyphs` | list of glyph ids | each glyph's `advance` and `lsb` (at an instance, only for TrueType outlines: see `glyphs`) |
 | `advances` | list of glyph ids | each glyph's advance width alone, at the requested instance |
 | `outlines` | list of glyph ids | each glyph's outline commands, at the requested instance |
-| `kerning` | list of `[left, right]` glyph id pairs (capability `parse-kerning`) | for each pair the adjustment of the left glyph's advance, keyed `"left,right"` |
+| `kerning` | list of `[left, right]` glyph id pairs (capability `parse-kerning`) | for each pair the pair adjustment the font defines (see `kerning` below), keyed `"left,right"` |
 | `bounds` | list of glyph ids (capability `parse-bounds`) | each glyph's `tight` and `control` box |
 | `axes` | `true` | the font's variation axes and named instances, or empty lists for a font that has none |
 | `instance_names` | `true` | each named instance's name and PostScript name |
@@ -185,12 +185,13 @@ does not list. A table of length 0 that the directory lists is `{"length": 0, "s
 
 ### `kerning`
 
-The pair adjustment the font gives two adjacent glyphs, in font units (at the requested instance), as `shape` applies
-it to those two glyphs set left to right in the Latin script with the default features: the left glyph's advance
-with kerning on minus with kerning off. Negative tightens. The font's `kern` (GPOS) feature or, for a font
-without one, its legacy `kern` table is the source; a pair the font does not adjust is `0`. Cases ask pairs of glyphs
-of ordinary letters, whose characters do not ligate or substitute, so that the answer does not depend on
-substitution. The adjustment is an integer.
+The pair adjustment the font defines for two adjacent glyphs, in font units (at the requested instance): the x-advance
+adjustment of the first glyph in the pair positioning of the GPOS `kern` feature (Latin script, default language) or,
+for a font with no GPOS `kern` feature, the pair's value in its legacy `kern` table (format 0, summed over horizontal
+subtables). Negative tightens. A pair the font does not adjust is `0`. The answer is what the font says, not what
+shaping does with it: shaping a font whose only kerning is the legacy table splits the value between the two glyphs
+(the left glyph's advance changes by half of it), and that split is not the answer. Cases ask pairs of glyphs of
+ordinary letters, whose characters do not ligate or substitute. The adjustment is an integer.
 
 ```json
 {"kerning": {"36,57": -88, "36,36": 0}}

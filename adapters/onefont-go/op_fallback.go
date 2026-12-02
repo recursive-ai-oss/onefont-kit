@@ -1,6 +1,8 @@
 package main
 
 import (
+	"errors"
+
 	"recursiveai.org/go/onefont"
 )
 
@@ -73,6 +75,9 @@ func opFallback(req *request) ([]byte, error) {
 	n := 0
 	for sr, err := range chain.ShapeRuns(onefont.NewShaper(), string(text), opts...) {
 		if err != nil {
+			if errors.Is(err, onefont.ErrLimit) {
+				return nil, err
+			}
 			return nil, &opError{"other", err.Error()}
 		}
 		if n > 0 {
