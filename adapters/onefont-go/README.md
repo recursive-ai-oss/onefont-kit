@@ -21,10 +21,10 @@ unsupported, never as a failure.
 |---|---|---|
 | `op_parse.go` | `parse` | `Parse`, face tables, names, metrics, `cmap`, advances, outlines (with `args.transform`), kerning, bounds, variation axes, named instances and instance values, style, table digests |
 | `op_shape.go` | `shape` | `Shaper.Shape` and `Shaper.ShapeRuns`, with script, language, features, variations, forced and inferred script, runs and glyph origins |
-| `op_bidi.go` | `bidi` | `ResolveBidi`: levels and visual order |
+| `op_bidi.go` | `bidi` | `Bidi.Resolve`: levels and visual order |
 | `op_segment.go` | `segment` | `Segmenter` line, grapheme, word and sentence breaks, mandatory breaks and next-break queries |
 | `op_property.go` | `property` | `JoiningTypeOf`, `IsEastAsianWide`, `IsSyllableScript` |
-| `op_fallback.go` | `fallback` | `FallbackChain` runs, and shaped runs |
+| `op_fallback.go` | `fallback` | `FallbackChain.AppendRuns` and `FallbackChain.ShapeRuns` |
 
 The adapter declares the extra capabilities its operations carry (`parse-kerning`, `parse-bounds`,
 `parse-transform`, `shape-forced-script`, `shape-inferred-script`, `shape-origins`, `shape-runs` and `fallback-shape`). It reads WOFF2 as unsupported: the

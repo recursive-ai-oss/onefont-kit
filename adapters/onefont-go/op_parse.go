@@ -73,13 +73,12 @@ func opParse(req *request) ([]byte, error) {
 
 	var vars []onefont.Variation
 	for tag, v := range args.Variations {
-		vars = append(vars, onefont.Variation{Tag: onefont.MakeTag(tag), Value: v})
+		vars = append(vars, onefont.Variation{Tag: onefont.MakeTag(tag), Value: float32(v)})
 	}
 	var inst *onefont.Instance
 	if args.Instance != nil {
-		var ok bool
-		inst, ok, err = face.InstanceNamed(*args.Instance)
-		if err == nil && !ok {
+		inst, err = face.InstanceNamed(*args.Instance)
+		if errors.Is(err, onefont.ErrNotFound) {
 			return nil, unsupported("no instance named " + *args.Instance)
 		}
 	} else {
@@ -137,13 +136,13 @@ func opParse(req *request) ([]byte, error) {
 				continue
 			}
 			vals := map[string]int{
-				"units_per_em": m.UnitsPerEm, "glyph_count": m.NumGlyphs,
-				"ascender": m.Ascender, "descender": m.Descender, "line_gap": m.LineGap,
+				"units_per_em": int(m.UnitsPerEm), "glyph_count": m.NumGlyphs,
+				"ascender": int(m.Ascender), "descender": int(m.Descender), "line_gap": int(m.LineGap),
 				"weight":             m.Weight,
-				"underline_position": m.UnderlinePosition, "underline_thickness": m.UnderlineThickness,
-				"strikeout_position": m.StrikeoutPosition, "strikeout_size": m.StrikeoutSize,
-				"x_height": m.XHeight, "cap_height": m.CapHeight,
-				"subscript_y_offset": m.SubscriptYOffset, "superscript_y_offset": m.SuperscriptYOffset,
+				"underline_position": int(m.UnderlinePosition), "underline_thickness": int(m.UnderlineThickness),
+				"strikeout_position": int(m.StrikeoutPosition), "strikeout_size": int(m.StrikeoutSize),
+				"x_height": int(m.XHeight), "cap_height": int(m.CapHeight),
+				"subscript_y_offset": int(m.SubscriptYOffset), "superscript_y_offset": int(m.SuperscriptYOffset),
 			}
 			v, ok := vals[name]
 			if !ok {
@@ -204,9 +203,9 @@ func opParse(req *request) ([]byte, error) {
 			w.key(strconv.Itoa(g))
 			adv, lsb := inst.HMetrics(onefont.GlyphID(g))
 			w.raw(`{"advance":`)
-			w.int(adv)
+			w.int(int(adv))
 			w.raw(`,"lsb":`)
-			w.int(lsb)
+			w.int(int(lsb))
 			w.raw("}")
 		}
 		w.raw("}")
@@ -219,7 +218,7 @@ func opParse(req *request) ([]byte, error) {
 				w.raw(",")
 			}
 			w.key(strconv.Itoa(g))
-			w.int(inst.Advance(onefont.GlyphID(g)))
+			w.int(int(inst.Advance(onefont.GlyphID(g))))
 		}
 		w.raw("}")
 	}
@@ -235,11 +234,11 @@ func opParse(req *request) ([]byte, error) {
 			w.raw(`,"name":`)
 			w.str(a.Name)
 			w.raw(`,"min":`)
-			w.num(a.Min)
+			w.num(float64(a.Min))
 			w.raw(`,"default":`)
-			w.num(a.Default)
+			w.num(float64(a.Default))
 			w.raw(`,"max":`)
-			w.num(a.Max)
+			w.num(float64(a.Max))
 			w.raw(`,"hidden":`)
 			w.bool(a.Hidden)
 			w.raw("}")
@@ -258,7 +257,7 @@ func opParse(req *request) ([]byte, error) {
 					w.raw(",")
 				}
 				w.key(axes[j].Tag.String())
-				w.num(c)
+				w.num(float64(c))
 			}
 			w.raw("}}")
 		}
@@ -286,13 +285,13 @@ func opParse(req *request) ([]byte, error) {
 				}
 				letter, n := "Z", 0
 				switch s.Kind {
-				case onefont.SegMove:
+				case onefont.PathMove:
 					letter, n = "M", 1
-				case onefont.SegLine:
+				case onefont.PathLine:
 					letter, n = "L", 1
-				case onefont.SegQuad:
+				case onefont.PathQuad:
 					letter, n = "Q", 2
-				case onefont.SegCubic:
+				case onefont.PathCubic:
 					letter, n = "C", 3
 				}
 				w.raw(`["` + letter + `"`)
@@ -316,7 +315,7 @@ func opParse(req *request) ([]byte, error) {
 				w.raw(",")
 			}
 			w.key(strconv.Itoa(p[0]) + "," + strconv.Itoa(p[1]))
-			w.int(inst.Kerning(onefont.GlyphID(p[0]), onefont.GlyphID(p[1])))
+			w.int(int(inst.Kerning(onefont.GlyphID(p[0]), onefont.GlyphID(p[1]))))
 		}
 		w.raw("}")
 	}
@@ -367,7 +366,7 @@ func opParse(req *request) ([]byte, error) {
 				w.raw(",")
 			}
 			w.key(v.Tag.String())
-			w.num(v.Value)
+			w.num(float64(v.Value))
 		}
 		w.raw("}")
 	}

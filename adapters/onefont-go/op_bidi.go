@@ -16,34 +16,31 @@ func opBidi(req *request) ([]byte, error) {
 	if err := req.decodeArgs(&args); err != nil {
 		return nil, err
 	}
-	var dir onefont.BidiDirection
+	var dir onefont.Direction
 	switch args.Direction {
 	case "auto", "":
-		dir = onefont.BidiAuto
+		dir = onefont.DirectionAuto
 	case "ltr":
-		dir = onefont.BidiLTR
+		dir = onefont.DirectionLTR
 	case "rtl":
-		dir = onefont.BidiRTL
+		dir = onefont.DirectionRTL
 	default:
 		return nil, unsupported("direction " + args.Direction)
 	}
 
 	cps := req.codePoints()
-	var b onefont.Bidi
 	if hasSurrogate(cps) {
-		// A Go string cannot hold a surrogate code point; the rune form can.
-		runeText := make([]rune, len(cps))
-		for i, c := range cps {
-			runeText[i] = rune(c)
-		}
-		b.ResolveRunes(runeText, dir)
-	} else {
-		text, _ := utf8Text(cps)
-		b.ResolveString(string(text), dir)
+		// The library takes UTF-8 and offsets in bytes; a Go string cannot hold a
+		// surrogate code point.
+		return nil, unsupported("surrogate code points are not valid UTF-8")
 	}
-	if b.Len() != len(cps) {
-		return nil, &opError{"other", "the library saw " + strconv.Itoa(b.Len()) + " code points, not " + strconv.Itoa(len(cps))}
+	var b onefont.Bidi
+	text, offsets := utf8Text(cps)
+	b.Resolve(string(text), dir)
+	if b.NumRunes() != len(cps) {
+		return nil, &opError{"other", "the library saw " + strconv.Itoa(b.NumRunes()) + " code points, not " + strconv.Itoa(len(cps))}
 	}
+	at := byteToCodePoint(offsets)
 
 	var w jw
 	w.key("paragraph_level")
@@ -64,11 +61,12 @@ func opBidi(req *request) ([]byte, error) {
 	w.raw(`],`)
 	w.key("order")
 	w.raw(`[`)
-	for i, v := range b.VisualOrder(nil, 0, b.Len()) {
+	// The library gives the byte offset of each character; the answer counts code points.
+	for i, v := range b.VisualOrder(nil, 0, len(text)) {
 		if i > 0 {
 			w.raw(`,`)
 		}
-		w.int(v)
+		w.int(at[v])
 	}
 	w.raw(`]`)
 	return w.b, nil
