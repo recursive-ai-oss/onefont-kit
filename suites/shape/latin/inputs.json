@@ -1,0 +1,934 @@
+{
+ "font": {
+  "path": "NotoSans-Shaping-Subset.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "tags": [],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/kern",
+  "https://harfbuzz.github.io/harfbuzz/en/shaping-and-shape-plans.html"
+ ],
+ "cases": [
+  {
+   "name": "liga-fi",
+   "text": "fi",
+   "tags": [
+    "liga"
+   ],
+   "refs": [
+    "https://learn.microsoft.com/typography/opentype/spec/gsub#lookuptype-4-ligature-substitution"
+   ]
+  },
+  {
+   "name": "liga-fl",
+   "text": "fl"
+  },
+  {
+   "name": "liga-ffi",
+   "text": "ffi"
+  },
+  {
+   "name": "liga-ffl",
+   "text": "ffl"
+  },
+  {
+   "name": "liga-ff",
+   "text": "ff"
+  },
+  {
+   "name": "liga-words",
+   "text": "fi fl ffi ffl ff office fluffy affix",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs"
+  },
+  {
+   "name": "liga-off",
+   "text": "fi fl ffi office",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "liga",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "liga-precomposed",
+   "text": "\ufb01 \ufb02 \ufb00 \ufb03 \ufb04",
+   "note": "U+FB01.. are in the font as characters"
+  },
+  {
+   "name": "liga-across-space",
+   "text": "f i"
+  },
+  {
+   "name": "liga-then-mark",
+   "text": "fi\u0301 f\u0301i ffi\u0302 \u0301fi",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "marks",
+    "liga"
+   ]
+  },
+  {
+   "name": "kern-pairs",
+   "text": "AVATAR To Wa Ty r. P,",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "kern",
+    "gpos"
+   ],
+   "refs": [
+    "https://learn.microsoft.com/typography/opentype/spec/gpos#lookuptype-2-pair-adjustment-positioning-subtable"
+   ]
+  },
+  {
+   "name": "kern-pairs-off",
+   "text": "AVATAR To Wa Ty r. P,",
+   "features": [
+    "-kern"
+   ],
+   "tags": [
+    "kern",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "kern-value-zero",
+   "text": "AVATAR To",
+   "features": [
+    "kern=0"
+   ],
+   "tags": [
+    "kern",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "kern-explicit-on",
+   "text": "AVATAR To",
+   "features": [
+    "+kern"
+   ]
+  },
+  {
+   "name": "text-sentence",
+   "text": "Hello, World! 0123456789 + 1/2",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs"
+  },
+  {
+   "name": "empty",
+   "text": ""
+  },
+  {
+   "name": "single-a",
+   "text": "a"
+  },
+  {
+   "name": "space-only",
+   "text": " "
+  },
+  {
+   "name": "nbsp-and-spaces",
+   "text": "a\u00a0b  c"
+  },
+  {
+   "name": "missing-glyph",
+   "text": "a\u4e00b",
+   "note": "U+4E00 is not in the font: glyph 0"
+  },
+  {
+   "name": "missing-astral",
+   "text": "a\ud83d\ude00b"
+  },
+  {
+   "name": "marks-acute-diaeresis",
+   "text": "e\u0301 a\u0308 o\u0302\u0301 e\u0323\u0301 A\u030a n\u0303 i\u0307\u0301 y\u0308 E\u0304\u0301",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "marks",
+    "mark"
+   ]
+  },
+  {
+   "name": "marks-misc",
+   "text": "a\u0328 O\u0328\u0304 u\u031b o\u031b\u0301 l\u00b7 L\u00b7 s\u0326 T\u0326",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-single-base",
+   "text": "e\u0301",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-two-on-base",
+   "text": "o\u0302\u0301",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-mark-first",
+   "text": "\u0301e",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-precomposed",
+   "text": "\u00e9\u00e8\u00f1\u00fc\u00c5",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-no-gpos",
+   "text": "e\u0301 a\u0308",
+   "features": [
+    "-mark",
+    "-mkmk",
+    "-ccmp"
+   ],
+   "tags": [
+    "marks",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "marks-stack-three",
+   "text": "a\u0300\u0301\u0302",
+   "tags": [
+    "marks",
+    "mkmk"
+   ]
+  },
+  {
+   "name": "marks-on-capital",
+   "text": "E\u0304\u0301 A\u030a",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "greek-marks",
+   "text": "\u03b1\u0301 \u03b9\u0308\u0301 \u03b5\u0300 \u03c5\u0308\u0301 \u03bf\u0313 \u0391\u0301",
+   "script": "Grek",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "greek",
+    "marks"
+   ]
+  },
+  {
+   "name": "greek-stacked-marks",
+   "text": "\u03b1\u0306\u0313\u0301 \u03b9\u0304\u0314\u0300 \u03ac\u03ad \u0391\u0399\u03a9",
+   "script": "Grek",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "greek",
+    "marks"
+   ]
+  },
+  {
+   "name": "greek-text",
+   "text": "\u0391\u03bb\u03c6\u03ac\u03b2\u03b7\u03c4\u03bf \u03b5\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03cc \u03ba\u03cc\u03c3\u03bc\u03b5",
+   "script": "Grek",
+   "tags": [
+    "greek"
+   ]
+  },
+  {
+   "name": "greek-final-sigma",
+   "text": "\u03c3\u03bf\u03c6\u03cc\u03c2 \u03a3\u03a9\u03a6\u039f\u03a3",
+   "script": "Grek",
+   "tags": [
+    "greek"
+   ]
+  },
+  {
+   "name": "cyrillic-marks",
+   "text": "\u0438\u0306 \u0430\u0301 \u0435\u0308 \u044b\u0301 \u0423\u0306 \u0430\u0306\u0301 \u044e\u0308",
+   "script": "Cyrl",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "cyrillic",
+    "marks"
+   ]
+  },
+  {
+   "name": "cyrillic-text",
+   "text": "\u041f\u0440\u0438\u0432\u0435\u0442, \u043c\u0438\u0440! \u0411\u0431 \u0413\u0433 \u0414\u0434 \u041f\u043f \u0422\u0442",
+   "script": "Cyrl",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "cyrillic"
+   ]
+  },
+  {
+   "name": "cyrillic-locl-sr",
+   "text": "\u0431 \u0433 \u0434 \u043f \u0442 \u0431\u0430\u0431\u0430",
+   "script": "Cyrl",
+   "language": "sr",
+   "tags": [
+    "cyrillic",
+    "locl"
+   ],
+   "refs": [
+    "https://learn.microsoft.com/typography/opentype/spec/gsub#lookuptype-1-single-substitution",
+    "https://learn.microsoft.com/typography/opentype/spec/languagetags"
+   ]
+  },
+  {
+   "name": "cyrillic-locl-mk",
+   "text": "\u0431 \u0433 \u0434 \u043f \u0442 \u0431\u0430\u0431\u0430",
+   "script": "Cyrl",
+   "language": "mk",
+   "tags": [
+    "cyrillic",
+    "locl"
+   ]
+  },
+  {
+   "name": "cyrillic-locl-bg-default",
+   "text": "\u0431 \u0433 \u0434 \u043f \u0442",
+   "script": "Cyrl",
+   "language": "bg",
+   "tags": [
+    "cyrillic",
+    "locl"
+   ],
+   "note": "the font has no Bulgarian language system: the default is used"
+  },
+  {
+   "name": "mixed-scripts-one-run",
+   "text": "Hello \u03ba\u03cc\u03c3\u03bc\u03b5 \u043c\u0438\u0440 fi",
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs"
+  },
+  {
+   "name": "locl-ro",
+   "text": "\u015f \u0219 \u0163 \u021b S\u0326 s\u0326",
+   "language": "ro",
+   "tags": [
+    "locl"
+   ],
+   "note": "Romanian comma-below forms"
+  },
+  {
+   "name": "locl-ro-default",
+   "text": "\u015f \u0219 \u0163 \u021b S\u0326 s\u0326",
+   "tags": [
+    "locl"
+   ]
+  },
+  {
+   "name": "locl-ca",
+   "text": "l\u00b7l L\u00b7L \u0140 \u013f",
+   "language": "ca",
+   "tags": [
+    "locl"
+   ]
+  },
+  {
+   "name": "locl-tr",
+   "text": "I i \u0130 \u0131 fi",
+   "language": "tr",
+   "tags": [
+    "locl"
+   ]
+  },
+  {
+   "name": "locl-mol",
+   "text": "\u015f \u0219 \u0163",
+   "language": "mo",
+   "tags": [
+    "locl"
+   ]
+  },
+  {
+   "name": "locl-unknown-language",
+   "text": "fi \u015f",
+   "language": "xx",
+   "tags": [
+    "locl"
+   ]
+  },
+  {
+   "name": "feat-smcp",
+   "text": "Small Caps 123",
+   "features": [
+    "smcp"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-c2sc",
+   "text": "Small Caps 123",
+   "features": [
+    "c2sc"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-smcp-c2sc",
+   "text": "Small Caps 123",
+   "features": [
+    "smcp",
+    "c2sc"
+   ],
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-onum",
+   "text": "Old 0123456789 style",
+   "features": [
+    "onum"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-lnum",
+   "text": "Lining 0123456789",
+   "features": [
+    "lnum"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-tnum",
+   "text": "Tab 0123456789 il",
+   "features": [
+    "tnum"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-pnum",
+   "text": "Prop 0123456789",
+   "features": [
+    "pnum"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-zero",
+   "text": "Slashed 0 zero 100",
+   "features": [
+    "zero"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-frac",
+   "text": "1/2 3/4 11/16",
+   "features": [
+    "frac"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-numr",
+   "text": "12",
+   "features": [
+    "numr"
+   ],
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-dnom",
+   "text": "12",
+   "features": [
+    "dnom"
+   ],
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-sups",
+   "text": "x2 H2O 10th 1st 2nd a1",
+   "features": [
+    "sups"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-subs",
+   "text": "x2 H2O",
+   "features": [
+    "subs"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-ordn",
+   "text": "1a 2o 3rd N\u00ba",
+   "features": [
+    "ordn"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-case",
+   "text": "Case (HELLO) [x] -a- \u00abA\u00bb",
+   "features": [
+    "case"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-ss04",
+   "text": "Stylistic alternates Gagy fi",
+   "features": [
+    "ss04"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-salt",
+   "text": "Stylistic alternates Gagy fi",
+   "features": [
+    "salt"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-salt-2",
+   "text": "Gagy fi",
+   "features": [
+    "salt=2"
+   ],
+   "tags": [
+    "feature",
+    "alternate"
+   ]
+  },
+  {
+   "name": "feat-salt-9",
+   "text": "Gagy fi",
+   "features": [
+    "salt=9"
+   ],
+   "tags": [
+    "feature",
+    "alternate"
+   ],
+   "note": "a value past the font alternates"
+  },
+  {
+   "name": "feat-aalt",
+   "text": "Alternates abcdefg 123",
+   "features": [
+    "aalt"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-aalt-1",
+   "text": "Alternates abcdefg 123",
+   "features": [
+    "aalt=1"
+   ],
+   "tags": [
+    "feature",
+    "alternate"
+   ]
+  },
+  {
+   "name": "feat-smcp-onum",
+   "text": "smcp and onum together 2024",
+   "features": [
+    "smcp",
+    "onum"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-smcp-liga-order",
+   "text": "fi",
+   "features": [
+    "smcp"
+   ],
+   "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs",
+   "tags": [
+    "feature",
+    "liga"
+   ],
+   "note": "liga runs in lookup order; smcp comes first in this font"
+  },
+  {
+   "name": "feat-order-last-wins",
+   "text": "fi",
+   "features": [
+    "-liga",
+    "+liga"
+   ],
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-order-last-wins-off",
+   "text": "fi",
+   "features": [
+    "liga",
+    "-liga"
+   ],
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-unknown-tag",
+   "text": "fi AV",
+   "features": [
+    "zzzz",
+    "ss99"
+   ],
+   "tags": [
+    "feature"
+   ],
+   "note": "a tag the font lacks changes nothing"
+  },
+  {
+   "name": "feat-ccmp-off",
+   "text": "e\u0301 \u00e9",
+   "features": [
+    "-ccmp"
+   ],
+   "tags": [
+    "feature",
+    "marks"
+   ]
+  },
+  {
+   "name": "feat-mark-off",
+   "text": "e\u0301",
+   "features": [
+    "-mark"
+   ],
+   "tags": [
+    "feature",
+    "marks"
+   ]
+  },
+  {
+   "name": "feat-mkmk-off",
+   "text": "a\u0300\u0301",
+   "features": [
+    "-mkmk"
+   ],
+   "tags": [
+    "feature",
+    "marks"
+   ]
+  },
+  {
+   "name": "feat-kern-liga-off",
+   "text": "AVA fi",
+   "features": [
+    "-kern",
+    "-liga"
+   ],
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-caps-grek",
+   "text": "\u03b1\u03b2\u03b3 \u0391\u0392\u0393",
+   "script": "Grek",
+   "features": [
+    "smcp",
+    "case"
+   ],
+   "tags": [
+    "feature",
+    "greek"
+   ]
+  },
+  {
+   "name": "feat-caps-cyrl",
+   "text": "\u0430\u0431\u0432 \u0410\u0411\u0412",
+   "script": "Cyrl",
+   "features": [
+    "smcp",
+    "c2sc"
+   ],
+   "tags": [
+    "feature",
+    "cyrillic"
+   ]
+  },
+  {
+   "name": "regular-kern-gpos",
+   "text": "AVATAR To Wa Ty r. P, Yo Te",
+   "font": {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   "tags": [
+    "kern",
+    "gpos"
+   ]
+  },
+  {
+   "name": "regular-kern-gpos-off",
+   "text": "AVATAR To Wa Ty",
+   "font": {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   "features": [
+    "-kern"
+   ],
+   "tags": [
+    "kern",
+    "gpos",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "regular-liga",
+   "text": "office fluffy affix",
+   "font": {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   "tags": [
+    "liga"
+   ]
+  },
+  {
+   "name": "bold-kern-table",
+   "text": "AVATAR To Wa Ty r. P, Yo Te",
+   "font": {
+    "path": "NotoSans-Subset-Bold-kern.ttf",
+    "face": 0
+   },
+   "tags": [
+    "kern",
+    "legacy-kern"
+   ],
+   "refs": [
+    "https://learn.microsoft.com/typography/opentype/spec/kern"
+   ],
+   "seed": "tests/OneFont.Tests/CodePointApiTests.cs"
+  },
+  {
+   "name": "bold-kern-table-off",
+   "text": "AVATAR To Wa Ty",
+   "font": {
+    "path": "NotoSans-Subset-Bold-kern.ttf",
+    "face": 0
+   },
+   "features": [
+    "-kern"
+   ],
+   "tags": [
+    "kern",
+    "legacy-kern",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "bold-kern-table-value-zero",
+   "text": "AVATAR To Wa Ty",
+   "font": {
+    "path": "NotoSans-Subset-Bold-kern.ttf",
+    "face": 0
+   },
+   "features": [
+    "kern=0"
+   ],
+   "tags": [
+    "kern",
+    "legacy-kern",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "bold-kern-text",
+   "text": "Hello, World! AV",
+   "font": {
+    "path": "NotoSans-Subset-Bold-kern.ttf",
+    "face": 0
+   },
+   "tags": [
+    "kern",
+    "legacy-kern"
+   ]
+  },
+  {
+   "name": "bold-kern-greek-cyrillic",
+   "text": "\u03a4\u03b1 \u0422\u0430 \u0393\u03b1",
+   "font": {
+    "path": "NotoSans-Subset-Bold-kern.ttf",
+    "face": 0
+   },
+   "tags": [
+    "kern",
+    "legacy-kern"
+   ]
+  },
+  {
+   "name": "bold-marks",
+   "text": "e\u0301 a\u0308",
+   "font": {
+    "path": "NotoSans-Subset-Bold-kern.ttf",
+    "face": 0
+   },
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "bold-liga",
+   "text": "office",
+   "font": {
+    "path": "NotoSans-Subset-Bold-kern.ttf",
+    "face": 0
+   },
+   "tags": [
+    "liga"
+   ]
+  },
+  {
+   "name": "ttc-0-kern",
+   "text": "AVATAR To Wa Ty",
+   "font": {
+    "path": "NotoSans-Subset.ttc",
+    "face": 0
+   },
+   "tags": [
+    "ttc",
+    "kern",
+    "gpos"
+   ]
+  },
+  {
+   "name": "ttc-1-kern",
+   "text": "AVATAR To Wa Ty",
+   "font": {
+    "path": "NotoSans-Subset.ttc",
+    "face": 1
+   },
+   "tags": [
+    "ttc",
+    "kern",
+    "legacy-kern"
+   ]
+  },
+  {
+   "name": "ttc-0-liga",
+   "text": "office fluffy",
+   "font": {
+    "path": "NotoSans-Subset.ttc",
+    "face": 0
+   },
+   "tags": [
+    "ttc",
+    "liga"
+   ]
+  },
+  {
+   "name": "ttc-1-liga",
+   "text": "office fluffy",
+   "font": {
+    "path": "NotoSans-Subset.ttc",
+    "face": 1
+   },
+   "tags": [
+    "ttc",
+    "liga"
+   ]
+  },
+  {
+   "name": "ttc-0-marks",
+   "text": "e\u0301 a\u0308 \u03b1\u0301",
+   "font": {
+    "path": "NotoSans-Subset.ttc",
+    "face": 0
+   },
+   "tags": [
+    "ttc",
+    "marks"
+   ]
+  },
+  {
+   "name": "ttc-1-greek",
+   "text": "\u03a4\u03b1 \u0422\u0430",
+   "font": {
+    "path": "NotoSans-Subset.ttc",
+    "face": 1
+   },
+   "script": "Grek",
+   "tags": [
+    "ttc",
+    "greek"
+   ]
+  }
+ ]
+}

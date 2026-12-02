@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/arabic/persian-letters",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "joining"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": "fa",
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1095, "cluster": 6, "ax": 736, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 448, "cluster": 5, "ax": 412, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 4, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 249, "cluster": 3, "ax": 877, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 395, "cluster": 2, "ax": 396, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 950, "cluster": 1, "ax": 637, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 681, "cluster": 0, "ax": 299, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

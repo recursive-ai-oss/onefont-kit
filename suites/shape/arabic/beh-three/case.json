@@ -1,0 +1,45 @@
+{
+ "id": "harfbuzz:shape/arabic/beh-three",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic"
+ ],
+ "tags": [
+  "joining",
+  "init",
+  "medi",
+  "fina"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/OneFont.Tests/TextShapingApiTests.cs"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 70, "cluster": 2, "ax": 1093, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 72, "cluster": 1, "ax": 343, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 71, "cluster": 0, "ax": 269, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

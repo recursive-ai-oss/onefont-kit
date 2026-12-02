@@ -1,0 +1,53 @@
+# Recording expectations
+
+The `shape` suite's expectations are not typed in and not produced by a library under test. They are
+HarfBuzz's output, recorded once, committed, and re-derivable.
+
+| Tool | Version | Notes |
+|---|---|---|
+| `uharfbuzz` | 0.57.0 | prebuilt wheel, used as a black box |
+| HarfBuzz | 15.0.0 | the version `uharfbuzz` 0.57.0 reports (`uharfbuzz.version_string()`) |
+| CPython | 3.13 | the environment's interpreter |
+
+Every recorded case names both versions in `provenance`. The runner does not need any of this: it reads the
+committed files.
+
+## Environment
+
+Any virtual environment outside the repository will do:
+
+```
+uv venv --python 3.13 "$VENV"
+uv pip install --python "$VENV/bin/python" uharfbuzz==0.57.0
+```
+
+## Commands
+
+```
+"$VENV/bin/python" tools/record/shape.py           # write suites/shape/*/*/ from the inputs files
+"$VENV/bin/python" tools/record/shape.py --check   # re-derive, compare, report missing/extra/differing files
+```
+
+`KIT_RECORD_PYTHON=$VENV/bin/python bin/kit test` also runs the `check` as part of the kit's own tests; without
+the variable that test is skipped and says so.
+
+## What a case is made from
+
+`suites/shape/<group>/inputs.json` holds the inputs: defaults for the group (`font`, `direction`, `script`,
+`language`, `features`, `refs`, `tags`, `revision`) and a list of cases, each with a `name`, a `text` (JSON
+escapes for anything invisible) or `codepoints`, and any field it overrides. the recorder shapes every text
+with HarfBuzz at the font's units per em, buffer direction and script as the case says, the language when it
+has one, the features in order, and the default cluster level, then writes `case.json` and `text.txt`
+beside it. A run is shaped as one buffer: the tool does no itemization and no normalization.
+
+To add a case: add it to the group's `inputs.json`, run the recorder, read the new `case.json` and check the
+expectation is what the spec or the reference should say. To re-record against another HarfBuzz: change the
+pin in `tools/record/shape.py` and here, run the recorder, and review the diff of the expectations.
+
+A new group is a new `suites/shape/<group>/inputs.json`.
+
+## Seeds
+
+Inputs come from the tests and test data of onefont-csharp at the revision the case's `provenance.revision`
+names, and from cases written for the kit. The library's golden digests are not used: they are hashes of its
+own output.

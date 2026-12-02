@@ -1,0 +1,175 @@
+{
+ "font": {
+  "path": "NotoSans-Bidi-Subset.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "tags": [
+  "mixed-direction"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://www.unicode.org/reports/tr9/"
+ ],
+ "cases": [
+  {
+   "name": "latin-hebrew-ltr",
+   "text": "abc \u05d0\u05d1\u05d2 def",
+   "direction": "ltr",
+   "script": "Latn"
+  },
+  {
+   "name": "latin-hebrew-rtl",
+   "text": "abc \u05d0\u05d1\u05d2 def",
+   "direction": "rtl",
+   "script": "Hebr"
+  },
+  {
+   "name": "hebrew-only-rtl",
+   "text": "\u05e9\u05dc\u05d5\u05dd \u05e2\u05d5\u05dc\u05dd",
+   "direction": "rtl",
+   "script": "Hebr"
+  },
+  {
+   "name": "hebrew-marks-rtl",
+   "text": "\u05e9\u05c1\u05b8\u05dc\u05d5\u05b9\u05dd",
+   "direction": "rtl",
+   "script": "Hebr",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "latin-hebrew-digits-ltr",
+   "text": "a1 \u05d0 22 \u05d1 b",
+   "direction": "ltr",
+   "script": "Latn"
+  },
+  {
+   "name": "arabic-latin-rtl",
+   "text": "Hello \u0645\u0631\u062d\u0628\u0627 World",
+   "direction": "rtl",
+   "script": "Arab"
+  },
+  {
+   "name": "arabic-only-rtl",
+   "text": "\u0645\u0631\u062d\u0628\u0627 \u0628\u0627\u0644\u0639\u0627\u0644\u0645",
+   "direction": "rtl",
+   "script": "Arab",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "arabic-lam-alef-rtl",
+   "text": "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645",
+   "direction": "rtl",
+   "script": "Arab",
+   "tags": [
+    "joining",
+    "lam-alef"
+   ]
+  },
+  {
+   "name": "digits-after-arabic",
+   "text": "\u0627\u0644\u0633\u0644\u0627\u0645 123",
+   "direction": "rtl",
+   "script": "Arab",
+   "seed": "tests/OneFont.Tests/CodePointApiTests.cs",
+   "tags": [
+    "digits"
+   ],
+   "note": "digits after Arabic text are shaped with the Arabic script"
+  },
+  {
+   "name": "digits-alone-rtl",
+   "text": "123",
+   "direction": "rtl",
+   "script": "Arab",
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "digits-alone-latn",
+   "text": "123",
+   "direction": "ltr",
+   "script": "Latn",
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "arabic-hebrew-rtl",
+   "text": "\u0628\u0628 \u05d1\u05d1",
+   "direction": "rtl",
+   "script": "Arab",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "latin-liga-ltr",
+   "text": "office \u05d0\u05d1 fi",
+   "direction": "ltr",
+   "script": "Latn",
+   "tags": [
+    "liga"
+   ]
+  },
+  {
+   "name": "greek-cyrillic-hebrew",
+   "text": "\u03b1\u03b2 \u0431\u0432 \u05d0\u05d1",
+   "direction": "ltr",
+   "script": "Grek"
+  },
+  {
+   "name": "lrm-in-hebrew",
+   "text": "\u05d0\u200e1\u05d1",
+   "direction": "rtl",
+   "script": "Hebr",
+   "tags": [
+    "format"
+   ]
+  },
+  {
+   "name": "rlm-in-latin",
+   "text": "a\u200fb",
+   "direction": "ltr",
+   "script": "Latn",
+   "tags": [
+    "format"
+   ]
+  },
+  {
+   "name": "bidi-controls",
+   "text": "a\u202b\u05d0\u202cb \u2067\u05d1\u2069",
+   "direction": "ltr",
+   "script": "Latn",
+   "tags": [
+    "format"
+   ],
+   "note": "bidi embedding and isolate controls are format characters, not shaped"
+  },
+  {
+   "name": "marks-latin-in-rtl",
+   "text": "e\u0301 \u05d1\u05b8",
+   "direction": "rtl",
+   "script": "Hebr",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "empty-rtl",
+   "text": "",
+   "direction": "rtl",
+   "script": "Arab"
+  }
+ ]
+}

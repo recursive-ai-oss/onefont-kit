@@ -1,0 +1,68 @@
+{
+ "id": "harfbuzz:shape/latin/feat-case",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/kern",
+  "https://harfbuzz.github.io/harfbuzz/en/shaping-and-shape-plans.html"
+ ],
+ "tags": [
+  "feature"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/OneFont.Tests/ShapingReferenceTests.cs"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "case"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 36, "cluster": 0, "ax": 632, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 66, "cluster": 1, "ax": 561, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 84, "cluster": 2, "ax": 479, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 70, "cluster": 3, "ax": 564, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 4, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 9, "cluster": 5, "ax": 300, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 41, "cluster": 6, "ax": 741, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 38, "cluster": 7, "ax": 556, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 45, "cluster": 8, "ax": 524, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 45, "cluster": 9, "ax": 504, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 48, "cluster": 10, "ax": 781, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 11, "ax": 300, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 12, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 60, "cluster": 13, "ax": 329, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 89, "cluster": 14, "ax": 529, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 62, "cluster": 15, "ax": 329, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 16, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 14, "cluster": 17, "ax": 322, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 66, "cluster": 18, "ax": 561, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 14, "cluster": 19, "ax": 322, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 20, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 107, "cluster": 21, "ax": 509, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 34, "cluster": 22, "ax": 639, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 123, "cluster": 23, "ax": 509, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

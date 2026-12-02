@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/cjk/feat-palt",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/features_pt#palt"
+ ],
+ "tags": [
+  "feature",
+  "gpos"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Hira",
+   "language": null,
+   "features": [
+    "palt"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 323, "cluster": 0, "ax": 971, "ay": 0, "dx": -14, "dy": 0},
+   {"gid": 325, "cluster": 1, "ax": 944, "ay": 0, "dx": -17, "dy": 0},
+   {"gid": 327, "cluster": 2, "ax": 831, "ay": 0, "dx": -75, "dy": 0},
+   {"gid": 329, "cluster": 3, "ax": 905, "ay": 0, "dx": -34, "dy": 0},
+   {"gid": 331, "cluster": 4, "ax": 959, "ay": 0, "dx": -21, "dy": 0},
+   {"gid": 1, "cluster": 5, "ax": 224, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 550, "cluster": 6, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 551, "cluster": 7, "ax": 1000, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

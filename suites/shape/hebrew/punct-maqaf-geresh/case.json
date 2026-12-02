@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/hebrew/punct-maqaf-geresh",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/script-development/hebrew"
+ ],
+ "tags": [
+  "punctuation"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Hebr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 30, "cluster": 8, "ax": 365, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 7, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 103, "cluster": 6, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 27, "cluster": 5, "ax": 186, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 4, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 103, "cluster": 3, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 2, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 57, "cluster": 1, "ax": 324, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 0, "ax": 572, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

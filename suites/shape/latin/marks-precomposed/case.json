@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/latin/marks-precomposed",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/kern",
+  "https://harfbuzz.github.io/harfbuzz/en/shaping-and-shape-plans.html"
+ ],
+ "tags": [
+  "marks"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 169, "cluster": 0, "ax": 564, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 168, "cluster": 1, "ax": 564, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 177, "cluster": 2, "ax": 618, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 188, "cluster": 3, "ax": 618, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 133, "cluster": 4, "ax": 639, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

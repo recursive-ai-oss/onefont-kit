@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/hebrew/marks-dagesh-order",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/script-development/hebrew"
+ ],
+ "tags": [
+  "marks",
+  "canonical-order"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "note": "the reference reorders marks by combining class; the two orders give one result"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Hebr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 92, "cluster": 4, "ax": 0, "ay": 0, "dx": 192, "dy": 0},
+   {"gid": 13, "cluster": 4, "ax": 0, "ay": 0, "dx": 126, "dy": 0},
+   {"gid": 10, "cluster": 4, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 103, "cluster": 3, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 92, "cluster": 0, "ax": 0, "ay": 0, "dx": 192, "dy": 0},
+   {"gid": 13, "cluster": 0, "ax": 0, "ay": 0, "dx": 126, "dy": 0},
+   {"gid": 10, "cluster": 0, "ax": 572, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,505 @@
+{
+ "font": {
+  "path": "NotoSansArabic-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "rtl",
+ "script": "Arab",
+ "language": null,
+ "features": [],
+ "tags": [
+  "arabic"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "salam",
+   "text": "\u0627\u0644\u0633\u0644\u0627\u0645",
+   "seed": "tests/OneFont.Tests/CodePointApiTests.cs",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "basmala",
+   "text": "\u0628\u0633\u0645 \u0627\u0644\u0644\u0647 \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0631\u062d\u064a\u0645",
+   "seed": "tests/OneFont.Tests/ShapedRunTests.cs",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "beh-isolated",
+   "text": "\u0628",
+   "tags": [
+    "joining",
+    "isol"
+   ]
+  },
+  {
+   "name": "beh-initial-final",
+   "text": "\u0628\u0628",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "beh-three",
+   "text": "\u0628\u0628\u0628",
+   "seed": "tests/OneFont.Tests/TextShapingApiTests.cs",
+   "tags": [
+    "joining",
+    "init",
+    "medi",
+    "fina"
+   ],
+   "refs": [
+    "https://learn.microsoft.com/typography/script-development/arabic"
+   ]
+  },
+  {
+   "name": "beh-five",
+   "text": "\u0628\u0628\u0628\u0628\u0628",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "dual-and-right-joining",
+   "text": "\u062f\u0630\u0631\u0632\u0648 \u0628\u062f\u0628 \u0628\u0631\u0628",
+   "tags": [
+    "joining",
+    "right-joining"
+   ]
+  },
+  {
+   "name": "all-letters",
+   "text": "\u0621\u0622\u0623\u0624\u0625\u0626\u0627\u0628\u0629\u062a\u062b\u062c\u062d\u062e\u062f\u0630\u0631\u0632\u0633\u0634\u0635\u0636\u0637\u0638\u0639\u063a\u063b\u063c\u063d\u063e\u063f\u0640\u0641\u0642\u0643\u0644\u0645\u0646\u0647\u0648\u0649\u064a",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "lam-alef",
+   "text": "\u0644\u0627",
+   "tags": [
+    "lam-alef",
+    "rlig"
+   ]
+  },
+  {
+   "name": "lam-alef-isolated-after-non-joiner",
+   "text": "\u062f\u0644\u0627",
+   "tags": [
+    "lam-alef",
+    "rlig"
+   ]
+  },
+  {
+   "name": "lam-alef-medial",
+   "text": "\u0628\u0644\u0627",
+   "tags": [
+    "lam-alef",
+    "rlig"
+   ]
+  },
+  {
+   "name": "lam-alef-hamza-above",
+   "text": "\u0644\u0623 \u0628\u0644\u0623",
+   "tags": [
+    "lam-alef",
+    "rlig"
+   ]
+  },
+  {
+   "name": "lam-alef-hamza-below",
+   "text": "\u0644\u0625 \u0628\u0644\u0625",
+   "tags": [
+    "lam-alef",
+    "rlig"
+   ]
+  },
+  {
+   "name": "lam-alef-madda",
+   "text": "\u0644\u0622 \u0628\u0644\u0622",
+   "tags": [
+    "lam-alef",
+    "rlig"
+   ]
+  },
+  {
+   "name": "lam-alef-with-mark",
+   "text": "\u0644\u064e\u0627 \u0644\u0627\u064e",
+   "tags": [
+    "lam-alef",
+    "marks"
+   ]
+  },
+  {
+   "name": "lam-alef-rlig-off",
+   "text": "\u0644\u0627 \u0628\u0644\u0627",
+   "features": [
+    "-rlig"
+   ],
+   "tags": [
+    "lam-alef",
+    "rlig",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "allah",
+   "text": "\u0627\u0644\u0644\u0647",
+   "tags": [
+    "lam-alef",
+    "lam-lam"
+   ]
+  },
+  {
+   "name": "marks-fatha",
+   "text": "\u0628\u064e \u0628\u064f \u0628\u0650",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-shadda-fatha",
+   "text": "\u0634\u0651\u064e \u0634\u064e\u0651",
+   "tags": [
+    "marks",
+    "ccmp"
+   ],
+   "note": "shadda and fatha in both orders: the reference puts them in canonical order"
+  },
+  {
+   "name": "marks-muhammad",
+   "text": "\u0645\u062d\u0645\u0651\u062f \u0645\u064f\u062d\u064e\u0645\u0651\u064e\u062f",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-tanwin",
+   "text": "\u0643\u062a\u0627\u0628\u064b \u0643\u062a\u0627\u0628\u064c \u0643\u062a\u0627\u0628\u064d",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-superscript-alef",
+   "text": "\u0647\u0670 \u0631\u062d\u0645\u0670\u0646",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-sukun-maddah",
+   "text": "\u0642\u0652 \u0622 \u0627\u0653 \u0627\u0654 \u0627\u0655",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-lone",
+   "text": "\u064e",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-after-space",
+   "text": " \u064e\u0628",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-off",
+   "text": "\u0628\u064e \u0634\u0651\u064e",
+   "features": [
+    "-mark",
+    "-mkmk"
+   ],
+   "tags": [
+    "marks",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "tatweel",
+   "text": "\u0628\u0640\u0628\u0640\u0640\u0628",
+   "tags": [
+    "tatweel",
+    "joining"
+   ]
+  },
+  {
+   "name": "tatweel-with-mark",
+   "text": "\u0628\u064e\u0640\u064e\u0628",
+   "tags": [
+    "tatweel",
+    "marks"
+   ]
+  },
+  {
+   "name": "tatweel-alone",
+   "text": "\u0640",
+   "tags": [
+    "tatweel"
+   ]
+  },
+  {
+   "name": "zwj-final",
+   "text": "\u0628\u200d",
+   "tags": [
+    "zwj",
+    "joining"
+   ]
+  },
+  {
+   "name": "zwj-initial",
+   "text": "\u200d\u0628",
+   "tags": [
+    "zwj",
+    "joining"
+   ]
+  },
+  {
+   "name": "zwj-both",
+   "text": "\u200d\u0628\u200d",
+   "tags": [
+    "zwj",
+    "joining"
+   ]
+  },
+  {
+   "name": "zwj-after-non-joiner",
+   "text": "\u062f\u200d\u0628",
+   "tags": [
+    "zwj",
+    "joining"
+   ]
+  },
+  {
+   "name": "zwnj-between",
+   "text": "\u0628\u200c\u0628",
+   "tags": [
+    "zwnj",
+    "joining"
+   ]
+  },
+  {
+   "name": "zwnj-lam-alef",
+   "text": "\u0644\u200c\u0627",
+   "tags": [
+    "zwnj",
+    "lam-alef"
+   ]
+  },
+  {
+   "name": "zwnj-before-mark",
+   "text": "\u0628\u200c\u064e\u0628",
+   "tags": [
+    "zwnj",
+    "marks"
+   ]
+  },
+  {
+   "name": "zwj-lam-alef",
+   "text": "\u0644\u200d\u0627",
+   "tags": [
+    "zwj",
+    "lam-alef"
+   ]
+  },
+  {
+   "name": "digits-after-arabic",
+   "text": "\u0628\u0628 123",
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "digits-arabic-indic",
+   "text": "\u0661\u0662\u0663 \u06f1\u06f2\u06f3",
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "digits-alone-arab-script",
+   "text": "123",
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "digits-between-letters",
+   "text": "\u0628 12 \u0628",
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "punctuation",
+   "text": "\u0628\u060c \u0628\u061b \u0628\u061f",
+   "tags": [
+    "punctuation"
+   ]
+  },
+  {
+   "name": "spaces-and-nbsp",
+   "text": "\u0628 \u0628\u00a0\u0628",
+   "tags": [
+    "spaces"
+   ]
+  },
+  {
+   "name": "feat-dlig",
+   "text": "\u0627\u0644\u0644\u0647 \u0628\u0633\u0645",
+   "features": [
+    "dlig"
+   ],
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-init-off",
+   "text": "\u0628\u0628\u0628",
+   "features": [
+    "-init"
+   ],
+   "tags": [
+    "feature",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "feat-medi-off",
+   "text": "\u0628\u0628\u0628",
+   "features": [
+    "-medi"
+   ],
+   "tags": [
+    "feature",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "feat-fina-off",
+   "text": "\u0628\u0628\u0628",
+   "features": [
+    "-fina"
+   ],
+   "tags": [
+    "feature",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "feat-isol-off",
+   "text": "\u0628",
+   "features": [
+    "-isol"
+   ],
+   "tags": [
+    "feature",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "feat-ccmp-off",
+   "text": "\u0634\u0651\u064e",
+   "features": [
+    "-ccmp"
+   ],
+   "tags": [
+    "feature",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "feat-kern-off",
+   "text": "\u0628\u0628\u064e\u0628 \u0644\u0627",
+   "features": [
+    "-kern"
+   ],
+   "tags": [
+    "feature",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "feat-locl-urd",
+   "text": "\u0647\u0648 \u06c1\u0646\u062f \u06cc\u06d2 \u06d3",
+   "language": "ur",
+   "tags": [
+    "locl",
+    "urd"
+   ],
+   "note": "Urdu language system"
+  },
+  {
+   "name": "feat-locl-urd-default",
+   "text": "\u0647\u0648 \u06c1\u0646\u062f \u06cc\u06d2 \u06d3",
+   "tags": [
+    "locl"
+   ]
+  },
+  {
+   "name": "persian-letters",
+   "text": "\u067e\u0686\u0698\u06af \u06a9\u06cc",
+   "language": "fa",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "yeh-variants",
+   "text": "\u064a \u0649 \u06cc \u06d2 \u0628\u064a \u0628\u0649 \u0628\u06cc",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "heh-forms",
+   "text": "\u0647 \u0647\u0647 \u0647\u0647\u0647 \u06be\u06be\u06be",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "kaf-forms",
+   "text": "\u0643\u0643\u0643 \u06a9\u06a9\u06a9",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "seen-ain-forms",
+   "text": "\u0633\u0633\u0633 \u0639\u0639\u0639 \u063a\u063a",
+   "tags": [
+    "joining"
+   ]
+  },
+  {
+   "name": "empty",
+   "text": "",
+   "tags": []
+  },
+  {
+   "name": "latin-in-arabic-run",
+   "text": "\u0628 ab \u0628",
+   "tags": [
+    "spaces"
+   ],
+   "note": "Latin letters are not in the Arabic font"
+  }
+ ]
+}
