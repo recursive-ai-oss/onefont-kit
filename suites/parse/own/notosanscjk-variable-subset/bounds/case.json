@@ -1,0 +1,65 @@
+{
+ "id": "own:parse/notosanscjk-variable-subset/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/cff"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "NotoSansCJK-Variable-Subset.otf",
+  "face": 0,
+  "font_sha256": "4dcda1da75855f70eaf5b973b2f91548c19f4a0e95ed081065549f1c6715bc71",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansCJK-Variable-Subset.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 1, 21, 41, 61, 81, 101, 125, 167]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "1": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "21": {
+    "tight": [18, 0, 486, 726],
+    "control": [18, 0, 486, 726]
+   },
+   "41": {
+    "tight": [110, 0, 589, 726],
+    "control": [110, 0, 589, 726]
+   },
+   "61": {
+    "tight": [3, -176, 387, 782],
+    "control": [3, -176, 387, 782]
+   },
+   "81": {
+    "tight": [105, -243, 536, 540],
+    "control": [105, -243, 536, 540]
+   },
+   "101": {
+    "tight": [147, 4, 898, 683],
+    "control": [147, 4, 898, 683]
+   },
+   "125": {
+    "tight": [320, 0, 773, 726],
+    "control": [320, 0, 773, 726]
+   },
+   "167": {
+    "tight": [171, -4, 845, 793],
+    "control": [171, -4, 845, 793]
+   }
+  }
+ }
+}

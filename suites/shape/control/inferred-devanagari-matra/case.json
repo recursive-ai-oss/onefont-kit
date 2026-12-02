@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/control/inferred-devanagari-matra",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "inferred"
+ ],
+ "requires": [
+  "shape-inferred-script"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "HarfBuzz works the script out as Deva"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": null,
+   "language": null,
+   "features": [],
+   "script_mode": "inferred"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 479, "cluster": 0, "ax": 259, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 54, "cluster": 0, "ax": 768, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

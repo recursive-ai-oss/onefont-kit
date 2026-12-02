@@ -1,0 +1,63 @@
+{
+ "id": "harfbuzz:shape/control/devanagari-then-digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "runs"
+ ],
+ "requires": [
+  "shape-runs"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "the digits carry Devanagari"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "script": null,
+   "language": null,
+   "features": [],
+   "runs": [
+    {
+     "start": 0,
+     "end": 2,
+     "direction": "ltr"
+    },
+    {
+     "start": 2,
+     "end": 5,
+     "direction": "ltr"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "runs": [
+   {"script": "Deva", "glyphs": [
+   {"gid": 479, "cluster": 0, "ax": 259, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 54, "cluster": 0, "ax": 768, "ay": 0, "dx": 0, "dy": 0}
+  ]},
+   {"script": "Deva", "glyphs": [
+   {"gid": 1, "cluster": 2, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 674, "cluster": 3, "ax": 551, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 675, "cluster": 4, "ax": 551, "ay": 0, "dx": 0, "dy": 0}
+  ]}
+  ]
+ }
+}

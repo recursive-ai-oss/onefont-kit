@@ -1,0 +1,77 @@
+{
+ "id": "own:parse/notosansbengali-subset-regular/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/glyf"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "NotoSansBengali-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "0efa39b67554296c6ae21b4d759b3f562369a4bf5b81d33de4c88b81bee5d00a",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansBengali-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 4, 5, 22, 39, 55, 72, 89, 167, 181, 183, 382]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [94, 0, 505, 714],
+    "control": [94, 0, 505, 714]
+   },
+   "4": {
+    "tight": [52, 108, 458, 514],
+    "control": [52, 108, 458, 514]
+   },
+   "5": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "22": {
+    "tight": [33, 42, 832, 917],
+    "control": [33, 42, 832, 917]
+   },
+   "39": {
+    "tight": [44, 0, 655, 688],
+    "control": [44, 0, 655, 688]
+   },
+   "55": {
+    "tight": [-60, -140, 60, -20],
+    "control": [-60, -140, 60, -20]
+   },
+   "72": {
+    "tight": [-10, -140, 557, 622],
+    "control": [-10, -140, 557, 622]
+   },
+   "89": {
+    "tight": [-10, -6, 606, 622],
+    "control": [-10, -6, 606, 622]
+   },
+   "167": {
+    "tight": [-10, 35, 821, 622],
+    "control": [-10, 35, 821, 622]
+   },
+   "181": {
+    "tight": [-10, 35, 807, 688],
+    "control": [-10, 35, 807, 688]
+   },
+   "183": {
+    "tight": [-10, 79, 537, 912],
+    "control": [-10, 79, 537, 912]
+   },
+   "382": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   }
+  }
+ }
+}

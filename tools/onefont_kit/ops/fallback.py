@@ -5,6 +5,7 @@ adjacent runs on different fonts. The whole list is compared.
 """
 
 from . import is_int, not_ok
+from . import shape as shape_op
 
 NAME = "fallback"
 
@@ -29,6 +30,21 @@ def _check_shape(runs, n: int, fonts: int):
     return None
 
 
+def _check_glyphs(run_glyphs, runs, n: int):
+    if not isinstance(run_glyphs, list) or len(run_glyphs) != len(runs):
+        return f"run_glyphs is not a list with one entry for each of the {len(runs)} runs: {str(run_glyphs)[:120]}"
+    for i, glyphs in enumerate(run_glyphs):
+        if not isinstance(glyphs, list):
+            return f"run_glyphs[{i}] is not a list"
+        for g in glyphs:
+            bad = shape_op._bad_glyph(g)
+            if bad:
+                return f"run_glyphs[{i}]: {bad}"
+            if g["cluster"] >= n:
+                return f"run_glyphs[{i}]: cluster {g['cluster']} is outside the text of {n} code points"
+    return None
+
+
 def judge(case, response, args):
     bad = not_ok(response)
     if bad:
@@ -42,4 +58,12 @@ def judge(case, response, args):
         i = next((k for k in range(n) if got[k] != want[k]), n)
         return (f"runs[{i}]: expected {want[i] if i < len(want) else 'no run'}, "
                 f"got {got[i] if i < len(got) else 'no run'} (expected {want}, got {got})")
+    if "run_glyphs" in case.expect:
+        bad = _check_glyphs(response.get("run_glyphs"), got, len(case.text))
+        if bad:
+            return bad
+        for i, (w, g) in enumerate(zip(case.expect["run_glyphs"], response["run_glyphs"])):
+            diff = shape_op._compare(w, g, shape_op.FIELDS, f"run {i} {got[i]}: ")
+            if diff:
+                return diff
     return None

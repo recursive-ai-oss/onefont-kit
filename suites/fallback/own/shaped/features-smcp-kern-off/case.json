@@ -1,0 +1,77 @@
+{
+ "id": "own:fallback/shaped/features-smcp-kern-off",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "shaped"
+ ],
+ "requires": [
+  "fallback-shape"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; then each run shaped alone by HarfBuzz in its font",
+  "why": "features reach the first font of a chain that covers everything: small capitals on, kerning off"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   72,
+   101,
+   108,
+   108,
+   111,
+   32,
+   65,
+   86,
+   65
+  ],
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "shape": {
+    "direction": "ltr",
+    "language": null,
+    "features": [
+     "smcp",
+     "-kern"
+    ]
+   }
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    9,
+    0
+   ]
+  ],
+  "run_glyphs": [
+   [
+   {"gid": 41, "cluster": 0, "ax": 728, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 70, "cluster": 1, "ax": 554, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 77, "cluster": 2, "ax": 284, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 77, "cluster": 3, "ax": 284, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 80, "cluster": 4, "ax": 606, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 5, "ax": 224, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 34, "cluster": 6, "ax": 608, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 55, "cluster": 7, "ax": 575, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 34, "cluster": 8, "ax": 608, "ay": 0, "dx": 0, "dy": 0}
+  ]
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/control/bengali-split-vowel",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "origins"
+ ],
+ "requires": [
+  "shape-origins"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "the vowel sign o is drawn as two glyphs around the consonant"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansBengali-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Beng",
+   "language": null,
+   "features": [],
+   "origins": true
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 369, "cluster": 0, "ax": 361, "ay": 0, "dx": 0, "dy": 0, "codepoint": 2507, "order": 0},
+   {"gid": 23, "cluster": 0, "ax": 807, "ay": 0, "dx": 0, "dy": 0, "codepoint": 2453, "order": 1},
+   {"gid": 57, "cluster": 0, "ax": 266, "ay": 0, "dx": 0, "dy": 0, "codepoint": 2507, "order": 2}
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "id": "own:fallback/shaped/emoji-uncovered",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "shaped"
+ ],
+ "requires": [
+  "fallback-shape"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; then each run shaped alone by HarfBuzz in its font",
+  "why": "emoji, a ZWJ family and a flag that no font has, among covered letters"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   128512,
+   98,
+   128104,
+   8205,
+   128105,
+   8205,
+   128103,
+   99,
+   127462,
+   127482,
+   100
+  ],
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "shape": {
+    "direction": "ltr",
+    "language": null,
+    "features": []
+   }
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    2,
+    0
+   ],
+   [
+    2,
+    3,
+    1
+   ],
+   [
+    3,
+    8,
+    0
+   ],
+   [
+    8,
+    9,
+    1
+   ],
+   [
+    9,
+    11,
+    0
+   ],
+   [
+    11,
+    12,
+    1
+   ]
+  ],
+  "run_glyphs": [
+   [
+   {"gid": 66, "cluster": 0, "ax": 561, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 0, "cluster": 1, "ax": 600, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 67, "cluster": 2, "ax": 615, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 0, "cluster": 3, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 3, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 3, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 3, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 3, "ax": 600, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 68, "cluster": 8, "ax": 480, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 0, "cluster": 9, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 9, "ax": 600, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 69, "cluster": 11, "ax": 615, "ay": 0, "dx": 0, "dy": 0}
+  ]
+  ]
+ }
+}
