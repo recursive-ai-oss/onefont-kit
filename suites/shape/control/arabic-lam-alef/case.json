@@ -1,0 +1,45 @@
+{
+ "id": "harfbuzz:shape/control/arabic-lam-alef",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "origins"
+ ],
+ "requires": [
+  "shape-origins"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "a ligature of two letters"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": [],
+   "origins": true
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 507, "cluster": 0, "ax": 582, "ay": 0, "dx": 0, "dy": 0, "codepoint": 1604, "order": 0}
+  ]
+ }
+}

@@ -145,6 +145,21 @@ class InstanceTests(unittest.TestCase):
         self.assertEqual(ignored["outlines"], by_id["own:parse/notosans-variable-subset/wght-700"].expect["outlines"])
 
 
+class GeometryJudgeTests(unittest.TestCase):
+    def test_bounds_are_compared_to_a_hundredth_and_kerning_exactly(self):
+        want = {"bounds": {"1": {"tight": [0, 0, 10.5, 5], "control": [0, 0, 11, 7]}}}
+        q = {"bounds": [1]}
+        ok = {"status": "ok", "bounds": {"1": {"tight": [0, 0, 10.504, 5], "control": [0, 0, 11, 7]}}}
+        self.assertIsNone(judge(want, ok, q))
+        bad = {"status": "ok", "bounds": {"1": {"tight": [0, 0, 10.6, 5], "control": [0, 0, 11, 7]}}}
+        self.assertIn("tight", judge(want, bad, q))
+        self.assertIn("four finite", judge(want, {"status": "ok", "bounds": {"1": {"tight": [0, 0, 1], "control": [0, 0, 1, 1]}}}, q))
+        k = {"kerning": {"3,4": -60}}
+        self.assertIsNone(judge(k, {"status": "ok", "kerning": {"3,4": -60}}, {"kerning": [[3, 4]]}))
+        self.assertIn("kerning[3,4]", judge(k, {"status": "ok", "kerning": {"3,4": -120}}, {"kerning": [[3, 4]]}))
+        self.assertIn("integer", judge(k, {"status": "ok", "kerning": {"3,4": -60.5}}, {"kerning": [[3, 4]]}))
+
+
 class SuiteTests(unittest.TestCase):
     def test_the_suite_loads_and_every_case_asks_for_what_it_expects(self):
         loaded = cases.load_suite("parse")

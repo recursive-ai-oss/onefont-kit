@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/control/inferred-arabic",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "inferred"
+ ],
+ "requires": [
+  "shape-inferred-script"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "HarfBuzz works the script out as Arab"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": null,
+   "language": null,
+   "features": [],
+   "script_mode": "inferred"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 569, "cluster": 5, "ax": 484, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 508, "cluster": 3, "ax": 599, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 807, "cluster": 2, "ax": 850, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 480, "cluster": 1, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 31, "cluster": 0, "ax": 238, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

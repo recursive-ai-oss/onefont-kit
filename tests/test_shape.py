@@ -53,6 +53,49 @@ class ShapeJudgeTests(unittest.TestCase):
         self.assertEqual(JUDGE.glyph_string(self.want), "[5=0+600|6=1@10,-3+500]")
 
 
+def origin_glyph(*a, codepoint=65, order=0, **kw):
+    return dict(g(*a, **kw), codepoint=codepoint, order=order)
+
+
+class OptionalAdditionTests(unittest.TestCase):
+    def judge_origins(self, want, got):
+        c = Case(id="t", suite="shape", origin="harfbuzz", op="shape", variants=[{}], expect={"glyphs": want})
+        return JUDGE.judge(c, {"status": "ok", "glyphs": got}, {"origins": True})
+
+    def test_origins_are_compared_and_required_when_asked_for(self):
+        want = [origin_glyph(5, 0, 600, codepoint=0x93f, order=0), origin_glyph(6, 0, 500, codepoint=0x915, order=1)]
+        self.assertIsNone(self.judge_origins(want, [dict(x) for x in want]))
+        for field in ("codepoint", "order"):
+            bad = [dict(x) for x in want]
+            bad[1][field] += 1
+            self.assertIn("glyph 1 differs", self.judge_origins(want, bad) or "", field)
+        plain = [g(5, 0, 600), g(6, 0, 500)]
+        self.assertIn("exactly", self.judge_origins(want, plain) or "")
+        c = case([g(5, 0, 600)])
+        self.assertIn("exactly", JUDGE.judge(c, ok([origin_glyph(5, 0, 600)]), {}) or "")
+
+    def judge_runs(self, want, got):
+        c = Case(id="t", suite="shape", origin="harfbuzz", op="shape", variants=[{}], expect={"runs": want})
+        return JUDGE.judge(c, {"status": "ok", "runs": got}, {"runs": []})
+
+    def test_every_run_is_compared_with_its_script_and_glyphs(self):
+        want = [{"script": "Arab", "glyphs": [g(5, 0, 600)]}, {"script": "Arab", "glyphs": [g(6, 1, 500)]}]
+        copy = lambda: [{"script": r["script"], "glyphs": [dict(x) for x in r["glyphs"]]} for r in want]  # noqa: E731
+        self.assertIsNone(self.judge_runs(want, copy()))
+        late = copy()
+        late[1]["script"] = "Latn"
+        self.assertIn("run 1: shaped as script 'Latn'", self.judge_runs(want, late))
+        none = copy()
+        none[1]["script"] = None
+        self.assertIn("expected 'Arab'", self.judge_runs(want, none))
+        moved = copy()
+        moved[1]["glyphs"][0]["cluster"] = 0
+        self.assertIn("run 1: glyph 0 differs", self.judge_runs(want, moved))
+        self.assertIn("expected 2 runs", self.judge_runs(want, copy()[:1]))
+        self.assertIn("runs is not", self.judge_runs(want, [{"glyphs": []}]))
+        self.assertIn("runs is not", self.judge_runs(want, None) or "")
+
+
 class ShapeCasesTests(unittest.TestCase):
     def test_every_case_loads_and_its_text_is_kept_byte_for_byte(self):
         cs = cases.load_suite("shape")
@@ -66,10 +109,13 @@ class ShapeCasesTests(unittest.TestCase):
             self.assertEqual(c.provenance["harfbuzz"], "15.0.0", c.id)
             raw = (ROOT / c.where / "text.txt").read_bytes()
             self.assertEqual(raw, c.text.encode("utf-8"), c.id)
-            for glyph in c.expect["glyphs"]:
-                self.assertEqual(set(glyph), set(JUDGE.FIELDS), c.id)
-            # clusters are code point indices into the text
-            self.assertTrue(all(0 <= x["cluster"] < max(1, len(c.text)) for x in c.expect["glyphs"]), c.id)
+            lists = [r["glyphs"] for r in c.expect["runs"]] if "runs" in c.expect else [c.expect["glyphs"]]
+            fields = set(JUDGE.FIELDS) | (set(JUDGE.ORIGIN_FIELDS) if c.variants[0].get("origins") else set())
+            for glyphs in lists:
+                for glyph in glyphs:
+                    self.assertEqual(set(glyph), fields, c.id)
+                    # clusters are code point indices into the whole text
+                    self.assertTrue(0 <= glyph["cluster"] < max(1, len(c.text)), c.id)
 
     @unittest.skipUnless(os.environ.get("KIT_RECORD_PYTHON"),
                          "KIT_RECORD_PYTHON is not set: point it at a Python with uharfbuzz to check the recorded cases")

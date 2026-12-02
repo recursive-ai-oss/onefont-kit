@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/control/inferred-cjk",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "inferred"
+ ],
+ "requires": [
+  "shape-inferred-script"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "HarfBuzz works the script out as Hani"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": null,
+   "language": "ja",
+   "features": [],
+   "script_mode": "inferred"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 550, "cluster": 0, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 551, "cluster": 1, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 553, "cluster": 2, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 323, "cluster": 3, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 4, "ax": 1000, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

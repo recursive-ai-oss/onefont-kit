@@ -58,8 +58,18 @@ class SuiteTests(unittest.TestCase):
         for c in cs:
             if "robust" in c.expect:
                 continue
-            self.assertEqual(JUDGE.judge(c, answer(c.expect["runs"]), {}), None, c.id)
+            full = dict(answer(c.expect["runs"]))
+            if "run_glyphs" in c.expect:
+                full["run_glyphs"] = c.expect["run_glyphs"]
+                self.assertIn("fallback-shape", c.requires, c.id)
+            self.assertEqual(JUDGE.judge(c, full, {}), None, c.id)
             self.assertEqual(c.provenance["harfbuzz"][:2], "15", c.id)
+        shaped = [c for c in cs if "run_glyphs" in c.expect]
+        self.assertGreaterEqual(len(shaped), 10)
+        c = shaped[0]
+        wrong = dict(answer(c.expect["runs"]), run_glyphs=[[dict(g, ax=g["ax"] + 1) for g in r] for r in c.expect["run_glyphs"]])
+        self.assertIn("differs", JUDGE.judge(c, wrong, {}) or "")
+        self.assertIn("run_glyphs", JUDGE.judge(c, answer(c.expect["runs"]), {}) or "")
         # A collection face and an astral character are in the suite.
         self.assertTrue(any(f["face"] == 1 for c in cs for f in c.fonts))
         self.assertTrue(any(ord(ch) > 0xFFFF for c in cs for ch in c.text))
