@@ -1,1 +1,7 @@
-{"format": "onefont-kit-deviations/1", "entries": []}
+{"format": "onefont-kit-deviations/1", "entries": [
+ {"case": "own:parse/woff2-notosans-subset-regular/cmap", "suite": "parse", "category": "intended", "reason": "The Go library does not read WOFF or WOFF2 wrappers: Brotli decompression is outside its standard-library-only scope, so Parse refuses a WOFF2 file with an unsupported-format error and callers unwrap the font first."}
+,{"case": "own:parse/woff2-notosans-subset-regular/faces", "suite": "parse", "category": "intended", "reason": "The Go library does not read WOFF or WOFF2 wrappers: Brotli decompression is outside its standard-library-only scope, so Parse refuses a WOFF2 file with an unsupported-format error and callers unwrap the font first."}
+,{"case": "own:parse/woff2-notosans-subset-regular/glyphs", "suite": "parse", "category": "intended", "reason": "The Go library does not read WOFF or WOFF2 wrappers: Brotli decompression is outside its standard-library-only scope, so Parse refuses a WOFF2 file with an unsupported-format error and callers unwrap the font first."}
+,{"case": "own:parse/woff2-notosans-subset-regular/metrics", "suite": "parse", "category": "intended", "reason": "The Go library does not read WOFF or WOFF2 wrappers: Brotli decompression is outside its standard-library-only scope, so Parse refuses a WOFF2 file with an unsupported-format error and callers unwrap the font first."}
+,{"case": "own:parse/woff2-notosans-subset-regular/names", "suite": "parse", "category": "intended", "reason": "The Go library does not read WOFF or WOFF2 wrappers: Brotli decompression is outside its standard-library-only scope, so Parse refuses a WOFF2 file with an unsupported-format error and callers unwrap the font first."}
+]}
