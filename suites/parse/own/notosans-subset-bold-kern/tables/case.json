@@ -1,0 +1,45 @@
+{
+ "id": "own:parse/notosans-subset-bold-kern/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff#table-directory"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Subset-Bold-kern.ttf",
+  "face": 0,
+  "font_sha256": "0fb14532fc531a98d1bd84f3343be6610542c6eec86188126db16749220c2530",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Subset-Bold-kern.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["GDEF", "GSUB", "OS/2", "cmap", "gasp", "glyf", "head", "hhea", "hmtx", "kern", "loca", "maxp", "name", "post", "COLR", "vhea", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "GDEF": true,
+   "GSUB": true,
+   "OS/2": true,
+   "cmap": true,
+   "gasp": true,
+   "glyf": true,
+   "head": true,
+   "hhea": true,
+   "hmtx": true,
+   "kern": true,
+   "loca": true,
+   "maxp": true,
+   "name": true,
+   "post": true,
+   "COLR": false,
+   "vhea": false,
+   "ZZZZ": false
+  }
+ }
+}

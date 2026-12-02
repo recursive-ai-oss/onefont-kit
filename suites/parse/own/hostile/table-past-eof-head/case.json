@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/table-past-eof-head",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "hostile/table-past-eof-head.ttf",
+  "face": 0,
+  "font_sha256": "3f5c58d320398c1c20804b24ea06235855a7edaf754b218507f8f0b5050b8b92",
+  "note": "the head directory entry's offset is past the end of the file",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/table-past-eof-head.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "error": "invalid-font"
+ }
+}

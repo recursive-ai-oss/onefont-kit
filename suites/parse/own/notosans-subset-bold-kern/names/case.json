@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosans-subset-bold-kern/names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Subset-Bold-kern.ttf",
+  "face": 0,
+  "font_sha256": "0fb14532fc531a98d1bd84f3343be6610542c6eec86188126db16749220c2530",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Subset-Bold-kern.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "names": ["family", "subfamily", "full", "postscript"]
+   }
+  }
+ },
+ "expect": {
+  "names": {
+   "family": "Noto Sans",
+   "subfamily": "Bold",
+   "full": "Noto Sans Bold",
+   "postscript": "NotoSans-Bold"
+  }
+ }
+}

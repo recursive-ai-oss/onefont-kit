@@ -1,0 +1,179 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using OneFont;
+
+namespace OneFontKit.Adapter;
+
+/// <summary>
+/// <c>parse</c> (docs/ops-parse.md): loads one face, then answers each query in the request from the library's
+/// public API. A refusal from the library becomes an error answer in the operation's fixed classes.
+/// </summary>
+internal sealed class ParseOperation : IOperation
+{
+    public string Name => "parse";
+
+    public void Run(Request request, Utf8JsonWriter answer)
+    {
+        RequestFont font = request.Fonts()[0];
+        FontFace face;
+        try
+        {
+            face = FontFace.Load(font.Data, font.Face);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            throw new OperationError("face-index-out-of-range", $"face {font.Face} is not in the file");
+        }
+        catch (FontFormatException e)
+        {
+            throw new OperationError("invalid-font", e.Message);
+        }
+
+        try
+        {
+            Answer(face, request.Args.GetProperty("queries"), answer);
+        }
+        catch (FontFormatException e)
+        {
+            throw new OperationError("invalid-font", e.Message);
+        }
+    }
+
+    private static void Answer(FontFace face, JsonElement queries, Utf8JsonWriter w)
+    {
+        w.WriteString("status", "ok");
+        foreach (JsonProperty q in queries.EnumerateObject())
+        {
+            switch (q.Name)
+            {
+                case "tables":
+                    w.WriteStartObject("tables");
+                    foreach (JsonElement tag in q.Value.EnumerateArray())
+                    {
+                        w.WriteBoolean(tag.GetString()!, face.HasTable(tag.GetString()!));
+                    }
+
+                    w.WriteEndObject();
+                    break;
+                case "metrics":
+                    w.WriteStartObject("metrics");
+                    foreach (JsonElement name in q.Value.EnumerateArray())
+                    {
+                        Metric(face, name.GetString()!, w);
+                    }
+
+                    w.WriteEndObject();
+                    break;
+                case "names":
+                    w.WriteStartObject("names");
+                    foreach (JsonElement role in q.Value.EnumerateArray())
+                    {
+                        string? text = role.GetString() switch
+                        {
+                            "family" => face.FamilyName,
+                            "subfamily" => face.SubfamilyName,
+                            "full" => face.FullName,
+                            "postscript" => face.PostScriptName,
+                            string other => throw new UnsupportedCase($"name role {other}"),
+                            _ => null,
+                        };
+                        w.WriteString(role.GetString()!, text);
+                    }
+
+                    w.WriteEndObject();
+                    break;
+                case "cmap":
+                    w.WriteStartObject("cmap");
+                    foreach (JsonElement cp in q.Value.EnumerateArray())
+                    {
+                        w.WriteNumber(cp.GetInt32().ToString(System.Globalization.CultureInfo.InvariantCulture), face.GetGlyphIndex(cp.GetInt32()));
+                    }
+
+                    w.WriteEndObject();
+                    break;
+                case "glyphs":
+                    w.WriteStartObject("glyphs");
+                    foreach (JsonElement g in q.Value.EnumerateArray())
+                    {
+                        int gid = g.GetInt32();
+                        w.WriteStartObject(gid.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                        w.WriteNumber("advance", Whole(face.GetAdvance(gid)));
+                        w.WriteNumber("lsb", Whole(face.GetLeftSideBearing(gid)));
+                        w.WriteEndObject();
+                    }
+
+                    w.WriteEndObject();
+                    break;
+                case "outlines":
+                    w.WriteStartObject("outlines");
+                    foreach (JsonElement g in q.Value.EnumerateArray())
+                    {
+                        int gid = g.GetInt32();
+                        w.WriteStartArray(gid.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                        face.GetOutline(gid).Write(new JsonSink(w));
+                        w.WriteEndArray();
+                    }
+
+                    w.WriteEndObject();
+                    break;
+                case "load":
+                    break;
+                default:
+                    throw new UnsupportedCase($"query {q.Name}");
+            }
+        }
+    }
+
+    private static int Whole(double v) => (int)Math.Round(v);
+
+    private static void Metric(FontFace face, string name, Utf8JsonWriter w)
+    {
+        FontMetrics m = face.Metrics;
+        switch (name)
+        {
+            case "units_per_em": w.WriteNumber(name, face.UnitsPerEm); break;
+            case "glyph_count": w.WriteNumber(name, face.GlyphCount); break;
+            case "outline_format": w.WriteString(name, face.IsCff ? "cff" : "truetype"); break;
+            case "ascender": w.WriteNumber(name, Whole(m.Ascender)); break;
+            case "descender": w.WriteNumber(name, Whole(m.Descender)); break;
+            case "line_gap": w.WriteNumber(name, Whole(m.LineGap)); break;
+            case "weight": w.WriteNumber(name, face.Weight); break;
+            case "underline_position": w.WriteNumber(name, Whole(m.UnderlinePosition)); break;
+            case "underline_thickness": w.WriteNumber(name, Whole(m.UnderlineThickness)); break;
+            case "strikeout_position": w.WriteNumber(name, Whole(m.StrikeoutPosition)); break;
+            case "strikeout_size": w.WriteNumber(name, Whole(m.StrikeoutSize)); break;
+            case "x_height": w.WriteNumber(name, Whole(m.XHeight)); break;
+            case "cap_height": w.WriteNumber(name, Whole(m.CapHeight)); break;
+            case "subscript_y_offset": w.WriteNumber(name, Whole(face.SubscriptYOffset)); break;
+            case "superscript_y_offset": w.WriteNumber(name, Whole(face.SuperscriptYOffset)); break;
+            default: throw new UnsupportedCase($"metric {name}");
+        }
+    }
+
+    /// <summary>Writes each segment the library replays as one command array of the answer.</summary>
+    private sealed class JsonSink(Utf8JsonWriter w) : IOutlineSink
+    {
+        public void MoveTo(float x, float y) => Command("M", x, y);
+
+        public void LineTo(float x, float y) => Command("L", x, y);
+
+        public void QuadTo(float cx, float cy, float x, float y) => Command("Q", cx, cy, x, y);
+
+        public void CubicTo(float c1x, float c1y, float c2x, float c2y, float x, float y) => Command("C", c1x, c1y, c2x, c2y, x, y);
+
+        public void Close() => Command("Z");
+
+        private void Command(string verb, params float[] numbers)
+        {
+            w.WriteStartArray();
+            w.WriteStringValue(verb);
+            foreach (float n in numbers)
+            {
+                w.WriteNumberValue(n);
+            }
+
+            w.WriteEndArray();
+        }
+    }
+}

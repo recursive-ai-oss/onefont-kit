@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/cff-truncated-3000",
+ "suite": "parse",
+ "origin": "own",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "hostile/cff-truncated-3000.ttf",
+  "face": 0,
+  "font_sha256": "d3a39dc10a713e2a3bb98416e7ac47696ca03771ddb68e8811587e048229bd9e",
+  "note": "an OpenType-CFF font cut at 3000 bytes",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/cff-truncated-3000.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

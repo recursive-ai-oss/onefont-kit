@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/ttc-offset-past-eof",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "hostile/ttc-offset-past-eof.ttf",
+  "face": 0,
+  "font_sha256": "2990fc4ba28d7632b093a754d3ba99decd3bc0eeb2e06324f56f5b55f3f872e7",
+  "note": "the first face's offset in the collection header is past the end of the file",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/ttc-offset-past-eof.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "error": "invalid-font"
+ }
+}

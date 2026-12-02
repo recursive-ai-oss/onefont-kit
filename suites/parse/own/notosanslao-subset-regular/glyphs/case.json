@@ -1,0 +1,124 @@
+{
+ "id": "own:parse/notosanslao-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansLao-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "1b984432b518672ce44b4ba85cf10b85d5e6c972e24a9d592ea5fdf6888a9945",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansLao-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 2, 12, 13, 19, 23, 29, 35, 37, 44, 47, 54, 59, 65, 70, 82, 87, 94, 106, 117, 119, 127, 129]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 503,
+    "lsb": 51
+   },
+   "1": {
+    "advance": 594,
+    "lsb": 48
+   },
+   "2": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "12": {
+    "advance": 566,
+    "lsb": 50
+   },
+   "13": {
+    "advance": 595,
+    "lsb": 59
+   },
+   "19": {
+    "advance": 973,
+    "lsb": 60
+   },
+   "23": {
+    "advance": 636,
+    "lsb": 60
+   },
+   "29": {
+    "advance": 614,
+    "lsb": 80
+   },
+   "35": {
+    "advance": 760,
+    "lsb": 35
+   },
+   "37": {
+    "advance": 619,
+    "lsb": 68
+   },
+   "44": {
+    "advance": 594,
+    "lsb": 60
+   },
+   "47": {
+    "advance": 620,
+    "lsb": 68
+   },
+   "54": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "59": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "65": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "70": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "82": {
+    "advance": 280,
+    "lsb": -35
+   },
+   "87": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "94": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "106": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "117": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "119": {
+    "advance": 586,
+    "lsb": 68
+   },
+   "127": {
+    "advance": 749,
+    "lsb": 64
+   },
+   "129": {
+    "advance": 578,
+    "lsb": 69
+   }
+  }
+ }
+}

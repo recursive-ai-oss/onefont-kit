@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/face-2-of-two-face-collection",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "NotoSans-Subset.ttc",
+  "face": 2,
+  "font_sha256": "6644f4660a2482471b22bbe625c9f77e7081bc364807d3a483759156b3701df3",
+  "note": "face 2 of a collection with two faces",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Subset.ttc", "face": 2}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "error": "face-index-out-of-range"
+ }
+}

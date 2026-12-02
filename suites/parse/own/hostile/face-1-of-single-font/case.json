@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/face-1-of-single-font",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "NotoSansHebrew-Subset-Regular.ttf",
+  "face": 1,
+  "font_sha256": "89d6ab25fa70e547a1df87f769ab8142fde074124f877fc3e85d0daa80e1d898",
+  "note": "face 1 of a file with one face",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansHebrew-Subset-Regular.ttf", "face": 1}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "error": "face-index-out-of-range"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosansmyanmar-subset-regular/names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansMyanmar-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "ed0de6dc79c4f9a52475bcb37e0c2c40c2c891d2f521080fef58f6603c170c03",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansMyanmar-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "names": ["family", "subfamily", "full", "postscript"]
+   }
+  }
+ },
+ "expect": {
+  "names": {
+   "family": "Noto Sans Myanmar",
+   "subfamily": "Regular",
+   "full": "Noto Sans Myanmar Regular",
+   "postscript": "NotoSansMyanmar-Regular"
+  }
+ }
+}
