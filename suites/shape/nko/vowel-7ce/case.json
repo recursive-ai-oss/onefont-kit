@@ -1,0 +1,39 @@
+{
+ "id": "harfbuzz:shape/nko/vowel-7ce",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/nko",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "vowel"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansNKo-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Nkoo",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 16, "cluster": 0, "ax": 593, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

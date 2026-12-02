@@ -1,0 +1,37 @@
+{
+ "id": "own:parse/notosanscjkkr-subset-hangul/metrics-os2-post",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/post"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansCJKkr-Subset-Hangul.otf",
+  "face": 0,
+  "font_sha256": "ed9d44f5f4b48adcd6bc15ff1dc587c58a8c9380de3ae6196571ebba5e95296a",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansCJKkr-Subset-Hangul.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["weight", "underline_position", "underline_thickness", "strikeout_position", "strikeout_size", "x_height", "cap_height", "subscript_y_offset", "superscript_y_offset"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "weight": 400,
+   "underline_position": -125,
+   "underline_thickness": 50,
+   "strikeout_position": 325,
+   "strikeout_size": 50,
+   "x_height": 543,
+   "cap_height": 733,
+   "subscript_y_offset": 75,
+   "superscript_y_offset": 350
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/kharoshthi/digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKharoshthi-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Khar",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 58, "cluster": 4, "ax": 493, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 57, "cluster": 3, "ax": 634, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 56, "cluster": 2, "ax": 871, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 55, "cluster": 1, "ax": 628, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 54, "cluster": 0, "ax": 325, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

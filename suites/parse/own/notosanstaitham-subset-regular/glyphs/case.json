@@ -1,0 +1,128 @@
+{
+ "id": "own:parse/notosanstaitham-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansTaiTham-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "f54b9d3d9b1799b13b7ad45fab79c93510181504eacfbac554a25857b69cbf15",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansTaiTham-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 71, 142, 213, 284, 355, 427, 498, 501, 507, 521, 539, 555, 569, 599, 614, 622, 628, 634, 640, 644, 661, 711, 782]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 619,
+    "lsb": 104
+   },
+   "1": {
+    "advance": 1908,
+    "lsb": 81
+   },
+   "71": {
+    "advance": 1296,
+    "lsb": 78
+   },
+   "142": {
+    "advance": 1596,
+    "lsb": 81
+   },
+   "213": {
+    "advance": 1046,
+    "lsb": 98
+   },
+   "284": {
+    "advance": 1640,
+    "lsb": 81
+   },
+   "355": {
+    "advance": 1540,
+    "lsb": 81
+   },
+   "427": {
+    "advance": 1570,
+    "lsb": 81
+   },
+   "498": {
+    "advance": 570,
+    "lsb": 52
+   },
+   "501": {
+    "advance": 713,
+    "lsb": 88
+   },
+   "507": {
+    "advance": 671,
+    "lsb": 78
+   },
+   "521": {
+    "advance": 718,
+    "lsb": 73
+   },
+   "539": {
+    "advance": 921,
+    "lsb": 88
+   },
+   "555": {
+    "advance": 623,
+    "lsb": 81
+   },
+   "569": {
+    "advance": 0,
+    "lsb": -522
+   },
+   "599": {
+    "advance": 604,
+    "lsb": 74
+   },
+   "614": {
+    "advance": 512,
+    "lsb": 127
+   },
+   "622": {
+    "advance": 724,
+    "lsb": 54
+   },
+   "628": {
+    "advance": 391,
+    "lsb": 0
+   },
+   "634": {
+    "advance": 0,
+    "lsb": 0
+   },
+   "640": {
+    "advance": 0,
+    "lsb": -834
+   },
+   "644": {
+    "advance": 0,
+    "lsb": -457
+   },
+   "661": {
+    "advance": 0,
+    "lsb": -444
+   },
+   "711": {
+    "advance": 0,
+    "lsb": -496
+   },
+   "782": {
+    "advance": 254,
+    "lsb": 77
+   }
+  }
+ }
+}

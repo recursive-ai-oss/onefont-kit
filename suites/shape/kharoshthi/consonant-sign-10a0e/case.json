@@ -1,0 +1,40 @@
+{
+ "id": "harfbuzz:shape/kharoshthi/consonant-sign-10a0e",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "sign"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKharoshthi-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Khar",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 12, "cluster": 0, "ax": 0, "ay": 0, "dx": 462, "dy": -17},
+   {"gid": 27, "cluster": 0, "ax": 711, "ay": 0, "dx": 110, "dy": 0}
+  ]
+ }
+}

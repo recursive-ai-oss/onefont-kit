@@ -1,0 +1,41 @@
+{
+ "id": "harfbuzz:shape/taitham/conjunct-zwj",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "joiner"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansTaiTham-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Lana",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 492, "cluster": 0, "ax": 1058, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 554, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 628, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

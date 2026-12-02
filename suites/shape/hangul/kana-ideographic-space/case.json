@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/hangul/kana-ideographic-space",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/versions/latest/",
+  "https://www.unicode.org/charts/PDF/U1100.pdf",
+  "https://learn.microsoft.com/typography/opentype/spec/features_ko#ljmo",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub"
+ ],
+ "tags": [
+  "kana",
+  "space"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCJKkr-Subset-Hangul.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Kana",
+   "language": "ja",
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 277, "cluster": 0, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 275, "cluster": 1, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 279, "cluster": 2, "ax": 1000, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

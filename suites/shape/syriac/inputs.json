@@ -1,0 +1,1142 @@
+{
+ "font": {
+  "path": "NotoSansSyriac-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "rtl",
+ "script": "Syrc",
+ "language": null,
+ "features": [],
+ "tags": [
+  "syriac",
+  "joining"
+ ],
+ "revision": null,
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/syriac",
+  "https://learn.microsoft.com/typography/opentype/spec/features_fj#fin2",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "cases": [
+  {
+   "name": "letter-alaph",
+   "codepoints": [
+    1808
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-beth",
+   "codepoints": [
+    1810
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-gamal",
+   "codepoints": [
+    1811
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-dalath",
+   "codepoints": [
+    1813
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-he",
+   "codepoints": [
+    1815
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-waw",
+   "codepoints": [
+    1816
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-zain",
+   "codepoints": [
+    1817
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-kaph",
+   "codepoints": [
+    1823
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-lamadh",
+   "codepoints": [
+    1824
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-mim",
+   "codepoints": [
+    1825
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-nun",
+   "codepoints": [
+    1826
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-rish",
+   "codepoints": [
+    1834
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-taw",
+   "codepoints": [
+    1836
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "alaph-after-kaph",
+   "codepoints": [
+    1823,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-beth",
+   "codepoints": [
+    1810,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-lamadh",
+   "codepoints": [
+    1824,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-dalath",
+   "codepoints": [
+    1813,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-rish",
+   "codepoints": [
+    1834,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-he",
+   "codepoints": [
+    1815,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-waw",
+   "codepoints": [
+    1816,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-zain",
+   "codepoints": [
+    1817,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-taw",
+   "codepoints": [
+    1836,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-alaph",
+   "codepoints": [
+    1808,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-heth",
+   "codepoints": [
+    1818,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-sadhe",
+   "codepoints": [
+    1832,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-mim",
+   "codepoints": [
+    1825,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "fin2",
+    "fin3"
+   ]
+  },
+  {
+   "name": "alaph-after-two-dual",
+   "codepoints": [
+    1823,
+    1810,
+    1808
+   ],
+   "tags": [
+    "alaph"
+   ]
+  },
+  {
+   "name": "alaph-after-dalath-medial",
+   "codepoints": [
+    1810,
+    1813,
+    1808
+   ],
+   "tags": [
+    "alaph"
+   ]
+  },
+  {
+   "name": "alaph-after-zwj",
+   "codepoints": [
+    1813,
+    8205,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "joiner"
+   ]
+  },
+  {
+   "name": "alaph-after-zwnj",
+   "codepoints": [
+    1823,
+    8204,
+    1808
+   ],
+   "tags": [
+    "alaph",
+    "joiner"
+   ]
+  },
+  {
+   "name": "alaph-after-space",
+   "codepoints": [
+    1823,
+    32,
+    1808
+   ],
+   "tags": [
+    "alaph"
+   ]
+  },
+  {
+   "name": "alaph-before-letter",
+   "codepoints": [
+    1808,
+    1810
+   ],
+   "tags": [
+    "alaph"
+   ]
+  },
+  {
+   "name": "alaph-initial-and-final",
+   "codepoints": [
+    1808,
+    1824,
+    1808
+   ],
+   "tags": [
+    "alaph"
+   ]
+  },
+  {
+   "name": "alaph-medial",
+   "codepoints": [
+    1810,
+    1808,
+    1810
+   ],
+   "tags": [
+    "alaph",
+    "med2"
+   ]
+  },
+  {
+   "name": "alaph-medial-after-dalath",
+   "codepoints": [
+    1813,
+    1808,
+    1810
+   ],
+   "tags": [
+    "alaph",
+    "med2"
+   ]
+  },
+  {
+   "name": "alaph-medial-after-rish",
+   "codepoints": [
+    1834,
+    1808,
+    1825
+   ],
+   "tags": [
+    "alaph",
+    "med2"
+   ]
+  },
+  {
+   "name": "alaph-medial-before-dalath",
+   "codepoints": [
+    1810,
+    1808,
+    1813
+   ],
+   "tags": [
+    "alaph",
+    "med2"
+   ]
+  },
+  {
+   "name": "word-malka",
+   "codepoints": [
+    1825,
+    1824,
+    1823,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-suryaya",
+   "codepoints": [
+    1827,
+    1816,
+    1834,
+    1821,
+    1821,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-alaha",
+   "codepoints": [
+    1808,
+    1824,
+    1815,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-shlama",
+   "codepoints": [
+    1835,
+    1824,
+    1825,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-yeshua",
+   "codepoints": [
+    1821,
+    1835,
+    1816,
+    1829
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-ktaba",
+   "codepoints": [
+    1823,
+    1836,
+    1810,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-marya",
+   "codepoints": [
+    1825,
+    1834,
+    1821,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-bereshit",
+   "codepoints": [
+    1810,
+    1834,
+    1821,
+    1835,
+    1821,
+    1836
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-abba",
+   "codepoints": [
+    1808,
+    1810,
+    1810,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-nuhra",
+   "codepoints": [
+    1826,
+    1816,
+    1815,
+    1834,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-mshiha",
+   "codepoints": [
+    1825,
+    1835,
+    1821,
+    1818,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-alma",
+   "codepoints": [
+    1808,
+    1824,
+    1825,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "words-with-space",
+   "codepoints": [
+    1825,
+    1824,
+    1823,
+    1808,
+    32,
+    1826,
+    1816,
+    1815,
+    1834,
+    1808
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "mark-pthaha",
+   "codepoints": [
+    1810,
+    1840
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "mark-zqapha",
+   "codepoints": [
+    1810,
+    1843,
+    1835
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "mark-rbasa",
+   "codepoints": [
+    1825,
+    1846,
+    1824,
+    1823
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "marks-word",
+   "codepoints": [
+    1823,
+    1836,
+    1843,
+    1810,
+    1843,
+    1808
+   ],
+   "tags": [
+    "mark",
+    "word"
+   ]
+  },
+  {
+   "name": "mark-below-and-above",
+   "codepoints": [
+    1810,
+    1849,
+    1840
+   ],
+   "tags": [
+    "mark",
+    "stack"
+   ]
+  },
+  {
+   "name": "mark-qushshaya",
+   "codepoints": [
+    1810,
+    1857
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "mark-rukkakha",
+   "codepoints": [
+    1810,
+    1858
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "mark-linea-occultans",
+   "codepoints": [
+    1810,
+    1863
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "mark-after-alaph",
+   "codepoints": [
+    1808,
+    1840
+   ],
+   "tags": [
+    "mark",
+    "alaph"
+   ]
+  },
+  {
+   "name": "mark-between-joining",
+   "codepoints": [
+    1810,
+    1840,
+    1824
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "mark-on-final-alaph",
+   "codepoints": [
+    1823,
+    1808,
+    1840
+   ],
+   "tags": [
+    "mark",
+    "alaph"
+   ]
+  },
+  {
+   "name": "mark-arabic-fatha",
+   "codepoints": [
+    1810,
+    1614
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "mark-dotted-circle",
+   "codepoints": [
+    9676,
+    1840
+   ],
+   "tags": [
+    "mark",
+    "broken"
+   ]
+  },
+  {
+   "name": "mark-alone",
+   "codepoints": [
+    1840
+   ],
+   "tags": [
+    "mark",
+    "broken"
+   ]
+  },
+  {
+   "name": "mark-after-space",
+   "codepoints": [
+    32,
+    1840
+   ],
+   "tags": [
+    "mark",
+    "broken"
+   ]
+  },
+  {
+   "name": "zwj-between-letters",
+   "codepoints": [
+    1825,
+    8205,
+    1824
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "zwnj-between-letters",
+   "codepoints": [
+    1825,
+    8204,
+    1824
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "zwj-after-final-letter",
+   "codepoints": [
+    1813,
+    8205
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "zwj-before-letter",
+   "codepoints": [
+    8205,
+    1810
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "tatweel-between",
+   "codepoints": [
+    1810,
+    1600,
+    1824
+   ],
+   "tags": [
+    "tatweel"
+   ]
+  },
+  {
+   "name": "tatweel-alaph",
+   "codepoints": [
+    1823,
+    1600,
+    1808
+   ],
+   "tags": [
+    "tatweel",
+    "alaph"
+   ]
+  },
+  {
+   "name": "abbreviation-mark",
+   "codepoints": [
+    1807,
+    1825,
+    1824
+   ],
+   "tags": [
+    "abbreviation"
+   ]
+  },
+  {
+   "name": "abbreviation-mark-after",
+   "codepoints": [
+    1825,
+    1824,
+    1807
+   ],
+   "tags": [
+    "abbreviation"
+   ]
+  },
+  {
+   "name": "punctuation",
+   "codepoints": [
+    1792,
+    1793,
+    1794,
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800,
+    1801,
+    1802,
+    1803,
+    1804,
+    1805
+   ],
+   "tags": [
+    "punctuation"
+   ]
+  },
+  {
+   "name": "punctuation-in-word",
+   "codepoints": [
+    1825,
+    1824,
+    1793,
+    1823,
+    1808
+   ],
+   "tags": [
+    "punctuation"
+   ]
+  },
+  {
+   "name": "digits",
+   "codepoints": [
+    48,
+    49,
+    50,
+    51
+   ],
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "digits-after-letters",
+   "codepoints": [
+    1825,
+    1824,
+    32,
+    49,
+    50
+   ],
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "persian-extensions",
+   "codepoints": [
+    1869,
+    1870,
+    1871
+   ],
+   "tags": [
+    "extension"
+   ]
+  },
+  {
+   "name": "ligature-shin-lamadh",
+   "codepoints": [
+    1824,
+    1835,
+    1808
+   ],
+   "tags": [
+    "rlig"
+   ]
+  },
+  {
+   "name": "feature-off-fin2",
+   "codepoints": [
+    1813,
+    1808,
+    1810,
+    1808,
+    1823,
+    1808
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-fin2"
+   ]
+  },
+  {
+   "name": "feature-off-fin3",
+   "codepoints": [
+    1813,
+    1808,
+    1810,
+    1808,
+    1823,
+    1808
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-fin3"
+   ]
+  },
+  {
+   "name": "feature-off-med2",
+   "codepoints": [
+    1813,
+    1808,
+    1810,
+    1808,
+    1823,
+    1808
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-med2"
+   ]
+  },
+  {
+   "name": "feature-off-fina",
+   "codepoints": [
+    1813,
+    1808,
+    1810,
+    1808,
+    1823,
+    1808
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-fina"
+   ]
+  },
+  {
+   "name": "feature-off-medi",
+   "codepoints": [
+    1813,
+    1808,
+    1810,
+    1808,
+    1823,
+    1808
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-medi"
+   ]
+  },
+  {
+   "name": "feature-off-init",
+   "codepoints": [
+    1813,
+    1808,
+    1810,
+    1808,
+    1823,
+    1808
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-init"
+   ]
+  },
+  {
+   "name": "feature-off-rlig",
+   "codepoints": [
+    1813,
+    1808,
+    1810,
+    1808,
+    1823,
+    1808
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-rlig"
+   ]
+  },
+  {
+   "name": "feature-off-ccmp",
+   "codepoints": [
+    1813,
+    1808,
+    1810,
+    1808,
+    1823,
+    1808
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-ccmp"
+   ]
+  },
+  {
+   "name": "feature-salt",
+   "codepoints": [
+    1823,
+    1808,
+    1810
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+salt"
+   ]
+  },
+  {
+   "name": "feature-ss01",
+   "codepoints": [
+    1823,
+    1808,
+    1810
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+ss01"
+   ]
+  },
+  {
+   "name": "feature-ss02",
+   "codepoints": [
+    1823,
+    1808,
+    1810
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+ss02"
+   ]
+  },
+  {
+   "name": "feature-stch",
+   "codepoints": [
+    1808,
+    1807,
+    1810
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+stch"
+   ]
+  },
+  {
+   "name": "language-syr",
+   "codepoints": [
+    1825,
+    1824,
+    1823,
+    1808
+   ],
+   "tags": [
+    "language"
+   ],
+   "language": "syr"
+  },
+  {
+   "name": "script-arab-forced",
+   "codepoints": [
+    1825,
+    1824,
+    1823,
+    1808
+   ],
+   "tags": [
+    "script"
+   ],
+   "script": "Arab"
+  }
+ ]
+}

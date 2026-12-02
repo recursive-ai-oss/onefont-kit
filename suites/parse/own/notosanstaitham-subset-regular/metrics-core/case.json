@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosanstaitham-subset-regular/metrics-core",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/head", "https://learn.microsoft.com/typography/opentype/spec/maxp"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansTaiTham-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "f54b9d3d9b1799b13b7ad45fab79c93510181504eacfbac554a25857b69cbf15",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansTaiTham-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "units_per_em": 1000,
+   "glyph_count": 783,
+   "outline_format": "truetype"
+  }
+ }
+}

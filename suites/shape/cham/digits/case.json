@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/cham/digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCham-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cham",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 7, "cluster": 0, "ax": 634, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 8, "cluster": 1, "ax": 565, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 9, "cluster": 2, "ax": 956, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 3, "ax": 938, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 11, "cluster": 4, "ax": 841, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

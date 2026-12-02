@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/nko/feature-off-aalt",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/nko",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "feature"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansNKo-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Nkoo",
+   "language": null,
+   "features": [
+    "-aalt"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 52, "cluster": 4, "ax": 0, "ay": 0, "dx": 195, "dy": 0},
+   {"gid": 61, "cluster": 4, "ax": 265, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 122, "cluster": 3, "ax": 544, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 77, "cluster": 2, "ax": 551, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 122, "cluster": 1, "ax": 544, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 87, "cluster": 0, "ax": 685, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
