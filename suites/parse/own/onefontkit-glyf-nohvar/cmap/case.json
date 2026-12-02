@@ -1,0 +1,42 @@
+{
+ "id": "own:parse/onefontkit-glyf-nohvar/cmap",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/cmap"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Glyf-NoHVAR.ttf",
+  "face": 0,
+  "font_sha256": "95c45b7b5819ff670cecea7da3fe98f477a2d127d84a4bf1629d3a7f24e315b2",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Glyf-NoHVAR.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "cmap": [0, 31, 32, 65, 66, 73, 84, 86, 180, 193, 769, 770, 65535, 1114111]
+   }
+  }
+ },
+ "expect": {
+  "cmap": {
+   "0": 0,
+   "31": 0,
+   "32": 1,
+   "65": 2,
+   "66": 4,
+   "73": 3,
+   "84": 5,
+   "86": 6,
+   "180": 10,
+   "193": 12,
+   "769": 11,
+   "770": 0,
+   "65535": 0,
+   "1114111": 0
+  }
+ }
+}

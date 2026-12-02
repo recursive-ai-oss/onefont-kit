@@ -1,0 +1,52 @@
+{
+ "id": "own:parse/onefontkit-cff2/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2.otf",
+  "face": 0,
+  "font_sha256": "b33a84a3c43b948a76eb9732464e7b6fdba5d039134d9c51e9cfaec7f8afcb10",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 2, 3, 4, 5]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 500,
+    "lsb": 0
+   },
+   "1": {
+    "advance": 360,
+    "lsb": 0
+   },
+   "2": {
+    "advance": 360,
+    "lsb": 0
+   },
+   "3": {
+    "advance": 400,
+    "lsb": 0
+   },
+   "4": {
+    "advance": 310,
+    "lsb": 0
+   },
+   "5": {
+    "advance": 340,
+    "lsb": 0
+   }
+  }
+ }
+}

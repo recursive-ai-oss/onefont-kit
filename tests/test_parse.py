@@ -174,6 +174,13 @@ class SuiteTests(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
 
+    @unittest.skipUnless(os.environ.get("KIT_RECORD_PYTHON"),
+                         "KIT_RECORD_PYTHON is not set: point it at a Python with fonttools to check the synthetic fonts")
+    def test_the_synthetic_fonts_can_be_built_again(self):
+        r = subprocess.run([os.environ["KIT_RECORD_PYTHON"], str(ROOT / "tools" / "record" / "synth.py"), "--check"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+
 
 if __name__ == "__main__":
     unittest.main()

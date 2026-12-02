@@ -15,6 +15,9 @@ Input is `suites/shape/<group>/inputs.json`:
      "refs": [...], "tags": [...], "revision": "<commit of the seed repository>",
      "cases": [{"name": "liga-fi", "text": "fi", "features": ["-liga"], "note": "..."}, ...]}
 
+A group or case may set `"witness": "instancer"`: the recorder then also pins the instance with fontTools'
+instancer and requires HarfBuzz on that static font to give the same glyphs (needs `fonttools`).
+
 A case may add `variations`, an object from axis tag to user-space value (docs/variations.md).
 
 A case sets `text` (a string, written with JSON escapes for anything invisible) or `codepoints`, and may
@@ -89,6 +92,30 @@ def shape(hb, text: str, font_ref: dict, args: dict) -> list[dict]:
     return glyphs
 
 
+_baked: dict = {}
+
+
+def instancer_witness(hb, font_ref: dict, variations: dict) -> list[dict] | None:
+    """Pins the instance with fontTools' instancer into a static font, which is the second witness for a
+    variable-font case: HarfBuzz shaping that static font with no variations must give the same glyphs.
+    Returns the static font, or None when the font has no axes."""
+    import io
+
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
+
+    data = (FONTS / font_ref["path"]).read_bytes()
+    axes = hb.Face(data).axis_infos
+    full = {a.tag: min(max(variations.get(a.tag, a.default_value), a.min_value), a.max_value) for a in axes}
+    key = (font_ref["path"], tuple(sorted(full.items())))
+    if key not in _baked:
+        out = instancer.instantiateVariableFont(TTFont(io.BytesIO(data)), full, inplace=False)
+        buf = io.BytesIO()
+        out.save(buf)
+        _baked[key] = buf.getvalue()
+    return _baked[key]
+
+
 def glyph_lines(glyphs: list[dict]) -> str:
     if not glyphs:
         return "[]"
@@ -111,12 +138,33 @@ def render(hb, group: str, spec: dict, case: dict, versions: dict) -> dict[str, 
     if get("variations"):
         args["variations"] = get("variations")
     glyphs = shape(hb, text, font_ref, args)
+    if get("witness") == "instancer":
+        import fontTools
+
+        static = instancer_witness(hb, font_ref, args.get("variations") or {})
+        buf = hb.Buffer()
+        buf.add_codepoints([ord(c) for c in text])
+        buf.direction, buf.script = args["direction"], args["script"]
+        if args.get("language"):
+            buf.language = args["language"]
+        face = hb.Face(static)
+        font = hb.Font(face)
+        font.scale = (face.upem, face.upem)
+        hb.shape(font, buf, dict(parse_feature(f) for f in args.get("features", [])))
+        again = [{"gid": i.codepoint, "cluster": i.cluster, "ax": p.x_advance, "ay": p.y_advance,
+                  "dx": p.x_offset, "dy": p.y_offset} for i, p in zip(buf.glyph_infos or [], buf.glyph_positions or [])]
+        if again != glyphs:
+            raise SystemExit(f"{group}/{case['name']}: HarfBuzz at the instance and on the instancer's static font differ:\n"
+                             f"{glyphs}\n{again}")
+        witness = f"fontTools {fontTools.version} instancer"
 
     prov = {"harfbuzz": versions["harfbuzz"], "uharfbuzz": versions["uharfbuzz"]}
     if get("revision"):
         prov["revision"] = get("revision")
     if get("seed"):
         prov["seed"] = get("seed")
+    if get("witness") == "instancer":
+        prov["witness"] = witness
     if case.get("note"):
         prov["note"] = case["note"]
     meta = {

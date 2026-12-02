@@ -30,6 +30,10 @@ class VendoredDataTests(unittest.TestCase):
             texts = [q.name for q in fonts.iterdir() if q.name.startswith(("OFL", "LICENSE", "LICENCE"))]
             self.assertTrue(texts, "fonts/ holds no licence text")
             self.assertRegex(note, r"OFL-1\.1|Apache-2\.0")
+            for name in re.findall(r"`(synthetic/[^`]+\.(?:ttf|otf))`", note):
+                self.assertTrue((fonts / name).is_file(), f"{name} is listed but missing")
+            if "CC0-1.0" in note:
+                self.assertTrue((fonts / "synthetic" / "LICENSE-CC0.txt").is_file())
 
 
 if __name__ == "__main__":

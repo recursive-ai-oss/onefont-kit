@@ -30,13 +30,13 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 |---|---:|---:|---:|---:|---:|
 | Reading a font (`parse`) | 20 | 9 | 3 | 4 | 4 |
 | Outlines (`outlines`) | 7 | 4 | 1 | 2 | 0 |
-| Variable fonts (`variations`) | 20 | 6 | 8 | 4 | 2 |
+| Variable fonts (`variations`) | 20 | 12 | 3 | 3 | 2 |
 | Shaping (`shape`) | 24 | 13 | 2 | 6 | 3 |
 | Bidirectional text (`bidi`) | 6 | 5 | 0 | 0 | 1 |
 | Segmentation (`segment`) | 10 | 4 | 1 | 3 | 2 |
 | Unicode properties (`properties`) | 2 | 0 | 0 | 2 | 0 |
 | Font fallback (`fallback`) | 5 | 3 | 0 | 1 | 1 |
-| **All** | **94** | **44** | **15** | **22** | **13** |
+| **All** | **94** | **50** | **10** | **21** | **13** |
 
 ## Reading a font
 
@@ -90,12 +90,12 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | V9 | `Variations` | The coordinates the face was made with, after clamping | none | - | unmapped |
 | V10 | `GetNormalizedCoordinates()` | The instance's normalised coordinates after `avar` (2.14 grid; empty at the default) | none: needs a `parse` query `normalized` | only visible through outlines and advances | unmapped |
 | V11 | `avar` version 1 maps | Piecewise-linear remapping of normalised values | `variations` | `wght-500`, `wght-650`, `wght-250`, `wdth` cases (both fonts have `avar`) | covered |
-| V12 | `gvar` | Shared and private points, intermediate regions, IUP, composite offsets, phantom points | `parse` `outlines`, `advances` | the TrueType font (153 of its 863 tuples omit points; 61 composites vary); intermediate regions and phantom-point advances are not singled out | partial |
-| V13 | CFF2 `blend`, `vsindex` | Outlines at an instance from the item variation store | `parse` `outlines` | one font, one axis, `vsindex` 0 only | partial |
-| V14 | `HVAR` advances and left side bearings; phantom points without `HVAR` | Advances and bearings at an instance | `parse` `advances`; `shape` | advances covered; bearings at an instance are not asked; no font without `HVAR` | partial |
-| V15 | `MVAR` and the metrics it moves | `hasc`, `hdsc`, `hlgp`, `tasc`, `tdsc`, `tlgp`, `hcla`, `hcld`, `xhgt`, `cpht`, `und*`, `stro*`, `sbx*`, `spx*` | `parse` `metrics` with `variations` | the font's `MVAR` has only `xhgt` and `stro`; the other tags are not exercised | partial |
-| V16 | `GPOS` variation indices in value records and anchors (GDEF 1.3 store) | Positioning values that change with the instance | `shape` `variations` | `harfbuzz:shape/variable/kerning-wght-900` and others; whether the fonts' GPOS carry variation indices is not established | partial |
-| V17 | `FeatureVariations` in `GSUB` and `GPOS`, `rvrn` | The first matching record swaps feature tables | `shape` `variations` | no font carries the table | unmapped |
+| V12 | `gvar` | Shared and private points, intermediate regions, IUP, composite offsets, phantom points | `parse` `outlines`, `advances` | the TrueType font (153 of its 863 tuples omit points; 61 composites vary); `own:parse/onefontkit-glyf*/*` (12 instances each: shared and private point sets, a tuple omitting points that IUP infers, the intermediate region (0, 0.5, 1) at 525, 650 and 775, a composite, phantom points), second witness the instancer | covered |
+| V13 | CFF2 `blend`, `vsindex` | Outlines at an instance from the item variation store | `parse` `outlines` | `own:parse/onefontkit-cff2/*` and `harfbuzz:shape/synthetic-cff2/*`: `vsindex` 0, 1 and 2 in charstrings, a private dict default `vsindex`, a local subroutine under a blend, two font dicts; `onefontkit-cff2-fdselect4` is the same with FDSelect format 4 | covered |
+| V14 | `HVAR` advances and left side bearings; phantom points without `HVAR` | Advances and bearings at an instance | `parse` `advances`; `shape` | advances with `HVAR` (`onefontkit-glyf`, `onefontkit-cff2`) and without it, from `gvar`'s phantom points (`onefontkit-glyf-nohvar`, `harfbuzz:shape/synthetic-glyf-nohvar/*`). Bearings at an instance are not observable through HarfBuzz and wait for the `glyphs` query at an instance (package 3) | covered (advances); bearings with package 3 |
+| V15 | `MVAR` and the metrics it moves | `hasc`, `hdsc`, `hlgp`, `tasc`, `tdsc`, `tlgp`, `hcla`, `hcld`, `xhgt`, `cpht`, `und*`, `stro*`, `sbx*`, `spx*` | `parse` `metrics` with `variations` | `own:parse/onefontkit-glyf*/*`: `MVAR` with `hasc`, `hdsc`, `hlgp`, `hcla`, `hcld`, `xhgt`, `cpht`, `undo`, `unds`, `stro`, `strs`, `sbyo`, `spyo`, `sbxo`, `sbxs`, `spxo`, `spxs`, each with its own deltas per axis (`tasc`, `tdsc` and `tlgp` are not tags of the `MVAR` specification; the typographic metrics go through `hasc`, `hdsc`, `hlgp`) | covered |
+| V16 | `GPOS` variation indices in value records and anchors (GDEF 1.3 store) | Positioning values that change with the instance | `shape` `variations` | `harfbuzz:shape/variable/kerning-wght-900` and others; `harfbuzz:shape/synthetic-glyf/kern-device-*` (pair values) and `mark-anchors-*` (mark-to-base anchors) over a GDEF 1.3 store, with the instancer as second witness | covered |
+| V17 | `FeatureVariations` in `GSUB` and `GPOS`, `rvrn` | The first matching record swaps feature tables | `shape` `variations` `harfbuzz:shape/synthetic-glyf/rvrn-*` (GSUB `rvrn`: both sides of a boundary, one and two axes, overlapping records) and `kern-featurevariations-*` (GPOS `kern` records, the first matching record wins) | covered |
 | V18 | `Weight` and `IsBold` follow `wght` at an instance | A reported style that tracks the weight axis | `parse` `metrics` `weight` (contract: the font's field) | see P8 | partial (the contract and the library differ; one of them needs a decision) |
 | V19 | damaged variation tables (`fvar`, `avar`, `gvar`, `HVAR`, `MVAR`) | A header that cannot be read is ignored; bad glyph data is a font error | `parse` `robust` with `variations` | `own:parse/hostile/variable-*` (20 cases, default and `wght=700`) | covered |
 | V20 | bounds: 64 axes, 4,096 instances, 4,095 tuples per glyph | Library limits | none | - | API shape only (implementation limits, not family behaviour; survival is in work package 9) |
@@ -229,6 +229,8 @@ tool, never a library under test. Sizes: S about a day, M two to three days, L a
   recorder.
 
 ### 4. variations: fonts that exercise every table (L). Rows V12, V13, V14, V15, V16, V17
+
+- **Done.** Four synthetic fonts in `fonts/synthetic/` (built by `tools/record/synth.py`, CC0): `OneFontKit-Glyf`, `-Glyf-NoHVAR`, `-Cff2`, `-Cff2-FDSelect4`. Parse cases at 10 to 12 instances each and three shape groups, each expectation with two witnesses (HarfBuzz and the fontTools instancer). Reference-library failures: `MVAR` `hasc`/`hdsc`/`hlgp` not applied to ascender, descender and line gap; FDSelect format 4 unreadable. Both are recorded deviations.
 
 - **Contract.** None. Cases use the existing `variations` argument.
 - **Expectations.** HarfBuzz at the coordinates, cross-checked with the fontTools instancer, as for the

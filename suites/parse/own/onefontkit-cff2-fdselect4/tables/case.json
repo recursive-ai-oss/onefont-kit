@@ -1,0 +1,43 @@
+{
+ "id": "own:parse/onefontkit-cff2-fdselect4/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff#table-directory"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2-FDSelect4.otf",
+  "face": 0,
+  "font_sha256": "dcba3a4eac8518dc5a2362a3f3916ce8138646bbc940573f5ade240b4fd1bbd4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2-FDSelect4.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["CFF2", "HVAR", "OS/2", "STAT", "cmap", "fvar", "head", "hhea", "hmtx", "maxp", "name", "post", "COLR", "vhea", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "CFF2": true,
+   "HVAR": true,
+   "OS/2": true,
+   "STAT": true,
+   "cmap": true,
+   "fvar": true,
+   "head": true,
+   "hhea": true,
+   "hmtx": true,
+   "maxp": true,
+   "name": true,
+   "post": true,
+   "COLR": false,
+   "vhea": false,
+   "ZZZZ": false
+  }
+ }
+}

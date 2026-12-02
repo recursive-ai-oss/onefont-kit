@@ -31,6 +31,10 @@ uv pip install --python "$VENV/bin/python" uharfbuzz==0.57.0
 `KIT_RECORD_PYTHON=$VENV/bin/python bin/kit test` also runs the `check` as part of the kit's own tests; without
 the variable that test is skipped and says so.
 
+A group or case may also set `"witness": "instancer"`: the recorder then pins the instance with fontTools' instancer
+(fonttools 4.69.1) and refuses to write the case unless HarfBuzz on that static font gives the same glyphs. The
+variable-font groups built on `fonts/synthetic/` use it, so each of their expectations has two witnesses.
+
 A `variations` object in a group's defaults or a case (axis tag to user-space value, as in
 [variations.md](variations.md)) is set on a fresh HarfBuzz font for that case, so one case's coordinates never
 reach another. The `parse` suite has its own recorder, `tools/record/parse.py` ([ops-parse.md](ops-parse.md),
@@ -56,3 +60,11 @@ A new group is a new `suites/shape/<group>/inputs.json`.
 Inputs come from the tests and test data of onefont-csharp at the revision the case's `provenance.revision`
 names, and from cases written for the kit. The library's golden digests are not used: they are hashes of its
 own output.
+
+## The synthetic fonts
+
+`fonts/synthetic/` is built, not downloaded: `tools/record/synth.py` makes the fonts with fontTools 4.69.1 as a
+black box (its font builder, feature compiler and variable-font builder, plus the CFF2 table written as ttx XML)
+and `synth.py --check` fails when a committed font differs from what the tool builds now. Timestamps are fixed
+and nothing is random, so the bytes are reproducible with the pinned version. The fonts are CC0
+(`fonts/synthetic/LICENSE-CC0.txt`); the parse and shape recorders pick them up like any other font.
