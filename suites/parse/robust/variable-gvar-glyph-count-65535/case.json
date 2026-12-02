@@ -1,0 +1,74 @@
+{
+ "id": "own:parse/robust/variable-gvar-glyph-count-65535",
+ "suite": "parse",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-gvar-glyph-count-65535.ttf",
+  "face": 0,
+  "font_sha256": "3433e98b8f9f56d3cec081b1ecf03b6cd60d13f4a58ee5469276050bb0b46b73",
+  "note": "gvar says it has 65535 glyphs",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [
+   {
+    "path": "robust/variable-gvar-glyph-count-65535.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "queries": {
+    "metrics": [
+     "units_per_em",
+     "glyph_count",
+     "outline_format"
+    ],
+    "cmap": [
+     65
+    ],
+    "axes": true,
+    "advances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "outlines": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

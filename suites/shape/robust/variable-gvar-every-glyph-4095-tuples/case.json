@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/variable-gvar-every-glyph-4095-tuples",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-gvar-every-glyph-4095-tuples.ttf",
+  "face": 0,
+  "font_sha256": "3e79c685f92b1e89b46128b0f6c74828faab3f226a78dab0b833ce7cf3c445e7",
+  "note": "every glyph's variation data claims 4095 tuples (the format's largest count)",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "robust/variable-gvar-every-glyph-4095-tuples.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

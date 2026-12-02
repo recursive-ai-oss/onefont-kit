@@ -1,0 +1,49 @@
+{
+ "id": "own:fallback/robust/damaged-first-truncated-25-percent",
+ "suite": "fallback",
+ "origin": "own",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/",
+  "https://learn.microsoft.com/typography/opentype/spec/cmap"
+ ],
+ "tags": [
+  "robust",
+  "damaged"
+ ],
+ "provenance": {
+  "fonts": [
+   "NotoSans-Subset-Regular.ttf",
+   "NotoSansArabic-Subset-Regular.ttf",
+   "NotoSansHebrew-Subset-Regular.ttf",
+   "hostile/truncated-25-percent.ttf"
+  ],
+  "note": "truncated-25-percent is the first font of a chain; the others are intact",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "fallback",
+  "text": "Hi \u05e9\u05dc\u05d5\u05dd \u0645\u0631\u062d\u0628\u0627 ABC",
+  "fonts": [
+   {
+    "path": "hostile/truncated-25-percent.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "robust": true
+ }
+}

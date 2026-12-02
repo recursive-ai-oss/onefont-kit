@@ -1,0 +1,41 @@
+{
+ "id": "own:shape/robust/gpos-second-header-offset-zero",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout",
+  "damaged"
+ ],
+ "provenance": {
+  "font": "robust/gpos-second-header-offset-zero.ttf",
+  "face": 0,
+  "font_sha256": "f2220fc24cc652d43a589fb905d181f5d5d8fad8e4f72c1f2ac245c57d0dcd74",
+  "note": "GPOS's second header offset (script, feature, lookup list) is 0, the table's own start",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHA\u0301\u0302",
+  "fonts": [
+   {
+    "path": "robust/gpos-second-header-offset-zero.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

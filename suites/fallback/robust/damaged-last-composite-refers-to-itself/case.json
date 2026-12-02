@@ -1,0 +1,44 @@
+{
+ "id": "own:fallback/robust/damaged-last-composite-refers-to-itself",
+ "suite": "fallback",
+ "origin": "own",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/",
+  "https://learn.microsoft.com/typography/opentype/spec/cmap"
+ ],
+ "tags": [
+  "robust",
+  "damaged"
+ ],
+ "provenance": {
+  "fonts": [
+   "NotoSans-Subset-Regular.ttf",
+   "NotoSansHebrew-Subset-Regular.ttf",
+   "hostile/composite-refers-to-itself.ttf"
+  ],
+  "note": "composite-refers-to-itself is the last font of a chain; the others are intact",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "fallback",
+  "text": "Hi \u05e9\u05dc\u05d5\u05dd \u0645\u0631\u062d\u0628\u0627 ABC",
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "hostile/composite-refers-to-itself.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "robust": true
+ }
+}

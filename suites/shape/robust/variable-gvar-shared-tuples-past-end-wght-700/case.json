@@ -1,0 +1,43 @@
+{
+ "id": "own:shape/robust/variable-gvar-shared-tuples-past-end-wght-700",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "hostile/variable-gvar-shared-tuples-past-end.ttf",
+  "face": 0,
+  "font_sha256": "5618adc7e39ee4810e008db2d0f06f8ef8478845a4c03453c44aef06b41788b8",
+  "note": "variable-gvar-shared-tuples-past-end.ttf from the hostile corpus, shaped at wght 700",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "hostile/variable-gvar-shared-tuples-past-end.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 700
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

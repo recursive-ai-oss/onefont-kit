@@ -102,6 +102,8 @@ class ShapeCasesTests(unittest.TestCase):
         self.assertGreater(len(cs), 200)
         for c in cs:
             self.assertEqual(c.op, "shape")
+            if "robust" in c.expect:   # judged on survival alone (tests/test_robust.py)
+                continue
             self.assertEqual(c.origin, "harfbuzz")
             self.assertEqual(len(c.fonts), 1, c.id)
             self.assertEqual(c.provenance["harfbuzz"], "15.0.0", c.id)

@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/variable-hvar-data-count-65535",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-hvar-data-count-65535.ttf",
+  "face": 0,
+  "font_sha256": "71cc1b7e1a7ff016c2951cd0030e6de241758ac43059b5b794a0af6075f16850",
+  "note": "HVAR's variation store says it holds 65535 item data tables",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "robust/variable-hvar-data-count-65535.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "own:shape/robust/layout-undamaged-control",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout",
+  "control"
+ ],
+ "provenance": {
+  "font": "robust/layout-undamaged-control.ttf",
+  "face": 0,
+  "font_sha256": "7e93416ef7c8a00d2646b9d0620a540ac430be68d40cfaa8daeddd3a8c0d3c09",
+  "note": "the font the damage cases start from, with nothing wrong with it",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGH",
+  "fonts": [
+   {
+    "path": "robust/layout-undamaged-control.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

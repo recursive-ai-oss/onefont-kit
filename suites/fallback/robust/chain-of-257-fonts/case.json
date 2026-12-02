@@ -1,0 +1,1058 @@
+{
+ "id": "own:fallback/robust/chain-of-257-fonts",
+ "suite": "fallback",
+ "origin": "own",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/",
+  "https://learn.microsoft.com/typography/opentype/spec/cmap"
+ ],
+ "tags": [
+  "robust",
+  "limit"
+ ],
+ "provenance": {
+  "fonts": [
+   "robust/gsub-context-calls-itself.ttf"
+  ],
+  "note": "a chain of 257 copies of one small font; a library with a cap on the length of a chain may refuse it",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "fallback",
+  "text": "ABC ABC",
+  "fonts": [
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   },
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "robust": true
+ }
+}

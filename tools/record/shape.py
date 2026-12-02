@@ -308,7 +308,8 @@ def derive() -> dict[str, bytes]:
 def on_disk() -> dict[str, bytes]:
     found = {}
     for p in sorted(SHAPE.glob("*/*/*")):
-        if p.is_file():
+        # Groups without an inputs file (such as `robust`) belong to another recorder.
+        if p.is_file() and (SHAPE / p.relative_to(SHAPE).parts[0] / "inputs.json").is_file():
             found[p.relative_to(SHAPE).as_posix()] = p.read_bytes()
     return found
 

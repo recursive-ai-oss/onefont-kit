@@ -1,0 +1,44 @@
+{
+ "id": "own:shape/robust/variations-values-far-outside-the-axes-cff2",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "NotoSansCJK-Variable-Subset.otf",
+  "face": 0,
+  "font_sha256": "4dcda1da75855f70eaf5b973b2f91548c19f4a0e95ed081065549f1c6715bc71",
+  "note": "variations values-far-outside-the-axes, CFF2 font",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8",
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Variable-Subset.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Hani",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 1000000000000.0,
+    "wdth": -1000000000000.0
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

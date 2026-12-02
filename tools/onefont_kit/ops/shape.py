@@ -1,8 +1,11 @@
 """`shape`: the glyph run for one text, font and settings (docs/ops-shape.md)."""
 
-from . import is_int, not_ok
+from . import is_int, not_ok, refusal_failure
 
 NAME = "shape"
+
+# What a library may refuse with in `robust` mode (docs/ops-shape.md).
+REFUSALS = ("invalid-font", "limit", "unsupported-format", "unsupported-variations")
 
 FIELDS = ("gid", "cluster", "ax", "ay", "dx", "dy")
 
@@ -69,6 +72,10 @@ def _runs(case, response, args):
 
 
 def judge(case, response, args):
+    robust = case.expect.get("robust")
+    if robust and response.get("status") != "ok":
+        # The font or the run is hostile: refusing cleanly is as right as answering.
+        return refusal_failure(response, REFUSALS)
     bad = not_ok(response)
     if bad:
         return bad
@@ -82,4 +89,6 @@ def judge(case, response, args):
         bad = _bad_glyph(g, fields)
         if bad:
             return bad
+    if robust:
+        return None
     return _compare(case.expect["glyphs"], got, fields)

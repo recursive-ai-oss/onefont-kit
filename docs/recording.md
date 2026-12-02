@@ -68,3 +68,13 @@ black box (its font builder, feature compiler and variable-font builder, plus th
 and `synth.py --check` fails when a committed font differs from what the tool builds now. Timestamps are fixed
 and nothing is random, so the bytes are reproducible with the pinned version. The fonts are CC0
 (`fonts/synthetic/LICENSE-CC0.txt`); the parse and shape recorders pick them up like any other font.
+
+## Robustness cases
+
+`tools/record/robust.py` writes `fonts/robust/` and the `robust/` directories of the `shape`, `parse` and `fallback`
+suites. They have no expected values (`{"robust": true}`), so the tool needs no HarfBuzz and no third-party package:
+the fonts are assembled byte by byte by `tools/record/sfnt.py`, or are byte edits of `NotoSans-Variable-Subset.ttf`.
+`python3 tools/record/robust.py` rewrites them, `--check` fails on a missing, extra or differing file or a font
+without its `fonts/SOURCE.md` row, and `--source-rows` prints those rows. As a sanity check of the hostile layout
+fonts, HarfBuzz 15.0.0 (uharfbuzz 0.57.0) shapes every one of them at once, refusing the glyph bombs by its own
+limits.

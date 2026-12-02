@@ -29,14 +29,14 @@ Case counts are those at the time of writing: `parse` 494, `property` 4,837, `sh
 | Area | Rows | Covered | Partial | Unmapped | API shape only |
 |---|---:|---:|---:|---:|---:|
 | Reading a font (`parse`) | 20 | 16 | 0 | 0 | 4 |
-| Outlines (`outlines`) | 7 | 6 | 1 | 0 | 0 |
-| Variable fonts (`variations`) | 20 | 18 | 0 | 0 | 2 |
-| Shaping (`shape`) | 24 | 19 | 1 | 1 | 3 |
+| Outlines (`outlines`) | 7 | 7 | 0 | 0 | 0 |
+| Variable fonts (`variations`) | 20 | 19 | 0 | 0 | 1 |
+| Shaping (`shape`) | 24 | 20 | 1 | 0 | 3 |
 | Bidirectional text (`bidi`) | 6 | 5 | 0 | 0 | 1 |
 | Segmentation (`segment`) | 10 | 8 | 0 | 0 | 2 |
 | Unicode properties (`properties`) | 2 | 2 | 0 | 0 | 0 |
-| Font fallback (`fallback`) | 5 | 4 | 0 | 0 | 1 |
-| **All** | **94** | **78** | **2** | **1** | **13** |
+| Font fallback (`fallback`) | 5 | 5 | 0 | 0 | 0 |
+| **All** | **94** | **82** | **1** | **0** | **11** |
 | **All** | **94** | **72** | **7** | **2** | **13** |
 
 ## Reading a font
@@ -74,7 +74,7 @@ Case counts are those at the time of writing: `parse` 494, `property` 4,837, `sh
 | O4 | `GlyphOutline.IsEmpty` | A space or an undrawn glyph has no segments | `parse` `outlines` (`[]`) | empty glyphs are in the samples | covered |
 | O5 | `GlyphOutline.Write(sink, Matrix3x2)` | Replays the outline with every point mapped through an affine transform (row-vector convention) | `parse` `outlines` with `args.transform` (`parse-transform`) | `own:parse/notosans-subset-regular/transform-*`, `own:parse/notosanscjk-subset/transform-*` | covered |
 | O6 | `GlyphOutline.TightBox()`, `ControlBox()` | Exact extents of the curves, and of all points including control points; zeros when empty | `parse` `bounds` (`parse-bounds`) | `own:parse/<font>/bounds` for every face | covered |
-| O7 | `GetOutline` on malformed glyph data or past the outline caps | A font error, never a crash or unbounded growth | `parse` `robust` | `own:parse/hostile/flipped-bytes-glyf-*`, `loca-*`, `composite-refers-to-itself`; no cap-exceeding glyph | partial |
+| O7 | `GetOutline` on malformed glyph data or past the outline caps | A font error, never a crash or unbounded growth | `parse` `robust` | `own:parse/robust/outline-*`: 60,000 points, 32,767 contours, composites 200 deep, doubling over 40 levels, 20,000 components, 300,000 segments; CFF subroutines doubling, recursive, 1000 deep, 270,000 segments, bad indexes, stack overflow, truncation | covered |
 
 ## Variable fonts
 
@@ -98,8 +98,8 @@ Case counts are those at the time of writing: `parse` 494, `property` 4,837, `sh
 | V16 | `GPOS` variation indices in value records and anchors (GDEF 1.3 store) | Positioning values that change with the instance | `shape` `variations` | `harfbuzz:shape/variable/kerning-wght-900` and others; `harfbuzz:shape/synthetic-glyf/kern-device-*` (pair values) and `mark-anchors-*` (mark-to-base anchors) over a GDEF 1.3 store, with the instancer as second witness | covered |
 | V17 | `FeatureVariations` in `GSUB` and `GPOS`, `rvrn` | The first matching record swaps feature tables | `shape` `variations` `harfbuzz:shape/synthetic-glyf/rvrn-*` (GSUB `rvrn`: both sides of a boundary, one and two axes, overlapping records) and `kern-featurevariations-*` (GPOS `kern` records, the first matching record wins) | covered |
 | V18 | `Weight` and `IsBold` follow `wght` at an instance | A reported style that tracks the weight axis | `parse` `metrics` `weight` and `style` at an instance (the font's fields) | `own:parse/*-variable-subset/instance-*` (weight), `own:parse/*-variable-subset/style-wght-900` | covered (the family does not follow the axis; the reference library does, a recorded deviation) |
-| V19 | damaged variation tables (`fvar`, `avar`, `gvar`, `HVAR`, `MVAR`) | A header that cannot be read is ignored; bad glyph data is a font error | `parse` `robust` with `variations` | `own:parse/hostile/variable-*` (20 cases, default and `wght=700`) | covered |
-| V20 | bounds: 64 axes, 4,096 instances, 4,095 tuples per glyph | Library limits | none | - | API shape only (implementation limits, not family behaviour; survival is in work package 9) |
+| V19 | damaged variation tables (`fvar`, `avar`, `gvar`, `HVAR`, `MVAR`) | A header that cannot be read is ignored; bad glyph data is a font error | `parse` `robust` with `variations` | `own:parse/hostile/variable-*` (20 cases); `own:shape/robust/variable-*` and `own:parse/robust/variable-*` (the same fonts shaped, and 31 wider ones: 65 to 1000 axes, 5000 instances, `avar` that cannot be inverted, `gvar` tuple counts, `HVAR` and `MVAR` counts), default and `wght=700` | covered |
+| V20 | bounds: 64 axes, 4,096 instances, 4,095 tuples per glyph | Library limits | none | `robust` cases at 65, 200 and 1000 axes, 5000 instances, 4095 tuples per glyph and 200 axes in one `variations` request: survival only, the limits themselves are not judged | covered (survival) |
 
 ## Shaping
 
@@ -127,7 +127,7 @@ Case counts are those at the time of writing: `parse` 494, `property` 4,837, `sh
 | S20 | `ShapeRun(..., ShapedRun result, ...)`, `ShapedRun.Clear`, `CodePointRun.Clear/Count/Item` | The same values in reusable buffers; replaced on every call | `shape` | - | API shape only (allocation behaviour, not shaping) |
 | S21 | `TextShaping.ShapeCodePoints(face, codePoints, clusters, ..., ref script)` | Caller-supplied cluster values and a script carried from run to run (digits and spaces after Arabic take Arabic) | `shape` `runs` (`shape-runs`), the script carried from run to run | `harfbuzz:shape/control/*-then-*`, `initial-script-*`, `latin-arabic-latin`, `single-run` | covered |
 | S22 | `CodePointGlyph.CodePoint`, `ShapedRun.Origins` (`ShapedGlyphOrigin`) | The first code point each glyph stands for, its cluster offset, and its position in the shaper's order | `shape` `origins` (`shape-origins`): per-glyph `codepoint` and `order` | `harfbuzz:shape/control/` origin cases (ligatures, reordered and split vowel signs, reph, marks, missing glyph) | covered |
-| S23 | shaping limits (eight glyphs per character plus 256, nesting depth 6, work budget, `MaxRunLength`) | A hostile font cannot make a run expensive; a run over the cap is refused | none: needs `shape` `robust` mode | none | unmapped |
+| S23 | shaping limits (eight glyphs per character plus 256, nesting depth 6, work budget, `MaxRunLength`) | A hostile font cannot make a run expensive; a run over the cap is refused | none: needs `shape` `robust` mode | `shape` `robust`: `own:shape/robust/*` (hostile layout fonts: self-applying and mutually applying contexts, glyph-multiplying lookups, extension chains, huge lookup, coverage and class tables, cyclic and 20,000-long attachments, truncated and byte-flipped GSUB, GPOS and GDEF; runs of 200,000 and 100,000 characters) | covered |
 | S24 | feature ranges inside a string, vertical text, `morx`/`kerx` | Not in the library | - | - | API shape only (not library features; listed so nobody looks for them) |
 
 ## Bidirectional text
@@ -171,7 +171,7 @@ Case counts are those at the time of writing: `parse` 494, `property` 4,837, `sh
 | F2 | `SelectFace(codePoint)` | The first face with a glyph for the code point; 0 when none has it | `fallback` | `order`, `uncovered`, `edge` cases | covered |
 | F3 | `FontFallbackChain.ShapeRun` clusters and `ShapedCluster.FaceIndex` | A grapheme cluster takes one face (first character's coverage), invisible characters keep the previous face; neighbours merge into runs | `fallback` | `marks`, `joiners`, `invisible`, `sequence`, `mix` cases | covered |
 | F4 | `FontFallbackChain.ShapeRun` glyphs | Each run shaped with its own face's tables | `fallback` `args.shape` (`fallback-shape`): `run_glyphs` | `own:fallback/shaped/*` | covered |
-| F5 | `FontFallbackChain.MaxFaces` | A chain over the limit is refused | none | - | API shape only (implementation limit; survival is in work package 9) |
+| F5 | `FontFallbackChain.MaxFaces` | A chain over the limit is refused | none | `own:fallback/robust/chain-of-{32,33,64,257,1000}-fonts` (survival: ok or `limit`) | covered (survival) |
 
 ## Not features of the reference library
 

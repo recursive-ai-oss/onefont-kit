@@ -28,6 +28,9 @@ A case that names an operation with no handler is a load error.
   `error: {"category", "message"}`; an operation's page says when an error is the expected answer.
   `unsupported` (`reason`) means the adapter declines the case. `crash` (`detail`) means the library
   failed with an exception outside its own error types, which is always a failure.
+- A case may expect `{"robust": true}` instead of values (`parse`, `shape` and `fallback`): the input is hostile
+  or over a limit, and the library passes by answering `ok` or by refusing with an error category the
+  operation's page lists, within the time limit. The category `limit` is a refusal for size or work.
 - Numbers are JSON integers; a judge rejects a float or a boolean where an integer is expected.
 
 ## Sketches

@@ -1,0 +1,42 @@
+{
+ "id": "own:shape/robust/gpos-mark-to-mark-chain-5000",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gpos-mark-to-mark-chain-5000.ttf",
+  "face": 0,
+  "font_sha256": "6ecc241ea8209f5b715c6255b652e5a40bb794f7b17cd05b16b9645c6849f834",
+  "note": "a base letter followed by 5000 marks, each attached to the mark before it",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "robust/gpos-mark-to-mark-chain-5000.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/gsub-context-doubles-each-time",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gsub-context-doubles-each-time.ttf",
+  "face": 0,
+  "font_sha256": "7e79e08db6d7c52ca611bee8c0e5eedb9da879de27a2bae48d5fe250b9c99c19",
+  "note": "a context lookup applies a lookup that turns A into two A and then itself, so the work doubles at each level",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "fonts": [
+   {
+    "path": "robust/gsub-context-doubles-each-time.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}
