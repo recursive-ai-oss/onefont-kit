@@ -1,0 +1,10 @@
+{
+  "format": "onefont-kit-adapter/1",
+  "name": "onefont-go",
+  "language": "go",
+  "build": ["./build.sh"],
+  "command": ["./run.sh"],
+  "requires_env": ["ONEFONT_GO_DIR"],
+  "timeout_seconds": 20,
+  "deviations": "deviations.json"
+}
