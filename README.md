@@ -11,7 +11,7 @@ bin/kit test                                        # the kit's own tests
 
 - `docs/`: [principles](docs/principles.md), [case format](docs/case-format.md),
   [adapter protocol](docs/adapter-protocol.md), [result format](docs/result-format.md),
-  [running](docs/running.md), and one page per operation ([ops](docs/ops.md)).
+  [running](docs/running.md), and one page per operation ([ops](docs/ops.md)), and the [feature coverage map](docs/coverage.md).
 - `suites/`: the cases. `bidi` (the Unicode 17.0.0 conformance files for UAX #9) and `parse`.
 - `fonts/`: the shared font corpus that cases name by path .
 - `adapters/`: one directory per library; `onefont-csharp` over the published NuGet package.
