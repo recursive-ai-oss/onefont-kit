@@ -63,8 +63,9 @@ Clusters are the reference's default cluster level (level 0, monotone graphemes)
 - Glyphs made from one character share its cluster; the several glyphs a character splits into all carry it.
 - A ligature has the cluster of its first component; the characters it replaces appear in no glyph's cluster.
 - A combining mark has the cluster of the base it follows, and so does a mark that follows a ligature.
-- A character kept as a glyph of its own (for example a joiner the reference keeps as a zero-width glyph)
-  has its own index.
+- A zero width joiner (U+200D) or non-joiner (U+200C) that survives as a glyph takes the cluster of the
+  character before it, like a combining mark; at the start of the text it has its own index. Any other
+  character kept as a glyph of its own has its own index.
 
 A UTF-16 library maps a UTF-16 cluster start to the index of the code point it begins; a UTF-8 library maps
 a byte offset. A surrogate pair counts once.
