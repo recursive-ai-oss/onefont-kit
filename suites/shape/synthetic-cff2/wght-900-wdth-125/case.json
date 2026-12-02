@@ -1,0 +1,50 @@
+{
+ "id": "harfbuzz:shape/synthetic-cff2/wght-900-wdth-125",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/cff2",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar"
+ ],
+ "tags": [
+  "variations"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "witness": "fontTools 4.69.1 instancer",
+  "note": "both axes at their maximum"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "synthetic/OneFontKit-Cff2.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 900,
+    "wdth": 125
+   }
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1, "cluster": 0, "ax": 405, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2, "cluster": 1, "ax": 400, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 3, "cluster": 2, "ax": 450, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 4, "cluster": 3, "ax": 340, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 4, "ax": 360, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

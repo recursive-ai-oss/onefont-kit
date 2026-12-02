@@ -1,0 +1,30 @@
+{
+ "id": "own:parse/onefontkit-cff2/axes",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2.otf",
+  "face": 0,
+  "font_sha256": "b33a84a3c43b948a76eb9732464e7b6fdba5d039134d9c51e9cfaec7f8afcb10",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "axes": true
+   }
+  }
+ },
+ "expect": {
+  "axes": {
+   "axes": [{"tag": "wght", "name": "wght", "min": 100, "default": 400, "max": 900, "hidden": false}, {"tag": "wdth", "name": "wdth", "min": 75, "default": 100, "max": 125, "hidden": false}],
+   "instances": [{"name": "Thin", "coordinates": {"wght": 100, "wdth": 100}}, {"name": "Regular", "coordinates": {"wght": 400, "wdth": 100}}, {"name": "Black", "coordinates": {"wght": 900, "wdth": 100}}]
+  }
+ }
+}

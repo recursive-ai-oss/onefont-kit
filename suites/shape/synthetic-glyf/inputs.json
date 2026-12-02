@@ -1,0 +1,220 @@
+{
+ "font": {
+  "path": "synthetic/OneFontKit-Glyf.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "witness": "instancer",
+ "tags": [
+  "variations"
+ ],
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2#featurevariations-table",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar"
+ ],
+ "cases": [
+  {
+   "name": "default",
+   "text": "ABTVAV\u00c1I",
+   "note": "the default instance: no FeatureVariations record matches, kerning at the default"
+  },
+  {
+   "name": "rvrn-wght-649",
+   "text": "AB",
+   "note": "wght 649 is normalised 0.498, just outside the rvrn record (0.5 to 1): A stays",
+   "variations": {
+    "wght": 649
+   }
+  },
+  {
+   "name": "rvrn-wght-650",
+   "text": "AB",
+   "note": "wght 650 is exactly 0.5, inside the record: GSUB rvrn swaps A for A.alt",
+   "variations": {
+    "wght": 650
+   }
+  },
+  {
+   "name": "rvrn-wdth-87",
+   "text": "BA",
+   "note": "wdth 87 is below -0.5: rvrn swaps B for B.alt",
+   "variations": {
+    "wdth": 87
+   }
+  },
+  {
+   "name": "rvrn-wdth-88",
+   "text": "BA",
+   "note": "wdth 88 is above -0.5: B stays",
+   "variations": {
+    "wdth": 88
+   }
+  },
+  {
+   "name": "rvrn-both-axes",
+   "text": "ATB",
+   "note": "wght 900 and wdth 125: the record that needs both conditions also swaps T; the A record applies too",
+   "variations": {
+    "wght": 900,
+    "wdth": 125
+   }
+  },
+  {
+   "name": "rvrn-one-axis-only",
+   "text": "ATB",
+   "note": "wght 900 and wdth 112: wdth is below the second condition, so T stays",
+   "variations": {
+    "wght": 900,
+    "wdth": 112
+   }
+  },
+  {
+   "name": "rvrn-overlap-order",
+   "text": "ATB",
+   "note": "wght 700 and wdth 80: the A record and the B record both match",
+   "variations": {
+    "wght": 700,
+    "wdth": 80
+   }
+  },
+  {
+   "name": "kern-device-wght-100",
+   "text": "AVTAV",
+   "note": "GPOS pair values carry variation indices: kerning at the weight minimum",
+   "variations": {
+    "wght": 100
+   }
+  },
+  {
+   "name": "kern-device-wght-525",
+   "text": "AVTAV",
+   "note": "kerning between the default and the intermediate master",
+   "variations": {
+    "wght": 525
+   }
+  },
+  {
+   "name": "kern-device-wght-648",
+   "text": "AVTAV",
+   "note": "kerning just before the GSUB record starts to apply",
+   "variations": {
+    "wght": 648
+   }
+  },
+  {
+   "name": "kern-device-wdth-110",
+   "text": "AVTAV",
+   "note": "kerning at a wider width, no FeatureVariations record for kern matches",
+   "variations": {
+    "wdth": 110
+   }
+  },
+  {
+   "name": "kern-featurevariations-narrow",
+   "text": "AVTAV",
+   "note": "GPOS FeatureVariations at wdth 80 replace the kern feature's lookup",
+   "variations": {
+    "wdth": 80
+   }
+  },
+  {
+   "name": "kern-featurevariations-bold-narrow",
+   "text": "AVTAV",
+   "note": "wght 900 and wdth 80: the first matching GPOS record wins over the later, wider one",
+   "variations": {
+    "wght": 900,
+    "wdth": 80
+   }
+  },
+  {
+   "name": "kern-featurevariations-boundary",
+   "text": "AVTAV",
+   "note": "wdth 88 is outside the narrow record, so the base kern lookup runs",
+   "variations": {
+    "wdth": 88
+   }
+  },
+  {
+   "name": "kern-off-wght-900",
+   "text": "AVTAV",
+   "note": "kerning off: the variation indices are never read",
+   "variations": {
+    "wght": 900
+   },
+   "features": [
+    "-kern"
+   ]
+  },
+  {
+   "name": "mark-anchors-default",
+   "text": "B\u0301I\u0301",
+   "note": "mark-to-base anchors with variation indices, default instance"
+  },
+  {
+   "name": "mark-anchors-wght-100",
+   "text": "B\u0301I\u0301",
+   "note": "anchor device deltas at the weight minimum",
+   "variations": {
+    "wght": 100
+   }
+  },
+  {
+   "name": "mark-anchors-wght-900",
+   "text": "B\u0301I\u0301",
+   "note": "anchor device deltas at the weight maximum",
+   "variations": {
+    "wght": 900
+   }
+  },
+  {
+   "name": "mark-anchors-wdth-75",
+   "text": "B\u0301I\u0301",
+   "note": "anchor device deltas at the width minimum",
+   "variations": {
+    "wdth": 75
+   }
+  },
+  {
+   "name": "mark-anchors-wdth-125-wght-300",
+   "text": "B\u0301I\u0301",
+   "note": "both axes move the anchors",
+   "variations": {
+    "wdth": 125,
+    "wght": 300
+   }
+  },
+  {
+   "name": "composite-accent",
+   "text": "\u00c1B\u00c1",
+   "note": "a composite glyph (A with an acute) at a bold wide instance: its component offset moves with the instance",
+   "variations": {
+    "wght": 800,
+    "wdth": 120
+   }
+  },
+  {
+   "name": "advances-wght-900-wdth-125",
+   "text": "ABITV",
+   "note": "advances of every glyph at the far corner of the design space",
+   "variations": {
+    "wght": 900,
+    "wdth": 125
+   }
+  },
+  {
+   "name": "advances-wght-250-wdth-80",
+   "text": "ABITV",
+   "note": "advances at a light narrow instance",
+   "variations": {
+    "wght": 250,
+    "wdth": 80
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "own:parse/onefontkit-glyf-nohvar/style-wght-900",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/head"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Glyf-NoHVAR.ttf",
+  "face": 0,
+  "font_sha256": "95c45b7b5819ff670cecea7da3fe98f477a2d127d84a4bf1629d3a7f24e315b2",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "the style is the font's fields at every instance, not the axis value"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Glyf-NoHVAR.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 900
+   },
+   "queries": {
+    "style": true
+   }
+  }
+ },
+ "expect": {
+  "style": {
+   "is_bold": false,
+   "is_italic": false
+  }
+ }
+}

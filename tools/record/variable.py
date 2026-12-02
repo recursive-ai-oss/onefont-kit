@@ -30,6 +30,7 @@ METRIC_TAGS = {
     "x_height": "X_HEIGHT", "cap_height": "CAP_HEIGHT",
     "subscript_y_offset": "SUBSCRIPT_EM_Y_OFFSET", "superscript_y_offset": "SUPERSCRIPT_EM_Y_OFFSET",
 }
+TYPO_FIELDS = {"ascender": "sTypoAscender", "descender": "sTypoDescender", "line_gap": "sTypoLineGap"}
 STATIC_METRICS = ["units_per_em", "glyph_count", "outline_format"]
 
 SPEC = {
@@ -57,6 +58,70 @@ INSTANCES = {
             ("wght-50-clamped", {"wght": 50}, "below the minimum: the instance at 100"),
             ("wdth-30-clamped", {"wdth": 30}, "below the minimum width: the instance at 62.5"),
             ("wght-700-opsz-14", {"wght": 700, "opsz": 14}, "an axis the font does not have is ignored"),
+            ("default-explicit", {"wght": 400, "wdth": 100}, "every axis named, at its default"),
+        ],
+    },
+    "OneFontKit-Glyf.ttf": {
+        "chars": "ABITV\u00b4\u00c1\u0301",
+        "all_outlines": True,
+        "typo_witness": True,
+        "cases": [
+            ("wght-100", {"wght": 100}, "the weight axis's minimum"),
+            ("wght-900", {"wght": 900}, "the weight axis's maximum"),
+            ("wght-525", {"wght": 525}, "between the default and the intermediate master: the intermediate gvar region (0, 0.5, 1) scales the tuple"),
+            ("wght-650", {"wght": 650}, "exactly the intermediate master's peak"),
+            ("wght-775", {"wght": 775}, "between the intermediate peak and the maximum"),
+            ("wdth-75", {"wdth": 75}, "the width axis's minimum"),
+            ("wdth-125", {"wdth": 125}, "the width axis's maximum"),
+            ("wdth-90", {"wdth": 90}, "an intermediate width: MVAR, gvar and phantom points move together"),
+            ("wght-900-wdth-125", {"wght": 900, "wdth": 125}, "both axes at their maximum: tuples of both axes add"),
+            ("wght-250-wdth-80", {"wght": 250, "wdth": 80}, "both axes below the default"),
+            ("wght-1500-clamped", {"wght": 1500}, "beyond the maximum: the instance at 900"),
+            ("default-explicit", {"wght": 400, "wdth": 100}, "every axis named, at its default"),
+        ],
+    },
+    "OneFontKit-Glyf-NoHVAR.ttf": {
+        "chars": "ABITV\u00b4\u00c1\u0301",
+        "all_outlines": True,
+        "typo_witness": True,
+        "cases": [
+            ("wght-100", {"wght": 100}, "the weight axis's minimum"),
+            ("wght-900", {"wght": 900}, "the weight axis's maximum"),
+            ("wght-525", {"wght": 525}, "between the default and the intermediate master: the intermediate gvar region (0, 0.5, 1) scales the tuple"),
+            ("wght-650", {"wght": 650}, "exactly the intermediate master's peak"),
+            ("wght-775", {"wght": 775}, "between the intermediate peak and the maximum"),
+            ("wdth-75", {"wdth": 75}, "the width axis's minimum"),
+            ("wdth-125", {"wdth": 125}, "the width axis's maximum"),
+            ("wdth-90", {"wdth": 90}, "an intermediate width: MVAR, gvar and phantom points move together; there is no HVAR, so the advances are gvar's phantom-point deltas"),
+            ("wght-900-wdth-125", {"wght": 900, "wdth": 125}, "both axes at their maximum: tuples of both axes add"),
+            ("wght-250-wdth-80", {"wght": 250, "wdth": 80}, "both axes below the default"),
+            ("wght-1500-clamped", {"wght": 1500}, "beyond the maximum: the instance at 900"),
+            ("default-explicit", {"wght": 400, "wdth": 100}, "every axis named, at its default"),
+        ],
+    },
+    "OneFontKit-Cff2.otf": {
+        "chars": "XYZWV",
+        "all_outlines": True,
+        "cases": [
+            ("wght-100", {"wght": 100}, "vsindex 0 data at the weight minimum"),
+            ("wght-900", {"wght": 900}, "vsindex 0 data at the weight maximum"),
+            ("wght-250", {"wght": 250}, "an intermediate weight"),
+            ("wdth-75", {"wdth": 75}, "vsindex 1 data at the width minimum"),
+            ("wdth-125", {"wdth": 125}, "vsindex 1 data at the width maximum"),
+            ("wdth-90", {"wdth": 90}, "an intermediate width"),
+            ("wght-900-wdth-125", {"wght": 900, "wdth": 125}, "the corner region of the vsindex 2 data"),
+            ("wght-300-wdth-110", {"wght": 300, "wdth": 110}, "both axes, off the corners"),
+            ("wght-700-wdth-80", {"wght": 700, "wdth": 80}, "wider weight, narrower width"),
+            ("default-explicit", {"wght": 400, "wdth": 100}, "every axis named, at its default"),
+        ],
+    },
+    "OneFontKit-Cff2-FDSelect4.otf": {
+        "chars": "XYZWV",
+        "all_outlines": True,
+        "cases": [
+            ("wght-900", {"wght": 900}, "vsindex 0 data at the weight maximum"),
+            ("wdth-125", {"wdth": 125}, "vsindex 1 data at the width maximum"),
+            ("wght-900-wdth-125", {"wght": 900, "wdth": 125}, "the corner region of the vsindex 2 data"),
             ("default-explicit", {"wght": 400, "wdth": 100}, "every axis named, at its default"),
         ],
     },
@@ -173,6 +238,8 @@ def build(font_files, FONTS, tool_versions, case_json, spread, ttx, Face, outlin
             {"type": "parse", "fonts": fonts, "args": {"queries": {"axes": True}}}, {"axes": axes_ans}, prov)
 
         gids = sorted({cm[ord(c)] for c in spec["chars"] if ord(c) in cm} | {0} | set(info.composites()[:2]))
+        if spec.get("all_outlines"):  # a small synthetic font: every glyph, including those no code point reaches
+            gids = list(range(info.glyph_count))
         adv_gids = sorted(set(gids) | set(spread(list(range(info.glyph_count)), 16)))
         base_adv = {g: hb_font(data, None).get_glyph_h_advance(g) for g in adv_gids}
         named = {tuple(sorted((t, float(v)) for t, v in i["coordinates"].items())) for i in axes_ans["instances"]}
@@ -203,7 +270,12 @@ def build(font_files, FONTS, tool_versions, case_json, spread, ttx, Face, outlin
             mets = {k: default_metrics[k] for k in STATIC_METRICS}
             for m in METRIC_TAGS:
                 v = metric(font, m)
-                assert abs(v - metric(ref, m)) <= 1 and v == metric(same, m), (path.name, name, m, v, metric(ref, m))
+                refv = metric(ref, m)
+                if spec.get("typo_witness") and m in TYPO_FIELDS:
+                    # The instancer moves OS/2's typographic values by hasc, hdsc and hlgp and leaves hhea alone;
+                    # these fonts keep the two tables equal, so its answer is read from OS/2.
+                    refv = getattr(TTFont(io.BytesIO(baked(data, full)))["OS/2"], TYPO_FIELDS[m])
+                assert abs(v - refv) <= 1 and v == metric(same, m), (path.name, name, m, v, refv)
                 mets[m] = v
             op = {"type": "parse", "fonts": fonts, "args": {
                 "variations": {t: _fmt(v) for t, v in loc.items()},

@@ -382,7 +382,7 @@ def build(font_files, FONTS: Path, tool_versions: dict, case_json, spread, ttx, 
         by_name = {}
         for inst in axes_ans["instances"]:
             by_name.setdefault(inst["name"].lower(), inst)
-        for asked in BY_NAME[path.name]:
+        for asked in BY_NAME.get(path.name, []):
             inst = by_name[asked.lower()]
             full = variable.clamp({t: v for t, v in inst["coordinates"].items()}, axes)
             want = expect_for(full)
@@ -394,6 +394,8 @@ def build(font_files, FONTS: Path, tool_versions: dict, case_json, spread, ttx, 
         # left side bearings of an instance (TrueType outlines only: HarfBuzz and the instancer must agree)
         if "glyf" in info.tags:
             for name in ("wght-700", "wdth-62.5", "wght-700-wdth-80"):
+                if not any(c[0] == name for c in spec["cases"]):
+                    continue
                 loc = dict(next(c for c in spec["cases"] if c[0] == name)[1])
                 full = variable.clamp(loc, axes)
                 hbf = variable.hb_font(data, full)

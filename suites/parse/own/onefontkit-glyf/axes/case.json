@@ -1,0 +1,30 @@
+{
+ "id": "own:parse/onefontkit-glyf/axes",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Glyf.ttf",
+  "face": 0,
+  "font_sha256": "0f99bafd418f9e50454e239485d3f0cb10beb3e716adfb62521d5e2f2b9f0682",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Glyf.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "axes": true
+   }
+  }
+ },
+ "expect": {
+  "axes": {
+   "axes": [{"tag": "wght", "name": "wght", "min": 100, "default": 400, "max": 900, "hidden": false}, {"tag": "wdth", "name": "wdth", "min": 75, "default": 100, "max": 125, "hidden": false}],
+   "instances": [{"name": "Thin", "coordinates": {"wght": 100, "wdth": 100}}, {"name": "Regular", "coordinates": {"wght": 400, "wdth": 100}}, {"name": "Bold", "coordinates": {"wght": 700, "wdth": 100}}, {"name": "Black", "coordinates": {"wght": 900, "wdth": 100}}]
+  }
+ }
+}
