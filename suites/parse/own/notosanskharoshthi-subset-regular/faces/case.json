@@ -1,0 +1,27 @@
+{
+ "id": "own:parse/notosanskharoshthi-subset-regular/faces",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansKharoshthi-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "fa6b525807a1212869103deb493b279533631ecfb43752cd4d6d06c9ee34cebd",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansKharoshthi-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "faces": true
+   }
+  }
+ },
+ "expect": {
+  "faces": 1
+ }
+}

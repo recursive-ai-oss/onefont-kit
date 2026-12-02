@@ -1,0 +1,27 @@
+{
+ "id": "own:parse/notosansgrantha-subset-regular/faces",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansGrantha-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "e2b42d6f1a62d28ea51ffc20ea1868d6126898e91444ca5adc9cfb667a389585",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansGrantha-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "faces": true
+   }
+  }
+ },
+ "expect": {
+  "faces": 1
+ }
+}
