@@ -1,0 +1,9 @@
+{
+  "format": "onefont-kit-adapter/1",
+  "name": "onefont-csharp",
+  "language": "csharp",
+  "build": ["./build.sh"],
+  "command": ["./run.sh"],
+  "timeout_seconds": 20,
+  "deviations": "deviations.json"
+}

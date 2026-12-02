@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "RecursiveAI.OneFont": {
+        "type": "Direct",
+        "requested": "[1.4.0, 1.4.0]",
+        "resolved": "1.4.0",
+        "contentHash": "XdLB7yeII3Hf9+qASn9yFX4jj29YC41zwWnrKcZ0x2tWcweT9u99xY/39YDHTdCbFcnna2mSKZMix3iXFBmZlQ=="
+      }
+    }
+  }
+}
