@@ -1,0 +1,28 @@
+{
+ "id": "own:parse/woff2-notosans-subset-regular/faces",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://www.w3.org/TR/WOFF2/"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/NotoSans-Subset-Regular.woff2",
+  "face": 0,
+  "font_sha256": "989db5360ba975a8c520e5a416b4c325c9b775ee95bae8c9038c2d76eeb803a4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "the WOFF2 packaging of NotoSans-Subset-Regular.ttf (fontTools, brotli); a library that reads WOFF2 answers what the source font does"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/NotoSans-Subset-Regular.woff2", "face": 0}],
+  "args": {
+   "queries": {
+    "faces": true
+   }
+  }
+ },
+ "expect": {
+  "faces": 1
+ }
+}

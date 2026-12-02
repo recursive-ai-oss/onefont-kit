@@ -1,0 +1,36 @@
+{
+ "id": "own:segment/line/mandatory/two-cr",
+ "suite": "segment",
+ "origin": "spec",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB5"
+ ],
+ "tags": [
+  "mandatory"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "written from UAX #14 17.0.0: LB5: CR then CR are two breaks"
+ },
+ "operation": {
+  "type": "segment",
+  "codepoints": [
+   13,
+   13
+  ],
+  "args": {
+   "kind": "line",
+   "mandatory": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   1,
+   2
+  ],
+  "mandatory": [
+   1,
+   2
+  ]
+ }
+}

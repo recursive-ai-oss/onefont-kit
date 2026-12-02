@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notoseriftibetan-subset-regular/axes",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSerifTibetan-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "fb57b62dbdc488b76023d8e7fc9f5b1fc4201faceb6ea06e9b1bd7390e84cad4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSerifTibetan-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "axes": true,
+    "instance_names": true
+   }
+  }
+ },
+ "expect": {
+  "axes": {
+   "axes": [],
+   "instances": []
+  },
+  "instance_names": []
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "own:parse/notosans-variable-subset/style",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/head"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Variable-Subset.ttf",
+  "face": 0,
+  "font_sha256": "0d3fe0787b88bf4606b9a317a51dc02ad872cb5bd9151d93d3d324db9f1052f7",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "fields": {
+   "fsSelection": 192,
+   "usWeightClass": 400,
+   "macStyle": 0
+  }
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Variable-Subset.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "style": true
+   }
+  }
+ },
+ "expect": {
+  "style": {
+   "is_bold": false,
+   "is_italic": false
+  }
+ }
+}

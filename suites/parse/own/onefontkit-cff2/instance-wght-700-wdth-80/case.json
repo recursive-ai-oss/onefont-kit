@@ -1,0 +1,42 @@
+{
+ "id": "own:parse/onefontkit-cff2/instance-wght-700-wdth-80",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar", "https://learn.microsoft.com/typography/opentype/spec/avar"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2.otf",
+  "face": 0,
+  "font_sha256": "b33a84a3c43b948a76eb9732464e7b6fdba5d039134d9c51e9cfaec7f8afcb10",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "wider weight, narrower width; the weight is the font's OS/2 field at every instance"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2.otf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 700,
+    "wdth": 80
+   },
+   "queries": {
+    "variations": true,
+    "normalized": true,
+    "metrics": ["weight"]
+   }
+  }
+ },
+ "expect": {
+  "variations": {
+   "wght": 700,
+   "wdth": 80
+  },
+  "normalized": [9831, -13107],
+  "normalized_tolerance": 1,
+  "metrics": {
+   "weight": 400
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/derived-names-legacy-and-typographic/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/names-legacy-and-typographic.ttf",
+  "face": 0,
+  "font_sha256": "037c1add5b75f4249de6f96cd43c88e3727d53ad439c4a7d041dec12100aaa58",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "recipe": "NotoSans-Subset-Regular.ttf with one change (tools/record/identity.py): IDs 1 and 2 differ from 16 and 17: the typographic IDs win"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/names-legacy-and-typographic.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["name", "head"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "name": true,
+   "head": true
+  }
+ }
+}

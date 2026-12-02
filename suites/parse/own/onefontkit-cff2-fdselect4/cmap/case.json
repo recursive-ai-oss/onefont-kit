@@ -1,0 +1,38 @@
+{
+ "id": "own:parse/onefontkit-cff2-fdselect4/cmap",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/cmap"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2-FDSelect4.otf",
+  "face": 0,
+  "font_sha256": "dcba3a4eac8518dc5a2362a3f3916ce8138646bbc940573f5ade240b4fd1bbd4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2-FDSelect4.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "cmap": [0, 85, 86, 87, 88, 89, 90, 91, 65535, 1114111]
+   }
+  }
+ },
+ "expect": {
+  "cmap": {
+   "0": 0,
+   "85": 0,
+   "86": 5,
+   "87": 4,
+   "88": 1,
+   "89": 2,
+   "90": 3,
+   "91": 0,
+   "65535": 0,
+   "1114111": 0
+  }
+ }
+}

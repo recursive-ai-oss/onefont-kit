@@ -20,7 +20,7 @@ log, and its tests and test data for what a feature means. Nothing of its implem
   convenience constructor, an argument check or an implementation limit, and the row names the feature it is
   a form of. A library in another language needs no case for it; it needs the feature it is a form of.
 
-Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segment` 22,561, `fallback` 23,
+Case counts are those at the time of writing: `parse` 494, `property` 4,837, `shape` 1,772, `segment` 25,039, `fallback` 23,
 `bidi` 582,553.
 
 ## Summary
@@ -28,15 +28,16 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 
 | Area | Rows | Covered | Partial | Unmapped | API shape only |
 |---|---:|---:|---:|---:|---:|
-| Reading a font (`parse`) | 20 | 10 | 3 | 3 | 4 |
-| Outlines (`outlines`) | 7 | 6 | 1 | 0 | 0 |
-| Variable fonts (`variations`) | 20 | 6 | 8 | 4 | 2 |
-| Shaping (`shape`) | 24 | 16 | 2 | 3 | 3 |
+| Reading a font (`parse`) | 20 | 16 | 0 | 0 | 4 |
+| Outlines (`outlines`) | 7 | 7 | 0 | 0 | 0 |
+| Variable fonts (`variations`) | 20 | 19 | 0 | 0 | 1 |
+| Shaping (`shape`) | 24 | 20 | 1 | 0 | 3 |
 | Bidirectional text (`bidi`) | 6 | 5 | 0 | 0 | 1 |
-| Segmentation (`segment`) | 10 | 4 | 1 | 3 | 2 |
-| Unicode properties (`properties`) | 2 | 0 | 0 | 2 | 0 |
-| Font fallback (`fallback`) | 5 | 4 | 0 | 0 | 1 |
-| **All** | **94** | **51** | **15** | **15** | **13** |
+| Segmentation (`segment`) | 10 | 8 | 0 | 0 | 2 |
+| Unicode properties (`properties`) | 2 | 2 | 0 | 0 | 0 |
+| Font fallback (`fallback`) | 5 | 5 | 0 | 0 | 0 |
+| **All** | **94** | **82** | **1** | **0** | **11** |
+| **All** | **94** | **72** | **7** | **2** | **13** |
 
 ## Reading a font
 
@@ -44,13 +45,13 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 |---|---|---|---|---|---|
 | P1 | `FontFace.Load(bytes, faceIndex)`, `FontFormatException` | Load one face of a TrueType, OpenType-CFF, CFF2 or collection file; refuse a damaged font with a font error | `parse` `load`, any query; `error` answers | every font in `fonts/` (both faces of the collection); `own:parse/hostile/*` (57 damaged-font cases in `error` and `robust` modes) | covered |
 | P2 | `FontFace.Load`, face index | A face index outside the file is an error, not a clamp | `parse`, `error: face-index-out-of-range` | `own:parse/hostile/face-*` | covered |
-| P3 | `FontFace.GetFaceCount(bytes)` | How many faces a file holds: 1 for a plain font, the collection's count (at most 256) for a collection | none: needs a `parse` query `faces` | only through the face-index errors | unmapped |
-| P4 | `FamilyName`, `SubfamilyName`, `FullName`, `PostScriptName` | Name strings by role (typographic family preferred, else legacy); `null`/placeholder when the font has none | `parse` `names` | `own:parse/<font>/names` for every font; no font without a `name` table or with differing IDs 1 and 16 | partial (the fallback for a font with no names is not asked) |
+| P3 | `FontFace.GetFaceCount(bytes)` | How many faces a file holds: 1 for a plain font, the collection's count (at most 256) for a collection | `parse` `faces` | `own:parse/<font>/faces` for every face (the collection gives 2, a WOFF2 file 1) | covered |
+| P4 | `FamilyName`, `SubfamilyName`, `FullName`, `PostScriptName` | Name strings by role (typographic family preferred, else legacy); `null`/placeholder when the font has none | `parse` `names` | `own:parse/<font>/names`; `own:parse/derived-names-*` (no name table, IDs 1 and 2 against 16 and 17, 16 without 17, Macintosh only, Windows over Macintosh, Macintosh filling gaps) | covered |
 | P5 | `UnitsPerEm`, `GlyphCount`, `Metrics.UnitsPerEm`, `Metrics.GlyphCount`, `IsCff` | `head.unitsPerEm`, `maxp.numGlyphs`, outline format (`glyf`, `CFF `, `CFF2`) | `parse` `metrics` `units_per_em`, `glyph_count`, `outline_format` | `own:parse/<font>/metrics-core` | covered |
 | P6 | `Metrics.Ascender`, `Descender`, `LineGap` | `hhea` line metrics | `parse` `metrics` | `own:parse/<font>/metrics-line` | covered |
 | P7 | `Metrics.UnderlinePosition`, `UnderlineThickness`, `StrikeoutPosition`, `StrikeoutSize`, `XHeight`, `CapHeight`, `SuperscriptYOffset`, `SubscriptYOffset` | `post` and `OS/2` metrics (x height and cap height 0 below `OS/2` version 2) | `parse` `metrics` | `own:parse/<font>/metrics-os2-post` | covered |
-| P8 | `Weight` | `OS/2.usWeightClass` (400 or 700 default without `OS/2`) | `parse` `metrics` `weight` | `own:parse/<font>/metrics-os2-post`; the library's variable instances change it with `wght`, the contract (`docs/ops-parse.md`) says the font's field does not | partial (contract difference at an instance, see work package 3; no font without `OS/2`) |
-| P9 | `IsBold`, `IsItalic` | Bold/italic flags from `OS/2.fsSelection`, `head.macStyle` and the weight class | none: needs a `parse` query `style` | none | unmapped |
+| P8 | `Weight` | `OS/2.usWeightClass` (400 or 700 default without `OS/2`) | `parse` `metrics` `weight` | `own:parse/<font>/metrics-os2-post`; `own:parse/derived-style-*/weight`; `own:parse/*-variable-subset/instance-*` (the field at every instance, the decision below) | covered (weight is the `usWeightClass` field at every instance; the font without `OS/2` is not asked) |
+| P9 | `IsBold`, `IsItalic` | Bold/italic flags from `OS/2.fsSelection`, `head.macStyle` and the weight class | `parse` `style` (`is_bold`, `is_italic`) | `own:parse/<font>/style` for every face; `own:parse/derived-style-*/style` (bold by `fsSelection`, by `macStyle`, by weight 600, weight 599, italic by bit 0, bit 9 and `macStyle`, bold italic, no `OS/2`) | covered |
 | P10 | `Metrics.LineHeight` | ascender minus descender plus line gap | a sum of `metrics` already asked | - | API shape only (arithmetic over P6) |
 | P11 | `GetGlyphIndex(codePoint)` | Unicode `cmap` lookup, 0 when unmapped (formats 4, 12 and the others the fonts use) | `parse` `cmap` | `own:parse/<font>/cmap` for every font, mapped and unmapped code points | covered |
 | P12 | `HasGlyph(codePoint)` | glyph id is not 0 | derived from P11 | - | API shape only |
@@ -58,9 +59,9 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | P14 | `GetAdvance`, `GetOutline` with a glyph id outside the font | The last glyph's advance (advance) and an empty outline (outline) instead of an error | none: the contract asks only valid ids | - | API shape only (outside the font format; a library choice, not family behaviour) |
 | P15 | `GetKerning(left, right)` | Pair adjustment two glyphs get (GPOS pair positioning for Latin, else the legacy `kern` table) | `parse` `kerning` (capability `parse-kerning`) | `own:parse/<font>/kerning*` (five Latin fonts, the variable font at three instances) | covered |
 | P16 | `HasTable(tag)` | Whether the table directory lists a tag (an empty table is still listed) | `parse` `tables` | `own:parse/<font>/tables` (present and absent tags) | covered |
-| P17 | `GetTable(tag)` | The raw bytes of a table as stored, empty when absent | none: needs a `parse` query `table_digests` | none | unmapped |
+| P17 | `GetTable(tag)` | The raw bytes of a table as stored, empty when absent | `parse` `table_digests` | `own:parse/<font>/table-digests` for every face and `own:parse/derived-*/table-digests` (every table, an absent tag, a listed empty table) | covered |
 | P18 | `GetTable`, `HasTable` with a malformed tag | Tags shorter than four are padded with spaces; longer or non-Latin-1 tags are an argument error | none | - | API shape only (argument validation of the C# call) |
-| P19 | WOFF and WOFF2 input | Refused with a font error (not supported) | `parse`, `robust` or `error: unsupported-format` | `own:parse/hostile/woff-container` (WOFF 1.0, `robust`); no WOFF2 | partial |
+| P19 | WOFF and WOFF2 input | Refused with a font error (not supported) | `parse`, `robust`; WOFF2 as a font the family reads | `own:parse/hostile/woff-container` (WOFF 1.0, `robust`); `own:parse/woff2-notosans-subset-regular/*` (the decoded font answers as its source: the family reads WOFF2, a library that does not deviates) | covered |
 | P20 | damaged fonts, every read | Every read is bounds-checked; damage gives a font error or is ignored (layout tables), never a crash | `parse` `error` / `robust` | 57 hostile cases: truncations, byte flips, table offsets, `unitsPerEm`, collection header, loops in composites | covered |
 
 ## Outlines
@@ -82,21 +83,21 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | V1 | `WithVariations(ReadOnlySpan<FontVariation>)`, `WithVariations(IEnumerable<KeyValuePair<string,float>>)` | An instance of a variable font at user-space axis values | `parse` and `shape` `variations` | `own:parse/notosans-variable-subset/*`, `own:parse/notosanscjk-variable-subset/*`, `harfbuzz:shape/variable*/*` | covered |
 | V2 | values clamped to the axis range; unknown tags ignored; default instance returns the same face | Steps 1 of `docs/variations.md` | `parse`/`shape` `variations` | `wght-1500-clamped`, `wght-50-clamped`, `wdth-30-clamped`, `wght-700-opsz-14`, `default-explicit` | covered |
 | V3 | `FontVariation.Weight`, `Width`, `Italic`, `Slant`, `OpticalSize` | Constructors for the CSS-mapped registered axes (`wght`, `wdth`, `ital`, `slnt`, `opsz`) | the case sends the axis tag | - | API shape only (expands to a tag and a value; the kit's contract is the tag) |
-| V4 | `WithNamedInstance(int)`, `WithNamedInstance(string)` | The `fvar` instance's coordinates; names match ignoring case, first match wins | `variations` set to the instance's coordinates | `wght-700` (Bold) and DemiLight cases; the name lookup rule is not exercised | partial (name matching is a library convenience; coordinates are covered) |
-| V5 | `IsVariable` | The font has a usable `fvar` | `parse` `axes` (empty for a static font) | `own:parse/*-variable-subset/axes`; static fonts answer empty only where asked | partial (no `axes` case on a static font) |
+| V4 | `WithNamedInstance(int)`, `WithNamedInstance(string)` | The `fvar` instance's coordinates; names match ignoring case, first match wins | `variations` as coordinates, or `parse` `args.instance` (name, ignoring case) | `own:parse/*-variable-subset/instance-name-*` (`BOLD`, `extralight`, `demilight`) and the coordinate cases | covered (first match wins is documented; no font has two instances of one name) |
+| V5 | `IsVariable` | The font has a usable `fvar` | `parse` `axes` (empty for a static font) | `own:parse/*-variable-subset/axes`; `own:parse/<font>/axes` for every static font | covered |
 | V6 | `Axes` (`FontAxis.Tag`, `Name`, `Minimum`, `Default`, `Maximum`, `IsHidden`) | `fvar` axes with their names and hidden flag | `parse` `axes` | both variable fonts | covered |
 | V7 | `NamedInstances` (`Name`, `Coordinates`) | `fvar` named instances | `parse` `axes` | both variable fonts | covered |
-| V8 | `FontNamedInstance.PostScriptName` | The instance's PostScript name (`postscriptNameID`), null when absent | none: the `axes` answer has no field for it | the CJK font has them, nothing asks | unmapped |
-| V9 | `Variations` | The coordinates the face was made with, after clamping | none | - | unmapped |
-| V10 | `GetNormalizedCoordinates()` | The instance's normalised coordinates after `avar` (2.14 grid; empty at the default) | none: needs a `parse` query `normalized` | only visible through outlines and advances | unmapped |
+| V8 | `FontNamedInstance.PostScriptName` | The instance's PostScript name (`postscriptNameID`), null when absent | `parse` `instance_names` | `own:parse/*-variable-subset/instance-names`; static fonts answer `[]` | covered |
+| V9 | `Variations` | The coordinates the face was made with, after clamping | `parse` `variations` | `own:parse/*-variable-subset/instance-*` (every axis, clamped, defaults for the unnamed) | covered |
+| V10 | `GetNormalizedCoordinates()` | The instance's normalised coordinates after `avar` (2.14 grid; empty at the default) | `parse` `normalized` (2.14 integers, `[]` at the default, tolerance 1) | `own:parse/*-variable-subset/instance-*` and `instance-name-*` | covered |
 | V11 | `avar` version 1 maps | Piecewise-linear remapping of normalised values | `variations` | `wght-500`, `wght-650`, `wght-250`, `wdth` cases (both fonts have `avar`) | covered |
-| V12 | `gvar` | Shared and private points, intermediate regions, IUP, composite offsets, phantom points | `parse` `outlines`, `advances` | the TrueType font (153 of its 863 tuples omit points; 61 composites vary); intermediate regions and phantom-point advances are not singled out | partial |
-| V13 | CFF2 `blend`, `vsindex` | Outlines at an instance from the item variation store | `parse` `outlines` | one font, one axis, `vsindex` 0 only | partial |
-| V14 | `HVAR` advances and left side bearings; phantom points without `HVAR` | Advances and bearings at an instance | `parse` `advances`; `shape` | advances covered; bearings at an instance are not asked; no font without `HVAR` | partial |
-| V15 | `MVAR` and the metrics it moves | `hasc`, `hdsc`, `hlgp`, `tasc`, `tdsc`, `tlgp`, `hcla`, `hcld`, `xhgt`, `cpht`, `und*`, `stro*`, `sbx*`, `spx*` | `parse` `metrics` with `variations` | the font's `MVAR` has only `xhgt` and `stro`; the other tags are not exercised | partial |
-| V16 | `GPOS` variation indices in value records and anchors (GDEF 1.3 store) | Positioning values that change with the instance | `shape` `variations` | `harfbuzz:shape/variable/kerning-wght-900` and others; whether the fonts' GPOS carry variation indices is not established | partial |
-| V17 | `FeatureVariations` in `GSUB` and `GPOS`, `rvrn` | The first matching record swaps feature tables | `shape` `variations` | no font carries the table | unmapped |
-| V18 | `Weight` and `IsBold` follow `wght` at an instance | A reported style that tracks the weight axis | `parse` `metrics` `weight` (contract: the font's field) | see P8 | partial (the contract and the library differ; one of them needs a decision) |
+| V12 | `gvar` | Shared and private points, intermediate regions, IUP, composite offsets, phantom points | `parse` `outlines`, `advances` | the TrueType font (153 of its 863 tuples omit points; 61 composites vary); `own:parse/onefontkit-glyf*/*` (12 instances each: shared and private point sets, a tuple omitting points that IUP infers, the intermediate region (0, 0.5, 1) at 525, 650 and 775, a composite, phantom points), second witness the instancer | covered |
+| V13 | CFF2 `blend`, `vsindex` | Outlines at an instance from the item variation store | `parse` `outlines` | `own:parse/onefontkit-cff2/*` and `harfbuzz:shape/synthetic-cff2/*`: `vsindex` 0, 1 and 2 in charstrings, a private dict default `vsindex`, a local subroutine under a blend, two font dicts; `onefontkit-cff2-fdselect4` is the same with FDSelect format 4 | covered |
+| V14 | `HVAR` advances and left side bearings; phantom points without `HVAR` | Advances and bearings at an instance | `parse` `advances`; `shape` | advances with `HVAR` (`onefontkit-glyf`, `onefontkit-cff2`) and without it, from `gvar`'s phantom points (`onefontkit-glyf-nohvar`, `harfbuzz:shape/synthetic-glyf-nohvar/*`). Bearings at an instance are not observable through HarfBuzz and wait for the `glyphs` query at an instance (package 3) | covered (bearings at an instance through `glyphs` with `variations`, `own:parse/notosans-variable-subset/bearings-*`) |
+| V15 | `MVAR` and the metrics it moves | `hasc`, `hdsc`, `hlgp`, `tasc`, `tdsc`, `tlgp`, `hcla`, `hcld`, `xhgt`, `cpht`, `und*`, `stro*`, `sbx*`, `spx*` | `parse` `metrics` with `variations` | `own:parse/onefontkit-glyf*/*`: `MVAR` with `hasc`, `hdsc`, `hlgp`, `hcla`, `hcld`, `xhgt`, `cpht`, `undo`, `unds`, `stro`, `strs`, `sbyo`, `spyo`, `sbxo`, `sbxs`, `spxo`, `spxs`, each with its own deltas per axis (`tasc`, `tdsc` and `tlgp` are not tags of the `MVAR` specification; the typographic metrics go through `hasc`, `hdsc`, `hlgp`) | covered |
+| V16 | `GPOS` variation indices in value records and anchors (GDEF 1.3 store) | Positioning values that change with the instance | `shape` `variations` | `harfbuzz:shape/variable/kerning-wght-900` and others; `harfbuzz:shape/synthetic-glyf/kern-device-*` (pair values) and `mark-anchors-*` (mark-to-base anchors) over a GDEF 1.3 store, with the instancer as second witness | covered |
+| V17 | `FeatureVariations` in `GSUB` and `GPOS`, `rvrn` | The first matching record swaps feature tables | `shape` `variations` `harfbuzz:shape/synthetic-glyf/rvrn-*` (GSUB `rvrn`: both sides of a boundary, one and two axes, overlapping records) and `kern-featurevariations-*` (GPOS `kern` records, the first matching record wins) | covered |
+| V18 | `Weight` and `IsBold` follow `wght` at an instance | A reported style that tracks the weight axis | `parse` `metrics` `weight` and `style` at an instance (the font's fields) | `own:parse/*-variable-subset/instance-*` (weight), `own:parse/*-variable-subset/style-wght-900` | covered (the family does not follow the axis; the reference library does, a recorded deviation) |
 | V19 | damaged variation tables (`fvar`, `avar`, `gvar`, `HVAR`, `MVAR`) | A header that cannot be read is ignored; bad glyph data is a font error | `parse` `robust` with `variations` | `own:parse/hostile/variable-*` (20 cases); `own:shape/robust/variable-*` and `own:parse/robust/variable-*` (the same fonts shaped, and 31 wider ones: 65 to 1000 axes, 5000 instances, `avar` that cannot be inverted, `gvar` tuple counts, `HVAR` and `MVAR` counts), default and `wght=700` | covered |
 | V20 | bounds: 64 axes, 4,096 instances, 4,095 tuples per glyph | Library limits | none | `robust` cases at 65, 200 and 1000 axes, 5000 instances, 4095 tuples per glyph and 200 axes in one `variations` request: survival only, the limits themselves are not judged | covered (survival) |
 
@@ -145,22 +146,22 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | Row | Library API | What it does | Kit operation and args | Covered today by | Status |
 |---|---|---|---|---|---|
 | G1 | `TextSegmentation.GetLineBreakOpportunities` (array and buffer forms), `LineBreakOpportunity.Allowed` | UAX #14 break opportunities, default rules, Unicode 17 | `segment` `kind: line` | `LineBreakTest.txt` (19,338 cases at this release) | covered |
-| G2 | `LineBreakOpportunity.Mandatory` | Which breaks are forced (BK, CR, LF, NL) | `segment` `mandatory` | one own case; the test files do not say | partial |
+| G2 | `LineBreakOpportunity.Mandatory` | Which breaks are forced (BK, CR, LF, NL) | `segment` `mandatory` | `own:segment/line/mandatory/*` (BK as U+000B, U+000C, U+2028 and U+2029, CR, LF, CR LF, NL, the end of a text with and without a hard break, runs) | covered |
 | G3 | `GetGraphemeBoundaries`, `FillGraphemeStarts` | UAX #29 extended grapheme clusters | `segment` `kind: grapheme` | `GraphemeBreakTest.txt` | covered |
 | G4 | `GetGraphemeLength(text)` | Length of the first grapheme cluster | first break of G3 | - | API shape only |
 | G5 | `GetWordBoundaries`, `FillWordStarts` | UAX #29 word boundaries | `segment` `kind: word` | `WordBreakTest.txt` | covered |
-| G6 | `GetNextWordBoundary(text, index)` | The next word boundary after an index | none: needs `segment` arg `after` | none | unmapped |
+| G6 | `GetNextWordBoundary(text, index)` | The next word boundary after an index | `segment` `args.after`, `kind: word` | `unicode-next:WordBreakTest.txt#<line>` (every break of every line) | covered |
 | G7 | `GetSentenceBoundaries`, `FillSentenceStarts` | UAX #29 sentence boundaries | `segment` `kind: sentence` | `SentenceBreakTest.txt` | covered |
-| G8 | `GetNextSentenceBoundary(text, index)` | The next sentence boundary after an index | none: needs `segment` arg `after` | none | unmapped |
+| G8 | `GetNextSentenceBoundary(text, index)` | The next sentence boundary after an index | `segment` `args.after`, `kind: sentence` | `unicode-next:SentenceBreakTest.txt#<line>` (every break of every line) | covered |
 | G9 | `Fill*` forms (one byte per UTF-16 offset) | The same boundaries as flags per UTF-16 unit | converted to code point lists | - | API shape only (UTF-16 representation of G1, G3, G5, G7) |
-| G10 | `TextSegmentation.IsEastAsianWide(codePoint)` | East_Asian_Width Fullwidth, Wide or Halfwidth | none: needs a property operation | none | unmapped |
+| G10 | `TextSegmentation.IsEastAsianWide(codePoint)` | East_Asian_Width Fullwidth, Wide or Halfwidth | `property` `east-asian-wide` | `unicode:EastAsianWidth.txt#<line>` | covered |
 
 ## Unicode properties
 
 | Row | Library API | What it does | Kit operation and args | Covered today by | Status |
 |---|---|---|---|---|---|
-| U1 | `UnicodeProperties.GetJoiningKind(codePoint)`, `JoiningKind` | Joining_Type (None, Left, Right, Dual, Causing, Transparent) | none: needs a property operation | indirectly through `arabic` shaping | unmapped |
-| U2 | `UnicodeProperties.IsSyllableScript(codePoint)` | True for scripts shaped in reordering syllables (Indic, Khmer, Myanmar, Tibetan, other USE scripts), false for Thai, Lao and the rest | none: needs a property operation | none | unmapped (a library classification with no Unicode file behind it) |
+| U1 | `UnicodeProperties.GetJoiningKind(codePoint)`, `JoiningKind` | Joining_Type (None, Left, Right, Dual, Causing, Transparent) | `property` `joining-type` | `unicode:DerivedJoiningType.txt#<line>` and `unicode:ArabicShaping.txt#<line>` | covered |
+| U2 | `UnicodeProperties.IsSyllableScript(codePoint)` | True for scripts shaped in reordering syllables (Indic, Khmer, Myanmar, Tibetan, other USE scripts), false for Thai, Lao and the rest | `property` `syllable-script` | `unicode:Scripts.txt#<line>` for the scripts of the family's list in `docs/ops-property.md` | covered (the family defines the classification as that list) |
 
 ## Font fallback
 
@@ -190,6 +191,8 @@ tool, never a library under test. Sizes: S about a day, M two to three days, L a
 
 ### 1. parse: font identity and raw tables (M). Rows P3, P4, P9, P17, P19
 
+**Status: covered.** `faces`, `style`, `table_digests`, nameless and differing-ID fonts and WOFF2 are in `docs/ops-parse.md`; `style` defines bold and italic by table fields (the kit's rule: `fsSelection` bit 5, `macStyle` bit 0, or `usWeightClass` of 600 or more; `fsSelection` bit 0 or bit 9, or `macStyle` bit 1). WOFF2 expects the decoded font; the reference library does not read it, a recorded deviation.
+
 - **Contract.** New `parse` queries: `faces` (the face count of the file), `style` (`bold`, `italic`) and
   `table_digests` (for each requested tag, `{length, sha256}` of the table's bytes, or `null` when absent).
   `names` is asked of a font with no name records and with different IDs 1 and 16/2 and 17. `error:
@@ -218,6 +221,8 @@ tool, never a library under test. Sizes: S about a day, M two to three days, L a
 
 ### 3. variations: queries and the weight decision (S). Rows V4, V5, V8, V9, V10, V14 (bearings), V18, P8
 
+**Status: covered.** `instance_names` (a new query rather than a field of `axes`, so existing `axes` answers stay valid), `variations`, `normalized` (one unit of 1/16384 of tolerance), `glyphs` bearings at an instance for TrueType outlines, `axes` of a static font, and `args.instance`. The kit's decision: `weight` and `style` are the font's own fields at every instance, they do not follow `wght`; the reference library does, a recorded deviation.
+
 - **Contract.** `parse` `axes` instances gain `postscript_name`; new queries `normalized` (the normalised
   coordinates after `avar`, 2.14 integers, `[]` at the default) and `variations` (the coordinates the instance
   was made with after clamping, as a map); `glyphs` may be asked at an instance for `lsb`. Decide and state
@@ -229,6 +234,8 @@ tool, never a library under test. Sizes: S about a day, M two to three days, L a
   recorder.
 
 ### 4. variations: fonts that exercise every table (L). Rows V12, V13, V14, V15, V16, V17
+
+- **Done.** Four synthetic fonts in `fonts/synthetic/` (built by `tools/record/synth.py`, CC0): `OneFontKit-Glyf`, `-Glyf-NoHVAR`, `-Cff2`, `-Cff2-FDSelect4`. Parse cases at 10 to 12 instances each and three shape groups, each expectation with two witnesses (HarfBuzz and the fontTools instancer). Reference-library failures: `MVAR` `hasc`/`hdsc`/`hlgp` not applied to ascender, descender and line gap; FDSelect format 4 unreadable. Both are recorded deviations.
 
 - **Contract.** None. Cases use the existing `variations` argument.
 - **Expectations.** HarfBuzz at the coordinates, cross-checked with the fontTools instancer, as for the
@@ -295,6 +302,8 @@ tool, never a library under test. Sizes: S about a day, M two to three days, L a
 
 ### 10. segment: next-boundary and mandatory breaks (S). Rows G2, G6, G8
 
+**Status: covered.** `args.after` for `word` and `sentence` (the index is a break of the text; at the end the answer is the end), and `own:segment/line/mandatory/*`.
+
 - **Contract.** `segment` `args.after` (an index): the answer is `next`, the first boundary strictly greater
   than the index, for `word` and `sentence` (and, for completeness, `grapheme` and `line`); indices at the
   end of the text and inside a surrogate pair are specified (the pair counts once, so the index is in code
@@ -304,6 +313,8 @@ tool, never a library under test. Sizes: S about a day, M two to three days, L a
   from UAX #14 rules LB4 and LB5.
 
 ### 11. properties: a new operation (M). Rows G10, U1, U2
+
+**Status: covered.** `property` has the kinds `joining-type`, `east-asian-wide` (Fullwidth, Wide or Halfwidth, which is what the reference library answers; not the six-valued property) and `syllable-script`, defined as the explicit list of scripts in `docs/ops-property.md` (the kit's rule; `Scripts.txt` of 17.0.0 is vendored for it).
 
 - **Contract.** New operation `property`, `args.kind` one of `joining-type`, `east-asian-width`,
   `syllable-script`, a list of code points, answer the property value per code point (strings: the Unicode
@@ -325,7 +336,7 @@ not share a unit.
 
 ## Decisions the packages need
 
-- Whether the family's `weight` at an instance follows the axis (3).
-- What counts as bold for the `style` query (1).
+- Whether the family's `weight` at an instance follows the axis (3): decided, it does not.
+- What counts as bold for the `style` query (1): decided, the table-field rule above.
 - Whether fonts we build ourselves may be added to the corpus under the OFL (4, 7, 9).
 - Whether per-glyph origins and the syllable-script classification belong to the family contract (5, 11).

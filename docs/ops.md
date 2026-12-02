@@ -1,7 +1,7 @@
 # Operations
 
 An operation is a verb the kit asks a library to perform, with a canonical answer the kit can compare.
-One page per operation defines its `args`, its canonical answer and how the judge compares. The five
+One page per operation defines its `args`, its canonical answer and how the judge compares. The
 operations below are the family's contract, each with its own page.
 
 | Operation | Page | Suite |
@@ -10,6 +10,7 @@ operations below are the family's contract, each with its own page.
 | `parse` | [ops-parse.md](ops-parse.md) | `parse` |
 | `shape` | [ops-shape.md](ops-shape.md) | `shape` |
 | `segment` | [ops-segment.md](ops-segment.md) | `segment` |
+| `property` | [ops-property.md](ops-property.md) | `property` |
 | `fallback` | [ops-fallback.md](ops-fallback.md) | `fallback` |
 
 A case that names an operation with no handler is a load error.

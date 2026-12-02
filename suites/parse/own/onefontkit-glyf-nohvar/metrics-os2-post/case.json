@@ -1,0 +1,37 @@
+{
+ "id": "own:parse/onefontkit-glyf-nohvar/metrics-os2-post",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/post"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Glyf-NoHVAR.ttf",
+  "face": 0,
+  "font_sha256": "95c45b7b5819ff670cecea7da3fe98f477a2d127d84a4bf1629d3a7f24e315b2",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Glyf-NoHVAR.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["weight", "underline_position", "underline_thickness", "strikeout_position", "strikeout_size", "x_height", "cap_height", "subscript_y_offset", "superscript_y_offset"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "weight": 400,
+   "underline_position": -100,
+   "underline_thickness": 50,
+   "strikeout_position": 280,
+   "strikeout_size": 50,
+   "x_height": 500,
+   "cap_height": 700,
+   "subscript_y_offset": 140,
+   "superscript_y_offset": 480
+  }
+ }
+}

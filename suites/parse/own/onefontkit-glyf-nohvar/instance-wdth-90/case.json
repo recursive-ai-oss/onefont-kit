@@ -1,0 +1,41 @@
+{
+ "id": "own:parse/onefontkit-glyf-nohvar/instance-wdth-90",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar", "https://learn.microsoft.com/typography/opentype/spec/avar"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Glyf-NoHVAR.ttf",
+  "face": 0,
+  "font_sha256": "95c45b7b5819ff670cecea7da3fe98f477a2d127d84a4bf1629d3a7f24e315b2",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "an intermediate width: MVAR, gvar and phantom points move together; there is no HVAR, so the advances are gvar's phantom-point deltas; the weight is the font's OS/2 field at every instance"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Glyf-NoHVAR.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wdth": 90
+   },
+   "queries": {
+    "variations": true,
+    "normalized": true,
+    "metrics": ["weight"]
+   }
+  }
+ },
+ "expect": {
+  "variations": {
+   "wght": 400,
+   "wdth": 90
+  },
+  "normalized": [0, -6553],
+  "normalized_tolerance": 1,
+  "metrics": {
+   "weight": 400
+  }
+ }
+}

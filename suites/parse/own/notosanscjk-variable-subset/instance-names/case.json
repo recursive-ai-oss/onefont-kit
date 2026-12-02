@@ -1,0 +1,27 @@
+{
+ "id": "own:parse/notosanscjk-variable-subset/instance-names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar", "https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansCJK-Variable-Subset.otf",
+  "face": 0,
+  "font_sha256": "4dcda1da75855f70eaf5b973b2f91548c19f4a0e95ed081065549f1c6715bc71",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansCJK-Variable-Subset.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "instance_names": true
+   }
+  }
+ },
+ "expect": {
+  "instance_names": [{"name": "Thin", "postscript_name": "NotoSansCJKjp-Thin"}, {"name": "Light", "postscript_name": "NotoSansCJKjp-Light"}, {"name": "DemiLight", "postscript_name": "NotoSansCJKjp-DemiLight"}, {"name": "Regular", "postscript_name": "NotoSansCJKjp-Regular"}, {"name": "Medium", "postscript_name": "NotoSansCJKjp-Medium"}, {"name": "Bold", "postscript_name": "NotoSansCJKjp-Bold"}, {"name": "Black", "postscript_name": "NotoSansCJKjp-Black"}]
+ }
+}

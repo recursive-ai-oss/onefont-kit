@@ -1,0 +1,39 @@
+{
+ "id": "own:segment/line/mandatory/two-lf",
+ "suite": "segment",
+ "origin": "spec",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB5"
+ ],
+ "tags": [
+  "mandatory"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "written from UAX #14 17.0.0: LB5: every LF ends a line"
+ },
+ "operation": {
+  "type": "segment",
+  "codepoints": [
+   97,
+   10,
+   10,
+   98
+  ],
+  "args": {
+   "kind": "line",
+   "mandatory": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   2,
+   3,
+   4
+  ],
+  "mandatory": [
+   2,
+   3
+  ]
+ }
+}

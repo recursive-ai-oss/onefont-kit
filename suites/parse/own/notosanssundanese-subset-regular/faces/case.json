@@ -1,0 +1,27 @@
+{
+ "id": "own:parse/notosanssundanese-subset-regular/faces",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansSundanese-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "e9ad5802f22cf2915ee37fabc3a406d123b212248f00b45e409c6ce1e2cf0e8d",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansSundanese-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "faces": true
+   }
+  }
+ },
+ "expect": {
+  "faces": 1
+ }
+}

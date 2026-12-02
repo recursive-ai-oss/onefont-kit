@@ -1,0 +1,41 @@
+{
+ "id": "own:parse/onefontkit-glyf/instance-wght-775",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar", "https://learn.microsoft.com/typography/opentype/spec/avar"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Glyf.ttf",
+  "face": 0,
+  "font_sha256": "0f99bafd418f9e50454e239485d3f0cb10beb3e716adfb62521d5e2f2b9f0682",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "between the intermediate peak and the maximum; the weight is the font's OS/2 field at every instance"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Glyf.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 775
+   },
+   "queries": {
+    "variations": true,
+    "normalized": true,
+    "metrics": ["weight"]
+   }
+  }
+ },
+ "expect": {
+  "variations": {
+   "wght": 775,
+   "wdth": 100
+  },
+  "normalized": [12288, 0],
+  "normalized_tolerance": 1,
+  "metrics": {
+   "weight": 400
+  }
+ }
+}
