@@ -26,6 +26,20 @@ executable), `KIT_OUT` (results directory, default `out/`).
 The full `bidi` suite is 582,553 cases (about 1.1 million requests) and takes under a minute and about
 600 MB of memory.
 
+## The Go adapter
+
+Needs Go 1.24 or newer and a local checkout of onefont-go, which is not published as a module, so the
+adapter reaches it through a generated `go.work`, never a `go.mod` requirement:
+
+```
+ONEFONT_GO_DIR=/path/to/onefont-go bin/kit run --adapter onefont-go
+```
+
+Without `ONEFONT_GO_DIR` the runner prints `SKIPPED, not available` and succeeds. `build.sh` builds into
+`KIT_GO_ARTIFACTS` (default `out/artifacts/onefont-go`); the hello's `version` is the checkout's git revision.
+An operation the adapter has not written yet is `unsupported`. `adapters/onefont-go/README.md` says how to
+add one.
+
 ## Adding an adapter
 
 Make `adapters/<name>/` with `adapter.json`, the program, and `deviations.json`
