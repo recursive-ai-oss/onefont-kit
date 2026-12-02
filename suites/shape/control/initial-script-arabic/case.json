@@ -1,0 +1,56 @@
+{
+ "id": "harfbuzz:shape/control/initial-script-arabic",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "runs"
+ ],
+ "requires": [
+  "shape-runs"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "the first run has no script of its own and starts from the script given before it"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "script": "Arab",
+   "language": null,
+   "features": [],
+   "runs": [
+    {
+     "start": 0,
+     "end": 5,
+     "direction": "ltr"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "runs": [
+   {"script": "Arab", "glyphs": [
+   {"gid": 675, "cluster": 0, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1054, "cluster": 1, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 2, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1037, "cluster": 3, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 241, "cluster": 4, "ax": 572, "ay": 0, "dx": 0, "dy": 0}
+  ]}
+  ]
+ }
+}

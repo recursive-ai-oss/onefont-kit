@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/control/arabic-word",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "origins"
+ ],
+ "requires": [
+  "shape-origins"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "right to left: the glyphs are listed in display order"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": [],
+   "origins": true
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 569, "cluster": 5, "ax": 484, "ay": 0, "dx": 0, "dy": 0, "codepoint": 1605, "order": 0},
+   {"gid": 508, "cluster": 3, "ax": 599, "ay": 0, "dx": 0, "dy": 0, "codepoint": 1604, "order": 1},
+   {"gid": 807, "cluster": 2, "ax": 850, "ay": 0, "dx": 0, "dy": 0, "codepoint": 1587, "order": 2},
+   {"gid": 480, "cluster": 1, "ax": 260, "ay": 0, "dx": 0, "dy": 0, "codepoint": 1604, "order": 3},
+   {"gid": 31, "cluster": 0, "ax": 238, "ay": 0, "dx": 0, "dy": 0, "codepoint": 1575, "order": 4}
+  ]
+ }
+}

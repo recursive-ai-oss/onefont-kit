@@ -15,6 +15,8 @@ internal sealed class FallbackOperation : IOperation
 {
     public string Name => "fallback";
 
+    public IEnumerable<string> Capabilities => ["fallback-shape"];
+
     public void Run(Request request, Utf8JsonWriter answer)
     {
         int[] cps = request.CodePoints();
@@ -51,12 +53,18 @@ internal sealed class FallbackOperation : IOperation
 
         unitToIndex.Add(cps.Length);
 
+        // `args.shape` (docs/ops-fallback.md, Shaped output): the direction, language and features of every run.
+        bool shapeAsked = request.Args.TryGetProperty("shape", out JsonElement shape) && shape.ValueKind == JsonValueKind.Object;
+        bool rtl = shapeAsked && shape.GetProperty("direction").GetString() == "rtl";
+        ShapingOptions? options = shapeAsked ? Options(shape) : null;
+
         var runs = new List<(int Start, int End, int Face)>();
+        var runGlyphs = new List<List<(int Gid, int Cluster, int Ax, int Dx, int Dy)>>();
         if (cps.Length > 0)
         {
             var chain = new FontFallbackChain(faces);
             var shaped = new ShapedRun();
-            chain.ShapeRun(text.ToString(), shaped);
+            chain.ShapeRun(text.ToString(), shaped, rtl, options);
             foreach (ShapedClusterRange cluster in shaped.Clusters)
             {
                 int start = Index(unitToIndex, cluster.Start);
@@ -68,6 +76,12 @@ internal sealed class FallbackOperation : IOperation
                 else
                 {
                     runs.Add((start, end, cluster.FaceIndex));
+                    runGlyphs.Add([]);
+                }
+
+                foreach (ShapedGlyph g in shaped.GlyphsOf(cluster))
+                {
+                    runGlyphs[^1].Add((g.GlyphId, start, g.XAdvance, g.XOffset, g.YOffset));
                 }
             }
         }
@@ -84,6 +98,73 @@ internal sealed class FallbackOperation : IOperation
         }
 
         answer.WriteEndArray();
+        if (shapeAsked)
+        {
+            answer.WriteStartArray("run_glyphs");
+            foreach (List<(int Gid, int Cluster, int Ax, int Dx, int Dy)> glyphs in runGlyphs)
+            {
+                // The library keeps clusters in logical order; a right-to-left run is listed in display order.
+                if (rtl)
+                {
+                    glyphs.Reverse();
+                }
+
+                answer.WriteStartArray();
+                foreach ((int gid, int cluster, int ax, int dx, int dy) in glyphs)
+                {
+                    answer.WriteStartObject();
+                    answer.WriteNumber("gid", gid);
+                    answer.WriteNumber("cluster", cluster);
+                    answer.WriteNumber("ax", ax);
+                    answer.WriteNumber("ay", 0);
+                    answer.WriteNumber("dx", dx);
+                    answer.WriteNumber("dy", dy);
+                    answer.WriteEndObject();
+                }
+
+                answer.WriteEndArray();
+            }
+
+            answer.WriteEndArray();
+        }
+    }
+
+    private static ShapingOptions Options(JsonElement shape)
+    {
+        var options = new ShapingOptions();
+        if (shape.TryGetProperty("language", out JsonElement lang) && lang.ValueKind == JsonValueKind.String)
+        {
+            options.Language = lang.GetString();
+        }
+
+        if (shape.TryGetProperty("features", out JsonElement feats))
+        {
+            foreach (JsonElement f in feats.EnumerateArray())
+            {
+                string spec = f.GetString()!;
+                int value = 1;
+                if (spec.StartsWith('-'))
+                {
+                    value = 0;
+                    spec = spec[1..];
+                }
+                else if (spec.StartsWith('+'))
+                {
+                    spec = spec[1..];
+                }
+
+                int eq = spec.IndexOf('=', StringComparison.Ordinal);
+                if (eq >= 0)
+                {
+                    value = int.Parse(spec[(eq + 1)..], System.Globalization.CultureInfo.InvariantCulture);
+                    spec = spec[..eq];
+                }
+
+                options.Features.Add(new FontFeature(spec, value));
+            }
+        }
+
+        return options;
     }
 
     private static int Index(List<int> unitToIndex, int unit)

@@ -1,0 +1,65 @@
+{
+ "id": "own:parse/notoseriftibetan-subset-regular/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/glyf"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "NotoSerifTibetan-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "fb57b62dbdc488b76023d8e7fc9f5b1fc4201faceb6ea06e9b1bd7390e84cad4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSerifTibetan-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 1, 9, 45, 1239, 1279, 1357, 1393, 1889]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [94, 0, 505, 713],
+    "control": [94, 0, 505, 713]
+   },
+   "1": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "9": {
+    "tight": [10, 113, 596, 678],
+    "control": [10, 113, 596, 678]
+   },
+   "45": {
+    "tight": [40, 58, 658, 678],
+    "control": [40, 58, 658, 678]
+   },
+   "1239": {
+    "tight": [30, 48, 444, 678],
+    "control": [30, 48, 444, 678]
+   },
+   "1279": {
+    "tight": [72, 208, 478, 614],
+    "control": [72, 208, 478, 614]
+   },
+   "1357": {
+    "tight": [40, -472, 560, 245],
+    "control": [40, -472, 560, 245]
+   },
+   "1393": {
+    "tight": [44, -295, 757, 245],
+    "control": [44, -295, 757, 245]
+   },
+   "1889": {
+    "tight": [28, 678, 208, 851],
+    "control": [28, 678, 208, 851]
+   }
+  }
+ }
+}

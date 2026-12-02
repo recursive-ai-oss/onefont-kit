@@ -34,7 +34,7 @@ import uharfbuzz as hb
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from onefont_kit.ops import parse as judge  # noqa: E402
-from record import hostile, variable  # noqa: E402
+from record import geometry, hostile, variable  # noqa: E402
 
 SUITE = ROOT / "suites" / "parse" / "own"
 FONTS = ROOT / "fonts"
@@ -225,9 +225,12 @@ def dump(obj, depth=0, limit=3) -> str:
     return json.dumps(obj, separators=(", ", ": "))
 
 
-def case_json(cid, origin, refs, op, expect, prov, tags=()) -> bytes:
+def case_json(cid, origin, refs, op, expect, prov, tags=(), requires=()) -> bytes:
     meta = {"id": cid, "suite": "parse", "origin": origin, "refs": refs, "tags": list(tags),
             "provenance": prov, "operation": op, "expect": expect}
+    if requires:  # only a case that needs more than the operation names it, so older cases stay as they were
+        meta = {**{k: meta[k] for k in ("id", "suite", "origin", "refs", "tags")}, "requires": list(requires),
+                **{k: meta[k] for k in ("provenance", "operation", "expect")}}
     return (dump(meta, 0, 4) + "\n").encode("ascii")
 
 
@@ -302,6 +305,9 @@ def build(tool_versions: dict) -> dict:
     files.update({f"suites/parse/own/{rel}": c for rel, c in variable.build(
         font_files(), FONTS, tool_versions, case_json, spread, ttx, Face, judge.outline_commands,
         judge.canonical_outline, judge.outlines_close).items()})
+    files.update({f"suites/parse/own/{rel}": c for rel, c in geometry.build(
+        font_files(), FONTS, tool_versions, case_json, spread, Face, judge.outline_commands,
+        judge.canonical_outline).items()})
     files.update(hostile.build(FONTS / "NotoSansHebrew-Subset-Regular.ttf", FONTS / "NotoSansCJK-Subset.otf",
                                FONTS / "NotoSans-Subset.ttc", tool_versions, case_json, dump, FONTS / "NotoSans-Variable-Subset.ttf"))
     return files

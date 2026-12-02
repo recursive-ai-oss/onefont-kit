@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
 using System.Text.Json;
 using OneFont;
 
@@ -12,6 +14,8 @@ namespace OneFontKit.Adapter;
 internal sealed class ParseOperation : IOperation
 {
     public string Name => "parse";
+
+    public IEnumerable<string> Capabilities => ["parse-kerning", "parse-bounds", "parse-transform"];
 
     public void Run(Request request, Utf8JsonWriter answer)
     {
@@ -32,7 +36,7 @@ internal sealed class ParseOperation : IOperation
 
         try
         {
-            Answer(Variations.Instance(face, request.Args), request.Args.GetProperty("queries"), answer);
+            Answer(Variations.Instance(face, request.Args), request.Args.GetProperty("queries"), Transform(request.Args), answer);
         }
         catch (FontFormatException e)
         {
@@ -40,7 +44,19 @@ internal sealed class ParseOperation : IOperation
         }
     }
 
-    private static void Answer(FontFace face, JsonElement queries, Utf8JsonWriter w)
+    /// <summary>The request's <c>transform</c> as the library's matrix (<c>[a, b, c, d, e, f]</c> is M11, M12, M21, M22, M31, M32).</summary>
+    private static Matrix3x2? Transform(JsonElement args)
+    {
+        if (!args.TryGetProperty("transform", out JsonElement t) || t.ValueKind != JsonValueKind.Array)
+        {
+            return null;
+        }
+
+        float[] m = [.. t.EnumerateArray().Select(n => n.GetSingle())];
+        return m.Length == 6 ? new Matrix3x2(m[0], m[1], m[2], m[3], m[4], m[5]) : throw new UnsupportedCase("transform is not six numbers");
+    }
+
+    private static void Answer(FontFace face, JsonElement queries, Matrix3x2? transform, Utf8JsonWriter w)
     {
         w.WriteString("status", "ok");
         foreach (JsonProperty q in queries.EnumerateObject())
@@ -111,7 +127,15 @@ internal sealed class ParseOperation : IOperation
                     {
                         int gid = g.GetInt32();
                         w.WriteStartArray(gid.ToString(System.Globalization.CultureInfo.InvariantCulture));
-                        face.GetOutline(gid).Write(new JsonSink(w));
+                        if (transform is { } matrix)
+                        {
+                            face.GetOutline(gid).Write(new JsonSink(w), matrix);
+                        }
+                        else
+                        {
+                            face.GetOutline(gid).Write(new JsonSink(w));
+                        }
+
                         w.WriteEndArray();
                     }
 
@@ -126,6 +150,31 @@ internal sealed class ParseOperation : IOperation
 
                     w.WriteEndObject();
                     break;
+                case "kerning":
+                    w.WriteStartObject("kerning");
+                    foreach (JsonElement pair in q.Value.EnumerateArray())
+                    {
+                        int left = pair[0].GetInt32();
+                        int right = pair[1].GetInt32();
+                        w.WriteNumber(FormattableString.Invariant($"{left},{right}"), face.GetKerning(left, right));
+                    }
+
+                    w.WriteEndObject();
+                    break;
+                case "bounds":
+                    w.WriteStartObject("bounds");
+                    foreach (JsonElement g in q.Value.EnumerateArray())
+                    {
+                        int gid = g.GetInt32();
+                        GlyphOutline outline = face.GetOutline(gid);
+                        w.WriteStartObject(gid.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                        Box(w, "tight", outline.TightBox());
+                        Box(w, "control", outline.ControlBox());
+                        w.WriteEndObject();
+                    }
+
+                    w.WriteEndObject();
+                    break;
                 case "axes":
                     Variations.WriteAxes(face, w);
                     break;
@@ -135,6 +184,16 @@ internal sealed class ParseOperation : IOperation
                     throw new UnsupportedCase($"query {q.Name}");
             }
         }
+    }
+
+    private static void Box(Utf8JsonWriter w, string name, (float X0, float Y0, float X1, float Y1) box)
+    {
+        w.WriteStartArray(name);
+        w.WriteNumberValue(box.X0);
+        w.WriteNumberValue(box.Y0);
+        w.WriteNumberValue(box.X1);
+        w.WriteNumberValue(box.Y1);
+        w.WriteEndArray();
     }
 
     private static int Whole(double v) => (int)Math.Round(v);
