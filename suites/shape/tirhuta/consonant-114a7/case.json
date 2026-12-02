@@ -1,0 +1,39 @@
+{
+ "id": "harfbuzz:shape/tirhuta/consonant-114a7",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "cluster"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansTirhuta-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Tirh",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 45, "cluster": 0, "ax": 622, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

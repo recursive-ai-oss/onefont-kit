@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosanstirhuta-subset-regular/metrics-line",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hhea"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansTirhuta-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "5e25943acfa917a479423119989a20615f3bb8956932f16b961f54016ecc6d60",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansTirhuta-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["ascender", "descender", "line_gap"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "ascender": 1026,
+   "descender": -519,
+   "line_gap": 0
+  }
+ }
+}

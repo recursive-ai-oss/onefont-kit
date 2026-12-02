@@ -1,0 +1,41 @@
+{
+ "id": "harfbuzz:shape/nko/word-dioula",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/nko",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "word"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansNKo-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Nkoo",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 142, "cluster": 2, "ax": 525, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 62, "cluster": 1, "ax": 265, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 81, "cluster": 0, "ax": 645, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

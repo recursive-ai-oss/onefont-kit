@@ -1,0 +1,40 @@
+{
+ "id": "harfbuzz:shape/chakma/dotted-circle-vowel",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "broken"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansChakma-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cakm",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 5, "cluster": 0, "ax": 599, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 67, "cluster": 0, "ax": 0, "ay": 0, "dx": 240, "dy": -136}
+  ]
+ }
+}

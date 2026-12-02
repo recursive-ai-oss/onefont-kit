@@ -1,0 +1,41 @@
+{
+ "id": "harfbuzz:shape/kharoshthi/consonant-two-vowels-10a15",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "vowel"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKharoshthi-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Khar",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 9, "cluster": 0, "ax": 0, "ay": 0, "dx": 538, "dy": 154},
+   {"gid": 112, "cluster": 0, "ax": 0, "ay": 0, "dx": 316, "dy": -1},
+   {"gid": 18, "cluster": 0, "ax": 584, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

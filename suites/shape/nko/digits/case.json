@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/nko/digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/nko",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansNKo-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Nkoo",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 11, "cluster": 9, "ax": 554, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 8, "ax": 542, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 9, "cluster": 7, "ax": 542, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 8, "cluster": 6, "ax": 525, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 7, "cluster": 5, "ax": 539, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 6, "cluster": 4, "ax": 539, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 3, "ax": 514, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 4, "cluster": 2, "ax": 545, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 3, "cluster": 1, "ax": 542, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2, "cluster": 0, "ax": 540, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

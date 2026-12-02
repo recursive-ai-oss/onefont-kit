@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/nko/marks-stacked",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/nko",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "mark",
+  "stack"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansNKo-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Nkoo",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 53, "cluster": 1, "ax": 0, "ay": 0, "dx": 136, "dy": 0},
+   {"gid": 45, "cluster": 1, "ax": 0, "ay": 0, "dx": 136, "dy": 0},
+   {"gid": 61, "cluster": 1, "ax": 265, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 123, "cluster": 0, "ax": 544, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "harfbuzz:shape/chakma/conjunct-3-4",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "conjunct"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansChakma-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cakm",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 48, "cluster": 0, "ax": 1045, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 150, "cluster": 0, "ax": 0, "ay": 0, "dx": -324, "dy": 0}
+  ]
+ }
+}

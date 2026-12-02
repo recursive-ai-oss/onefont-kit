@@ -1,0 +1,53 @@
+{
+ "id": "harfbuzz:shape/syriac/punctuation",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/syriac",
+  "https://learn.microsoft.com/typography/opentype/spec/features_fj#fin2",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "punctuation"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansSyriac-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Syrc",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 136, "cluster": 13, "ax": 758, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 135, "cluster": 12, "ax": 694, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 134, "cluster": 11, "ax": 923, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 133, "cluster": 10, "ax": 579, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 132, "cluster": 9, "ax": 376, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 131, "cluster": 8, "ax": 376, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 130, "cluster": 7, "ax": 386, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 129, "cluster": 6, "ax": 386, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 128, "cluster": 5, "ax": 535, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 127, "cluster": 4, "ax": 257, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 126, "cluster": 3, "ax": 257, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 125, "cluster": 2, "ax": 257, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 124, "cluster": 1, "ax": 297, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 123, "cluster": 0, "ax": 591, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

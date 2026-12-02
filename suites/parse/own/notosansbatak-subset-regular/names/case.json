@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosansbatak-subset-regular/names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansBatak-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "07586c8b979768561390f8db42ea5796f9985e4c1e2e4f9c66dc22dec49ecb3b",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansBatak-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "names": ["family", "subfamily", "full", "postscript"]
+   }
+  }
+ },
+ "expect": {
+  "names": {
+   "family": "Noto Sans Batak",
+   "subfamily": "Regular",
+   "full": "Noto Sans Batak Regular",
+   "postscript": "NotoSansBatak-Regular"
+  }
+ }
+}

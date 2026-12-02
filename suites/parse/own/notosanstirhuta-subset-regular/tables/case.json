@@ -1,0 +1,44 @@
+{
+ "id": "own:parse/notosanstirhuta-subset-regular/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff#table-directory"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansTirhuta-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "5e25943acfa917a479423119989a20615f3bb8956932f16b961f54016ecc6d60",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansTirhuta-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["GDEF", "GPOS", "GSUB", "OS/2", "cmap", "glyf", "head", "hhea", "hmtx", "loca", "maxp", "name", "post", "COLR", "vhea", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "GDEF": true,
+   "GPOS": true,
+   "GSUB": true,
+   "OS/2": true,
+   "cmap": true,
+   "glyf": true,
+   "head": true,
+   "hhea": true,
+   "hmtx": true,
+   "loca": true,
+   "maxp": true,
+   "name": true,
+   "post": true,
+   "COLR": false,
+   "vhea": false,
+   "ZZZZ": false
+  }
+ }
+}

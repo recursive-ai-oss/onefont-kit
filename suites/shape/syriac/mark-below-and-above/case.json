@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/syriac/mark-below-and-above",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/syriac",
+  "https://learn.microsoft.com/typography/opentype/spec/features_fj#fin2",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "mark",
+  "stack"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansSyriac-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Syrc",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 138, "cluster": 0, "ax": 0, "ay": 0, "dx": 570, "dy": -23},
+   {"gid": 147, "cluster": 0, "ax": 0, "ay": 0, "dx": 460, "dy": -97},
+   {"gid": 13, "cluster": 0, "ax": 958, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
