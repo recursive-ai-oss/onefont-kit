@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/lookups/gpos-cursive-rtl-fed",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gpos",
+  "cursive",
+  "rtl"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Cursive attachment in a right-to-left run, without the RightToLeft flag."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Hebr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 4, "cluster": 2, "ax": 530, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 1, "ax": 540, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 6, "cluster": 0, "ax": 550, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

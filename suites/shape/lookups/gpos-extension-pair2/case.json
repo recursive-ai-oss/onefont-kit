@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/lookups/gpos-extension-pair2",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gpos",
+  "extension"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Extension lookup wrapping pair adjustment format 2."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-kern",
+    "ss10"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 3, "cluster": 0, "ax": 465, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 4, "cluster": 1, "ax": 530, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

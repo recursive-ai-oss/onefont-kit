@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/lookups/gsub-order-earlier-lookup-features-swapped",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gsub",
+  "order"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "As above, features named the other way round."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-liga",
+    "ss15",
+    "ss01"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 8, "cluster": 0, "ax": 700, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -31,7 +31,7 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | Reading a font (`parse`) | 20 | 9 | 3 | 4 | 4 |
 | Outlines (`outlines`) | 7 | 4 | 1 | 2 | 0 |
 | Variable fonts (`variations`) | 20 | 6 | 8 | 4 | 2 |
-| Shaping (`shape`) | 24 | 13 | 2 | 6 | 3 |
+| Shaping (`shape`) | 24 | 14 | 1 | 6 | 3 |
 | Bidirectional text (`bidi`) | 6 | 5 | 0 | 0 | 1 |
 | Segmentation (`segment`) | 10 | 4 | 1 | 3 | 2 |
 | Unicode properties (`properties`) | 2 | 0 | 0 | 2 | 0 |
@@ -105,7 +105,7 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | Row | Library API | What it does | Kit operation and args | Covered today by | Status |
 |---|---|---|---|---|---|
 | S1 | `TextShaping.ShapeRun(text, face, rightToLeft, options)` | Glyph ids, clusters, advances and offsets for one run | `shape` | 1,772 cases in 24 groups against HarfBuzz | covered |
-| S2 | `GSUB` lookup types 1-8 and `GPOS` types 1-9 with every lookup flag | The lookup engine itself | `shape` | only as far as the Noto subsets use them; no font is built to exercise each type, format and flag (`aalt`, reverse chaining, mark filtering sets, context nesting) | partial |
+| S2 | `GSUB` lookup types 1-8 and `GPOS` types 1-9 with every lookup flag | The lookup engine itself | `shape` | `lookups` group: 375 cases over eight synthetic fonts, one per concern: every `GSUB` type 1-8 and `GPOS` type 1-9 with each subtable format (single 1 and 2, pair 1 and 2, context and chained context 1-3, anchors 1-3), extension wrapping, nested lookups, reverse chaining, ligature components with marks, cursive chains (both directions, with and without the RightToLeft flag), mark-to-mark, every lookup flag (including a filtering set that beats an attachment type) and fonts with no GDEF or no glyph classes | covered |
 | S3 | `ShapingOptions.Language` | BCP 47 or OpenType language tag selects the script's language system | `shape` `language` | `ja`, `ko`, `zh*`, `tr`, `ro`, `sr`, `mk`, `bg`, `ca`, `ur`, `fa`, `en`, an unknown tag | covered |
 | S4 | `ShapingOptions.Features`, `FontFeature.On/Off`, `new FontFeature(tag, value)` | Feature settings in order, later replacing earlier; value N picks alternate N | `shape` `features` | about 50 distinct settings: `-liga`, `smcp`, `salt=2`, `kern=0`, `-half`, ... | covered |
 | S5 | `ShapingOptions.Kerning = KerningMode.None` | The same as `Off("kern")`; an explicit `kern` setting wins | `shape` `features` `-kern` | `-kern` in 19 cases | API shape only (a second spelling of a feature setting) |

@@ -1,0 +1,50 @@
+{
+ "id": "harfbuzz:shape/lookups/gpos-single2-abc",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gpos",
+  "single",
+  "format2"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Single adjustment format 2: a value record per glyph; b carries a y advance, which horizontal text ignores."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-kern",
+    "ss02"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1, "cluster": 0, "ax": 460, "ay": 0, "dx": 5, "dy": 0},
+   {"gid": 2, "cluster": 1, "ax": 510, "ay": 0, "dx": 0, "dy": 15},
+   {"gid": 3, "cluster": 2, "ax": 532, "ay": 0, "dx": -7, "dy": -9}
+  ]
+ }
+}

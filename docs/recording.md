@@ -56,3 +56,24 @@ A new group is a new `suites/shape/<group>/inputs.json`.
 Inputs come from the tests and test data of onefont-csharp at the revision the case's `provenance.revision`
 names, and from cases written for the kit. The library's golden digests are not used: they are hashes of its
 own output.
+
+## The lookup fonts
+
+The `lookups` group shapes with eight small synthetic fonts in `fonts/lookups/`, made for this suite and released
+under CC0. `tools/fonts/make-lookup-fonts.py` writes each one: the glyph list, a character map, the `GDEF`, `GSUB`
+and `GPOS` tables as TTX text (so each lookup type, subtable format and flag is stated rather than chosen by a
+compiler), compiled with fontTools 4.69.1, which is used only as a black box. Timestamps are fixed, so a rebuild
+gives the same bytes:
+
+```
+"$VENV/bin/python" tools/fonts/make-lookup-fonts.py           # write fonts/lookups/*.ttf
+"$VENV/bin/python" tools/fonts/make-lookup-fonts.py --check   # rebuild in memory, report any difference
+```
+
+Each font's lookups are reached through features of their own (`ss01`, `ss02`, ...), so one case turns on one
+lookup, and a case with no feature shows the nominal glyphs. The fonts' texts avoid two behaviours of the
+reference that are not about lookups: a run whose direction is not its script's is reversed before shaping (so
+right-to-left cases are written in Hebrew letters, which the fonts map to the glyphs of `a` to `g`), and a font with
+marks and no `mark` feature gets marks placed from glyph extents (so such fonts carry a `mark` feature whose only
+lookup never matches). To add a case, add it to `suites/shape/lookups/inputs.json` and run the shape recorder; to
+add a lookup, edit the font script, rebuild, and update the SHA-256 in `fonts/SOURCE.md`.

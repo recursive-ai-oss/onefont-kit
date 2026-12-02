@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/lookups/gpos-context2-ce",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gpos",
+  "context",
+  "format2"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Contextual positioning format 2 (classes)."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "ss02"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 3, "cluster": 0, "ax": 470, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 1, "ax": 540, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
