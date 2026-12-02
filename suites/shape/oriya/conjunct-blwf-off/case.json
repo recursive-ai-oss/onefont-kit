@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/oriya/conjunct-blwf-off",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/oriya",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "below-base",
+  "feature-off"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansOriya-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Orya",
+   "language": null,
+   "features": [
+    "-blwf",
+    "-vatu"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 18, "cluster": 0, "ax": 752, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 75, "cluster": 0, "ax": 0, "ay": 0, "dx": -280, "dy": 0},
+   {"gid": 44, "cluster": 2, "ax": 744, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

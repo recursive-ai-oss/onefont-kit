@@ -1,0 +1,1296 @@
+{
+ "font": {
+  "path": "NotoSansGujarati-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Gujr",
+ "language": null,
+ "features": [],
+ "tags": [
+  "indic",
+  "gujarati"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/gujarati",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-l01-w01",
+   "codepoints": [
+    2709
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w02",
+   "codepoints": [
+    2709,
+    2750
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w03",
+   "codepoints": [
+    2709,
+    2751
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w04",
+   "codepoints": [
+    2709,
+    2752
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w05",
+   "codepoints": [
+    2709,
+    2753
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w06",
+   "codepoints": [
+    2709,
+    2754
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w07",
+   "codepoints": [
+    2709,
+    2755
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w08",
+   "codepoints": [
+    2709,
+    2759
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w09",
+   "codepoints": [
+    2709,
+    2760
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w10",
+   "codepoints": [
+    2709,
+    2763
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w11",
+   "codepoints": [
+    2709,
+    2764
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w12",
+   "codepoints": [
+    2709,
+    2690
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w13",
+   "codepoints": [
+    2709,
+    2691
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w14",
+   "codepoints": [
+    2709,
+    2689
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w15",
+   "codepoints": [
+    2709,
+    2757
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w16",
+   "codepoints": [
+    2709,
+    2761
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w01",
+   "codepoints": [
+    2693
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w02",
+   "codepoints": [
+    2694
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w03",
+   "codepoints": [
+    2695
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w04",
+   "codepoints": [
+    2696
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w05",
+   "codepoints": [
+    2697
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w06",
+   "codepoints": [
+    2698
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w07",
+   "codepoints": [
+    2699
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w08",
+   "codepoints": [
+    2703
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w09",
+   "codepoints": [
+    2704
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w10",
+   "codepoints": [
+    2707
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w11",
+   "codepoints": [
+    2708
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w12",
+   "codepoints": [
+    2705
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w13",
+   "codepoints": [
+    2693,
+    2690
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w01",
+   "codepoints": [
+    2736,
+    2765,
+    2709
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w02",
+   "codepoints": [
+    2736,
+    2765,
+    2709,
+    2751
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w03",
+   "codepoints": [
+    2736,
+    2765,
+    2709,
+    2752
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w04",
+   "codepoints": [
+    2736,
+    2765,
+    2709,
+    2765,
+    2743
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w05",
+   "codepoints": [
+    2736,
+    2765,
+    2709,
+    2765,
+    2736
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w01",
+   "codepoints": [
+    2709,
+    2765,
+    2743
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w02",
+   "codepoints": [
+    2709,
+    2765,
+    2743,
+    2751
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w03",
+   "codepoints": [
+    2716,
+    2765,
+    2718
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w04",
+   "codepoints": [
+    2716,
+    2765,
+    2718,
+    2751
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w05",
+   "codepoints": [
+    2709,
+    2765,
+    2709
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w06",
+   "codepoints": [
+    2709,
+    2765,
+    2709,
+    2751
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w07",
+   "codepoints": [
+    2709,
+    2765,
+    2724
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w08",
+   "codepoints": [
+    2709,
+    2765,
+    2736
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w09",
+   "codepoints": [
+    2709,
+    2765,
+    2736,
+    2751
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w10",
+   "codepoints": [
+    2724,
+    2765,
+    2736
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w11",
+   "codepoints": [
+    2724,
+    2765,
+    2736,
+    2751
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w12",
+   "codepoints": [
+    2742,
+    2765,
+    2736
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w13",
+   "codepoints": [
+    2719,
+    2765,
+    2736
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w14",
+   "codepoints": [
+    2726,
+    2765,
+    2736
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w15",
+   "codepoints": [
+    2730,
+    2765,
+    2736
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w16",
+   "codepoints": [
+    2726,
+    2765,
+    2735
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w17",
+   "codepoints": [
+    2726,
+    2765,
+    2727
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w18",
+   "codepoints": [
+    2745,
+    2765,
+    2734
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w19",
+   "codepoints": [
+    2745,
+    2765,
+    2728
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w20",
+   "codepoints": [
+    2744,
+    2765,
+    2724,
+    2765,
+    2736
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w01",
+   "codepoints": [
+    2709,
+    2748
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w02",
+   "codepoints": [
+    2709,
+    2765,
+    8205,
+    2743
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w03",
+   "codepoints": [
+    2709,
+    2765,
+    8204,
+    2743
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w04",
+   "codepoints": [
+    2736,
+    2765,
+    8205
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w05",
+   "codepoints": [
+    2736,
+    2765,
+    8205,
+    2709
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w01",
+   "codepoints": [
+    2751
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w02",
+   "codepoints": [
+    2690
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w03",
+   "codepoints": [
+    2765
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w04",
+   "codepoints": [
+    2750
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w05",
+   "codepoints": [
+    2748
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w01",
+   "codepoints": [
+    160,
+    2751
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w02",
+   "codepoints": [
+    9676,
+    2759
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w01",
+   "codepoints": [
+    2711,
+    2753,
+    2716,
+    2736,
+    2750,
+    2724,
+    2752
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w02",
+   "codepoints": [
+    2733,
+    2750,
+    2743,
+    2750
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w03",
+   "codepoints": [
+    2711,
+    2753,
+    2716,
+    2736,
+    2750,
+    2724
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w04",
+   "codepoints": [
+    2709,
+    2736,
+    2765,
+    2734
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w05",
+   "codepoints": [
+    2727,
+    2736,
+    2765,
+    2734
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w06",
+   "codepoints": [
+    2730,
+    2765,
+    2736,
+    2759,
+    2734
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w07",
+   "codepoints": [
+    2744,
+    2765,
+    2741,
+    2724,
+    2690,
+    2724,
+    2765,
+    2736,
+    2724,
+    2750
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w08",
+   "codepoints": [
+    2741,
+    2751,
+    2716,
+    2765,
+    2718,
+    2750,
+    2728
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w01",
+   "codepoints": [
+    2791,
+    2792,
+    2793
+   ],
+   "seed": "tests/testdata/complex/gujarati.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "reph-two-consonants",
+   "codepoints": [
+    2736,
+    2765,
+    2709,
+    2765,
+    2724
+   ],
+   "tags": [
+    "reph",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "reph-zwnj",
+   "codepoints": [
+    2736,
+    2765,
+    8204,
+    2709
+   ],
+   "tags": [
+    "reph",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "reph-only",
+   "codepoints": [
+    2736,
+    2765
+   ],
+   "tags": [
+    "reph"
+   ]
+  },
+  {
+   "name": "reph-off",
+   "codepoints": [
+    2736,
+    2765,
+    2709
+   ],
+   "tags": [
+    "reph",
+    "feature-off"
+   ],
+   "features": [
+    "-rphf"
+   ]
+  },
+  {
+   "name": "half-form-off",
+   "codepoints": [
+    2709,
+    2765,
+    2724
+   ],
+   "tags": [
+    "half",
+    "feature-off"
+   ],
+   "features": [
+    "-half"
+   ]
+  },
+  {
+   "name": "half-form-zwj",
+   "codepoints": [
+    2709,
+    2765,
+    8205,
+    2724
+   ],
+   "tags": [
+    "half",
+    "zwj"
+   ]
+  },
+  {
+   "name": "half-form-zwnj",
+   "codepoints": [
+    2709,
+    2765,
+    8204,
+    2724
+   ],
+   "tags": [
+    "half",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "trailing-virama",
+   "codepoints": [
+    2709,
+    2765
+   ],
+   "tags": [
+    "virama"
+   ]
+  },
+  {
+   "name": "virama-zwj-final",
+   "codepoints": [
+    2709,
+    2765,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "virama-zwnj-final",
+   "codepoints": [
+    2709,
+    2765,
+    8204
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "below-base-ya",
+   "codepoints": [
+    2709,
+    2765,
+    2735
+   ],
+   "tags": [
+    "post-base"
+   ]
+  },
+  {
+   "name": "below-base-va",
+   "codepoints": [
+    2709,
+    2765,
+    2741
+   ],
+   "tags": [
+    "below-base"
+   ]
+  },
+  {
+   "name": "below-base-ra-matra",
+   "codepoints": [
+    2709,
+    2765,
+    2736,
+    2753
+   ],
+   "tags": [
+    "below-base",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-three",
+   "codepoints": [
+    2709,
+    2765,
+    2724,
+    2765,
+    2736
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-prebase-matra",
+   "codepoints": [
+    2709,
+    2765,
+    2724,
+    2751
+   ],
+   "tags": [
+    "conjunct",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-cjct-off",
+   "codepoints": [
+    2709,
+    2765,
+    2724
+   ],
+   "tags": [
+    "conjunct",
+    "feature-off"
+   ],
+   "features": [
+    "-cjct",
+    "-half",
+    "-akhn"
+   ]
+  },
+  {
+   "name": "conjunct-blwf-off",
+   "codepoints": [
+    2709,
+    2765,
+    2736
+   ],
+   "tags": [
+    "below-base",
+    "feature-off"
+   ],
+   "features": [
+    "-blwf",
+    "-vatu"
+   ]
+  },
+  {
+   "name": "nukta-matra",
+   "codepoints": [
+    2709,
+    2748,
+    2751
+   ],
+   "tags": [
+    "nukta",
+    "matra"
+   ]
+  },
+  {
+   "name": "nukta-conjunct",
+   "codepoints": [
+    2709,
+    2748,
+    2765,
+    2724
+   ],
+   "tags": [
+    "nukta",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "nukta-ccmp-off",
+   "codepoints": [
+    2709,
+    2748
+   ],
+   "tags": [
+    "nukta",
+    "feature-off"
+   ],
+   "features": [
+    "-ccmp",
+    "-nukt"
+   ]
+  },
+  {
+   "name": "broken-after-space",
+   "codepoints": [
+    32,
+    2750
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-after-dotted-circle",
+   "codepoints": [
+    9676,
+    2751
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "joiner-alone",
+   "codepoints": [
+    8205,
+    2709
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "joiner-after-consonant",
+   "codepoints": [
+    2709,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "non-joiner-after-consonant",
+   "codepoints": [
+    2709,
+    8204,
+    2709
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "two-syllables",
+   "codepoints": [
+    2709,
+    2751,
+    2724,
+    2750
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "syllable-run",
+   "codepoints": [
+    2709,
+    2750,
+    2724,
+    2751,
+    2736,
+    2753,
+    2709,
+    2690
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "marks-off",
+   "codepoints": [
+    2709,
+    2753,
+    2690
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-mark",
+    "-mkmk",
+    "-abvm",
+    "-blwm"
+   ]
+  },
+  {
+   "name": "kern-off",
+   "codepoints": [
+    2709,
+    2751,
+    2724,
+    2750
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-kern",
+    "-dist"
+   ]
+  },
+  {
+   "name": "vocalic-rr",
+   "codepoints": [
+    2709,
+    2756
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "om",
+   "codepoints": [
+    2768
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  }
+ ]
+}

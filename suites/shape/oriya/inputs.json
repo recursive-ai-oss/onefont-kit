@@ -1,0 +1,1219 @@
+{
+ "font": {
+  "path": "NotoSansOriya-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Orya",
+ "language": null,
+ "features": [],
+ "tags": [
+  "indic",
+  "oriya"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/oriya",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-l01-w01",
+   "codepoints": [
+    2837
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w02",
+   "codepoints": [
+    2837,
+    2878
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w03",
+   "codepoints": [
+    2837,
+    2879
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w04",
+   "codepoints": [
+    2837,
+    2880
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w05",
+   "codepoints": [
+    2837,
+    2881
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w06",
+   "codepoints": [
+    2837,
+    2882
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w07",
+   "codepoints": [
+    2837,
+    2883
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w08",
+   "codepoints": [
+    2837,
+    2887
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w09",
+   "codepoints": [
+    2837,
+    2888
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w10",
+   "codepoints": [
+    2837,
+    2891
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w11",
+   "codepoints": [
+    2837,
+    2892
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w12",
+   "codepoints": [
+    2837,
+    2818
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w13",
+   "codepoints": [
+    2837,
+    2819
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w14",
+   "codepoints": [
+    2837,
+    2817
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w01",
+   "codepoints": [
+    2821
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w02",
+   "codepoints": [
+    2822
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w03",
+   "codepoints": [
+    2823
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w04",
+   "codepoints": [
+    2824
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w05",
+   "codepoints": [
+    2825
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w06",
+   "codepoints": [
+    2826
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w07",
+   "codepoints": [
+    2827
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w08",
+   "codepoints": [
+    2831
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w09",
+   "codepoints": [
+    2832
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w10",
+   "codepoints": [
+    2835
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w11",
+   "codepoints": [
+    2836
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w12",
+   "codepoints": [
+    2821,
+    2818
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w01",
+   "codepoints": [
+    2864,
+    2893,
+    2837
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w02",
+   "codepoints": [
+    2864,
+    2893,
+    2837,
+    2879
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w03",
+   "codepoints": [
+    2864,
+    2893,
+    2837,
+    2887
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w04",
+   "codepoints": [
+    2864,
+    2893,
+    2837,
+    2891
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w05",
+   "codepoints": [
+    2864,
+    2893,
+    2837,
+    2893,
+    2871
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w06",
+   "codepoints": [
+    2864,
+    2893,
+    2837,
+    2893,
+    2864
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w01",
+   "codepoints": [
+    2837,
+    2893,
+    2871
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w02",
+   "codepoints": [
+    2837,
+    2893,
+    2871,
+    2879
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w03",
+   "codepoints": [
+    2837,
+    2893,
+    2837
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w04",
+   "codepoints": [
+    2837,
+    2893,
+    2852
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w05",
+   "codepoints": [
+    2837,
+    2893,
+    2864
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w06",
+   "codepoints": [
+    2837,
+    2893,
+    2864,
+    2879
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w07",
+   "codepoints": [
+    2837,
+    2893,
+    2911
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w08",
+   "codepoints": [
+    2852,
+    2893,
+    2864
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w09",
+   "codepoints": [
+    2852,
+    2893,
+    2852
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w10",
+   "codepoints": [
+    2856,
+    2893,
+    2852
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w11",
+   "codepoints": [
+    2841,
+    2893,
+    2837
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w12",
+   "codepoints": [
+    2870,
+    2893,
+    2864
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w13",
+   "codepoints": [
+    2872,
+    2893,
+    2852
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w14",
+   "codepoints": [
+    2872,
+    2893,
+    2862
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w15",
+   "codepoints": [
+    2873,
+    2893,
+    2862
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w16",
+   "codepoints": [
+    2851,
+    2893,
+    2849
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w01",
+   "codepoints": [
+    2849,
+    2876
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w02",
+   "codepoints": [
+    2850,
+    2876
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w03",
+   "codepoints": [
+    2911
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w04",
+   "codepoints": [
+    2849,
+    2876,
+    2879
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w01",
+   "codepoints": [
+    2879
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w02",
+   "codepoints": [
+    2818
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w03",
+   "codepoints": [
+    2893
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w04",
+   "codepoints": [
+    2891
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w05",
+   "codepoints": [
+    2892
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w06",
+   "codepoints": [
+    2876
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w01",
+   "codepoints": [
+    160,
+    2879
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w02",
+   "codepoints": [
+    9676,
+    2887
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w01",
+   "codepoints": [
+    2835,
+    2849,
+    2876,
+    2879,
+    2822
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w02",
+   "codepoints": [
+    2861,
+    2878,
+    2871,
+    2878
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w03",
+   "codepoints": [
+    2861,
+    2878,
+    2864,
+    2852
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w04",
+   "codepoints": [
+    2837,
+    2864,
+    2893,
+    2862
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w05",
+   "codepoints": [
+    2855,
+    2864,
+    2893,
+    2862
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w06",
+   "codepoints": [
+    2872,
+    2893,
+    2929,
+    2878,
+    2855,
+    2880,
+    2856,
+    2852,
+    2878
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w01",
+   "codepoints": [
+    2919,
+    2920,
+    2921
+   ],
+   "seed": "tests/testdata/complex/oriya.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "reph-two-consonants",
+   "codepoints": [
+    2864,
+    2893,
+    2837,
+    2893,
+    2852
+   ],
+   "tags": [
+    "reph",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "reph-zwj",
+   "codepoints": [
+    2864,
+    2893,
+    8205,
+    2837
+   ],
+   "tags": [
+    "reph",
+    "zwj"
+   ]
+  },
+  {
+   "name": "reph-zwnj",
+   "codepoints": [
+    2864,
+    2893,
+    8204,
+    2837
+   ],
+   "tags": [
+    "reph",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "reph-only",
+   "codepoints": [
+    2864,
+    2893
+   ],
+   "tags": [
+    "reph"
+   ]
+  },
+  {
+   "name": "reph-off",
+   "codepoints": [
+    2864,
+    2893,
+    2837
+   ],
+   "tags": [
+    "reph",
+    "feature-off"
+   ],
+   "features": [
+    "-rphf"
+   ]
+  },
+  {
+   "name": "half-form-off",
+   "codepoints": [
+    2837,
+    2893,
+    2852
+   ],
+   "tags": [
+    "half",
+    "feature-off"
+   ],
+   "features": [
+    "-half"
+   ]
+  },
+  {
+   "name": "half-form-zwj",
+   "codepoints": [
+    2837,
+    2893,
+    8205,
+    2852
+   ],
+   "tags": [
+    "half",
+    "zwj"
+   ]
+  },
+  {
+   "name": "half-form-zwnj",
+   "codepoints": [
+    2837,
+    2893,
+    8204,
+    2852
+   ],
+   "tags": [
+    "half",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "trailing-virama",
+   "codepoints": [
+    2837,
+    2893
+   ],
+   "tags": [
+    "virama"
+   ]
+  },
+  {
+   "name": "virama-zwj-final",
+   "codepoints": [
+    2837,
+    2893,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "virama-zwnj-final",
+   "codepoints": [
+    2837,
+    2893,
+    8204
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "below-base-ya",
+   "codepoints": [
+    2837,
+    2893,
+    2863
+   ],
+   "tags": [
+    "post-base"
+   ]
+  },
+  {
+   "name": "below-base-va",
+   "codepoints": [
+    2837,
+    2893,
+    2869
+   ],
+   "tags": [
+    "below-base"
+   ]
+  },
+  {
+   "name": "below-base-ra-matra",
+   "codepoints": [
+    2837,
+    2893,
+    2864,
+    2881
+   ],
+   "tags": [
+    "below-base",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-three",
+   "codepoints": [
+    2837,
+    2893,
+    2852,
+    2893,
+    2864
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-prebase-matra",
+   "codepoints": [
+    2837,
+    2893,
+    2852,
+    2879
+   ],
+   "tags": [
+    "conjunct",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-cjct-off",
+   "codepoints": [
+    2837,
+    2893,
+    2852
+   ],
+   "tags": [
+    "conjunct",
+    "feature-off"
+   ],
+   "features": [
+    "-cjct",
+    "-half",
+    "-akhn"
+   ]
+  },
+  {
+   "name": "conjunct-blwf-off",
+   "codepoints": [
+    2837,
+    2893,
+    2864
+   ],
+   "tags": [
+    "below-base",
+    "feature-off"
+   ],
+   "features": [
+    "-blwf",
+    "-vatu"
+   ]
+  },
+  {
+   "name": "nukta",
+   "codepoints": [
+    2837,
+    2876
+   ],
+   "tags": [
+    "nukta"
+   ]
+  },
+  {
+   "name": "nukta-matra",
+   "codepoints": [
+    2837,
+    2876,
+    2879
+   ],
+   "tags": [
+    "nukta",
+    "matra"
+   ]
+  },
+  {
+   "name": "nukta-conjunct",
+   "codepoints": [
+    2837,
+    2876,
+    2893,
+    2852
+   ],
+   "tags": [
+    "nukta",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "nukta-ccmp-off",
+   "codepoints": [
+    2837,
+    2876
+   ],
+   "tags": [
+    "nukta",
+    "feature-off"
+   ],
+   "features": [
+    "-ccmp",
+    "-nukt"
+   ]
+  },
+  {
+   "name": "broken-after-space",
+   "codepoints": [
+    32,
+    2878
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-after-dotted-circle",
+   "codepoints": [
+    9676,
+    2879
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-nbsp-virama-ra",
+   "codepoints": [
+    160,
+    2893,
+    2864
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "joiner-alone",
+   "codepoints": [
+    8205,
+    2837
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "joiner-after-consonant",
+   "codepoints": [
+    2837,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "non-joiner-after-consonant",
+   "codepoints": [
+    2837,
+    8204,
+    2837
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "two-syllables",
+   "codepoints": [
+    2837,
+    2879,
+    2852,
+    2878
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "syllable-run",
+   "codepoints": [
+    2837,
+    2878,
+    2852,
+    2879,
+    2864,
+    2881,
+    2837,
+    2818
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "marks-off",
+   "codepoints": [
+    2837,
+    2881,
+    2818
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-mark",
+    "-mkmk",
+    "-abvm",
+    "-blwm"
+   ]
+  },
+  {
+   "name": "kern-off",
+   "codepoints": [
+    2837,
+    2879,
+    2852,
+    2878
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-kern",
+    "-dist"
+   ]
+  },
+  {
+   "name": "split-e-conjunct",
+   "codepoints": [
+    2837,
+    2893,
+    2871,
+    2887
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "ba-ra",
+   "codepoints": [
+    2860,
+    2893,
+    2864
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/malayalam/kern-off",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/malayalam",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "feature-off"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansMalayalam-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Mlym",
+   "language": null,
+   "features": [
+    "-kern",
+    "-dist"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 21, "cluster": 0, "ax": 1038, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 63, "cluster": 0, "ax": 228, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 36, "cluster": 2, "ax": 1014, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 62, "cluster": 2, "ax": 504, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -89,3 +89,4 @@ versions, and for an input taken from a library's own tests the revision it came
 | `arabic` | `NotoSansArabic-Subset-Regular.ttf` | joining forms, lam-alef, marks, tatweel, joiners, digits, features |
 | `hebrew` | `NotoSansHebrew-Subset-Regular.ttf` | final forms, points, cantillation, presentation forms, joiners |
 | `mixed` | `NotoSans-Bidi-Subset.ttf` | texts of several scripts shaped as one run of one direction, with the script the case names |
+| `devanagari`, `bengali`, `gurmukhi`, `gujarati`, `oriya`, `tamil`, `telugu`, `kannada`, `malayalam`, `sinhala` | the script's `NotoSans<Script>-Subset-Regular.ttf` | words and sequences from a library's test texts, plus sequences the Microsoft script documents call out: reph, pre-base and split vowel signs, half forms, below- and post-base forms, nukta, ZWJ and ZWNJ, broken clusters with a dotted circle, switching features off |

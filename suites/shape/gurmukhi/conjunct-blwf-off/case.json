@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/gurmukhi/conjunct-blwf-off",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/gurmukhi",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "below-base",
+  "feature-off"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansGurmukhi-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Guru",
+   "language": null,
+   "features": [
+    "-blwf",
+    "-vatu"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 15, "cluster": 0, "ax": 622, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 58, "cluster": 0, "ax": 0, "ay": 0, "dx": 33, "dy": 0},
+   {"gid": 41, "cluster": 2, "ax": 579, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,2252 @@
+{
+ "font": {
+  "path": "NotoSansDevanagari-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Deva",
+ "language": null,
+ "features": [],
+ "tags": [
+  "indic",
+  "devanagari"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/devanagari",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-l01-w01",
+   "codepoints": [
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w02",
+   "codepoints": [
+    2325,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w03",
+   "codepoints": [
+    2325,
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w04",
+   "codepoints": [
+    2325,
+    2369
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w05",
+   "codepoints": [
+    2325,
+    2370
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w06",
+   "codepoints": [
+    2325,
+    2371
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w07",
+   "codepoints": [
+    2325,
+    2375
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w08",
+   "codepoints": [
+    2325,
+    2376
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w09",
+   "codepoints": [
+    2325,
+    2379
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w10",
+   "codepoints": [
+    2325,
+    2380
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w11",
+   "codepoints": [
+    2325,
+    2306
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w12",
+   "codepoints": [
+    2325,
+    2307
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w13",
+   "codepoints": [
+    2325,
+    2305
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w14",
+   "codepoints": [
+    2325,
+    2373
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w15",
+   "codepoints": [
+    2325,
+    2377
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w01",
+   "codepoints": [
+    2309
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w02",
+   "codepoints": [
+    2310
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w03",
+   "codepoints": [
+    2311
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w04",
+   "codepoints": [
+    2312
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w05",
+   "codepoints": [
+    2313
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w06",
+   "codepoints": [
+    2314
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w07",
+   "codepoints": [
+    2315
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w08",
+   "codepoints": [
+    2319
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w09",
+   "codepoints": [
+    2320
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w10",
+   "codepoints": [
+    2323
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w11",
+   "codepoints": [
+    2324
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w12",
+   "codepoints": [
+    2309,
+    2306
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w13",
+   "codepoints": [
+    2309,
+    2307
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w14",
+   "codepoints": [
+    2321
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w15",
+   "codepoints": [
+    2365
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w01",
+   "codepoints": [
+    2352,
+    2381,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w02",
+   "codepoints": [
+    2352,
+    2381,
+    2325,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w03",
+   "codepoints": [
+    2352,
+    2381,
+    2325,
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w04",
+   "codepoints": [
+    2352,
+    2381,
+    2325,
+    2369
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w05",
+   "codepoints": [
+    2352,
+    2381,
+    2325,
+    2375
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w06",
+   "codepoints": [
+    2352,
+    2381,
+    2325,
+    2306
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w07",
+   "codepoints": [
+    2352,
+    2381,
+    2325,
+    2381,
+    2359
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w08",
+   "codepoints": [
+    2352,
+    2381,
+    2325,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w09",
+   "codepoints": [
+    2352,
+    2381,
+    2340,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w01",
+   "codepoints": [
+    2325,
+    2381,
+    2359
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w02",
+   "codepoints": [
+    2325,
+    2381,
+    2359,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w03",
+   "codepoints": [
+    2332,
+    2381,
+    2334
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w04",
+   "codepoints": [
+    2332,
+    2381,
+    2334,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w05",
+   "codepoints": [
+    2325,
+    2381,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w06",
+   "codepoints": [
+    2325,
+    2381,
+    2325,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w07",
+   "codepoints": [
+    2325,
+    2381,
+    2340
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w08",
+   "codepoints": [
+    2325,
+    2381,
+    2340,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w09",
+   "codepoints": [
+    2325,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w10",
+   "codepoints": [
+    2325,
+    2381,
+    2352,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w11",
+   "codepoints": [
+    2325,
+    2381,
+    2352,
+    2369
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w12",
+   "codepoints": [
+    2340,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w13",
+   "codepoints": [
+    2340,
+    2381,
+    2352,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w14",
+   "codepoints": [
+    2358,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w15",
+   "codepoints": [
+    2335,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w16",
+   "codepoints": [
+    2342,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w17",
+   "codepoints": [
+    2346,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w18",
+   "codepoints": [
+    2342,
+    2381,
+    2350
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w19",
+   "codepoints": [
+    2342,
+    2381,
+    2351
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w20",
+   "codepoints": [
+    2361,
+    2381,
+    2350
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w21",
+   "codepoints": [
+    2361,
+    2381,
+    2344
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w22",
+   "codepoints": [
+    2361,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w01",
+   "codepoints": [
+    2360,
+    2381,
+    2340,
+    2381,
+    2352,
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w02",
+   "codepoints": [
+    2360,
+    2381,
+    2340,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w03",
+   "codepoints": [
+    2360,
+    2381,
+    2340,
+    2381,
+    2352,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w04",
+   "codepoints": [
+    2332,
+    2381,
+    2332,
+    2381,
+    2357,
+    2354
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w05",
+   "codepoints": [
+    2325,
+    2381,
+    2359,
+    2381,
+    2350
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w06",
+   "codepoints": [
+    2325,
+    2381,
+    2359,
+    2381,
+    2350,
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w07",
+   "codepoints": [
+    2344,
+    2381,
+    2344
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w08",
+   "codepoints": [
+    2344,
+    2381,
+    2350
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w09",
+   "codepoints": [
+    2340,
+    2381,
+    2340,
+    2381,
+    2357
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w10",
+   "codepoints": [
+    2342,
+    2381,
+    2343
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w11",
+   "codepoints": [
+    2342,
+    2381,
+    2357
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w12",
+   "codepoints": [
+    2358,
+    2381,
+    2330
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w01",
+   "codepoints": [
+    2325,
+    2364
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w02",
+   "codepoints": [
+    2326,
+    2364
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w03",
+   "codepoints": [
+    2327,
+    2364
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w04",
+   "codepoints": [
+    2332,
+    2364
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w05",
+   "codepoints": [
+    2337,
+    2364
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w06",
+   "codepoints": [
+    2338,
+    2364
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w07",
+   "codepoints": [
+    2347,
+    2364
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w08",
+   "codepoints": [
+    2351,
+    2364
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w10",
+   "codepoints": [
+    2325,
+    2364,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w11",
+   "codepoints": [
+    2325,
+    2364,
+    2381,
+    2359
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w01",
+   "codepoints": [
+    2325,
+    2381,
+    8205,
+    2359
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w02",
+   "codepoints": [
+    2325,
+    2381,
+    8204,
+    2359
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w03",
+   "codepoints": [
+    2352,
+    2381,
+    8205
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w04",
+   "codepoints": [
+    2352,
+    2381,
+    8205,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w05",
+   "codepoints": [
+    2352,
+    2381,
+    8204,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w06",
+   "codepoints": [
+    2325,
+    2381,
+    8205
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w07",
+   "codepoints": [
+    2325,
+    2381,
+    8204
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w08",
+   "codepoints": [
+    2325,
+    2381,
+    8205,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w01",
+   "codepoints": [
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w02",
+   "codepoints": [
+    2306
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w03",
+   "codepoints": [
+    2307
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w04",
+   "codepoints": [
+    2381
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w06",
+   "codepoints": [
+    2364
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w07",
+   "codepoints": [
+    2366
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w08",
+   "codepoints": [
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w09",
+   "codepoints": [
+    2352,
+    2381
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w10",
+   "codepoints": [
+    2325,
+    2381
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w11",
+   "codepoints": [
+    2335,
+    2381
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w12",
+   "codepoints": [
+    2346,
+    2381
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w01",
+   "codepoints": [
+    160,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w02",
+   "codepoints": [
+    160,
+    2366
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w03",
+   "codepoints": [
+    160,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w04",
+   "codepoints": [
+    9676,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w05",
+   "codepoints": [
+    9676,
+    2306
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w01",
+   "codepoints": [
+    2361,
+    2367,
+    2344,
+    2381,
+    2342,
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w02",
+   "codepoints": [
+    2344,
+    2350,
+    2360,
+    2381,
+    2340,
+    2375
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w03",
+   "codepoints": [
+    2360,
+    2306,
+    2360,
+    2381,
+    2325,
+    2371,
+    2340
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w04",
+   "codepoints": [
+    2325,
+    2381,
+    2359,
+    2340,
+    2381,
+    2352,
+    2367,
+    2351
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w05",
+   "codepoints": [
+    2357,
+    2367,
+    2342,
+    2381,
+    2351,
+    2366,
+    2352,
+    2381,
+    2341,
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w06",
+   "codepoints": [
+    2346,
+    2381,
+    2352,
+    2325,
+    2381,
+    2352,
+    2367,
+    2351,
+    2366
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w07",
+   "codepoints": [
+    2325,
+    2366,
+    2352,
+    2381,
+    2351
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w08",
+   "codepoints": [
+    2343,
+    2352,
+    2381,
+    2350
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w09",
+   "codepoints": [
+    2346,
+    2369,
+    2360,
+    2381,
+    2340,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w10",
+   "codepoints": [
+    2309,
+    2344,
+    2381,
+    2340,
+    2352,
+    2381,
+    2352,
+    2366,
+    2359,
+    2381,
+    2335,
+    2381,
+    2352,
+    2368,
+    2351
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w01",
+   "codepoints": [
+    2349,
+    2366,
+    2352,
+    2340
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w02",
+   "codepoints": [
+    2319,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w03",
+   "codepoints": [
+    2357,
+    2367,
+    2358,
+    2366,
+    2354
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w04",
+   "codepoints": [
+    2342,
+    2375,
+    2358
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w05",
+   "codepoints": [
+    2361,
+    2376,
+    2404
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w06",
+   "codepoints": [
+    2351,
+    2361,
+    2366,
+    2305
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w07",
+   "codepoints": [
+    2309,
+    2344,
+    2375,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w08",
+   "codepoints": [
+    2349,
+    2366,
+    2359,
+    2366,
+    2319,
+    2305
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w09",
+   "codepoints": [
+    2348,
+    2379,
+    2354,
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w10",
+   "codepoints": [
+    2332,
+    2366,
+    2340,
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l11-w11",
+   "codepoints": [
+    2361,
+    2376,
+    2306,
+    2404
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 11",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w01",
+   "codepoints": [
+    2352,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w02",
+   "codepoints": [
+    2352,
+    2352,
+    2381,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w03",
+   "codepoints": [
+    2352,
+    2325,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w04",
+   "codepoints": [
+    2325,
+    2381,
+    2352,
+    2325,
+    2381,
+    2352
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w05",
+   "codepoints": [
+    2325,
+    2352,
+    2381,
+    2350
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w06",
+   "codepoints": [
+    2325,
+    2352,
+    2381,
+    2350,
+    2366
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w07",
+   "codepoints": [
+    2325,
+    2352,
+    2381,
+    2350,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w08",
+   "codepoints": [
+    2360,
+    2352,
+    2381,
+    2357,
+    2375
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w09",
+   "codepoints": [
+    2342,
+    2369,
+    2352,
+    2381,
+    2327,
+    2366
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l12-w10",
+   "codepoints": [
+    2343,
+    2352,
+    2381,
+    2350,
+    2366,
+    2340,
+    2381,
+    2350,
+    2366
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 12",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l13-w01",
+   "codepoints": [
+    2407,
+    2408,
+    2409,
+    2410,
+    2411
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 13",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l13-w02",
+   "codepoints": [
+    2325,
+    2407
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 13",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l13-w03",
+   "codepoints": [
+    2407,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 13",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w01",
+   "codepoints": [
+    2325,
+    2367,
+    2352,
+    2381,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w02",
+   "codepoints": [
+    2325,
+    2367,
+    2352,
+    2381,
+    2325,
+    2368
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w03",
+   "codepoints": [
+    2325,
+    2352,
+    2381,
+    2325,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w04",
+   "codepoints": [
+    2360,
+    2381,
+    2335,
+    2381,
+    2352,
+    2367
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w05",
+   "codepoints": [
+    2360,
+    2381,
+    2340,
+    2381,
+    2352,
+    2376
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w06",
+   "codepoints": [
+    2329,
+    2381,
+    2325
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w07",
+   "codepoints": [
+    2329,
+    2381,
+    2326
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w08",
+   "codepoints": [
+    2334,
+    2381,
+    2330
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w09",
+   "codepoints": [
+    2339,
+    2381,
+    2335
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l14-w10",
+   "codepoints": [
+    2359,
+    2381,
+    2335
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 14",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l15-w01",
+   "codepoints": [
+    65
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 15",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l15-w03",
+   "codepoints": [
+    66
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 15",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l15-w05",
+   "codepoints": [
+    67
+   ],
+   "seed": "tests/testdata/complex/devanagari.txt line 15",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "matra-aa",
+   "codepoints": [
+    2325,
+    2366
+   ],
+   "tags": [
+    "matra"
+   ]
+  },
+  {
+   "name": "reph-two-consonants",
+   "codepoints": [
+    2352,
+    2381,
+    2325,
+    2381,
+    2340
+   ],
+   "tags": [
+    "reph",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "reph-off",
+   "codepoints": [
+    2352,
+    2381,
+    2325
+   ],
+   "tags": [
+    "reph",
+    "feature-off"
+   ],
+   "features": [
+    "-rphf"
+   ]
+  },
+  {
+   "name": "half-form-off",
+   "codepoints": [
+    2325,
+    2381,
+    2340
+   ],
+   "tags": [
+    "half",
+    "feature-off"
+   ],
+   "features": [
+    "-half"
+   ]
+  },
+  {
+   "name": "half-form-zwj",
+   "codepoints": [
+    2325,
+    2381,
+    8205,
+    2340
+   ],
+   "tags": [
+    "half",
+    "zwj"
+   ]
+  },
+  {
+   "name": "half-form-zwnj",
+   "codepoints": [
+    2325,
+    2381,
+    8204,
+    2340
+   ],
+   "tags": [
+    "half",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "below-base-ya",
+   "codepoints": [
+    2325,
+    2381,
+    2351
+   ],
+   "tags": [
+    "post-base"
+   ]
+  },
+  {
+   "name": "below-base-va",
+   "codepoints": [
+    2325,
+    2381,
+    2357
+   ],
+   "tags": [
+    "below-base"
+   ]
+  },
+  {
+   "name": "conjunct-three",
+   "codepoints": [
+    2325,
+    2381,
+    2340,
+    2381,
+    2352
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-cjct-off",
+   "codepoints": [
+    2325,
+    2381,
+    2340
+   ],
+   "tags": [
+    "conjunct",
+    "feature-off"
+   ],
+   "features": [
+    "-cjct",
+    "-half",
+    "-akhn"
+   ]
+  },
+  {
+   "name": "conjunct-blwf-off",
+   "codepoints": [
+    2325,
+    2381,
+    2352
+   ],
+   "tags": [
+    "below-base",
+    "feature-off"
+   ],
+   "features": [
+    "-blwf",
+    "-vatu"
+   ]
+  },
+  {
+   "name": "nukta-conjunct",
+   "codepoints": [
+    2325,
+    2364,
+    2381,
+    2340
+   ],
+   "tags": [
+    "nukta",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "nukta-ccmp-off",
+   "codepoints": [
+    2325,
+    2364
+   ],
+   "tags": [
+    "nukta",
+    "feature-off"
+   ],
+   "features": [
+    "-ccmp",
+    "-nukt"
+   ]
+  },
+  {
+   "name": "broken-after-space",
+   "codepoints": [
+    32,
+    2366
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "joiner-alone",
+   "codepoints": [
+    8205,
+    2325
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "joiner-after-consonant",
+   "codepoints": [
+    2325,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "non-joiner-after-consonant",
+   "codepoints": [
+    2325,
+    8204,
+    2325
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "two-syllables",
+   "codepoints": [
+    2325,
+    2367,
+    2340,
+    2366
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "syllable-run",
+   "codepoints": [
+    2325,
+    2366,
+    2340,
+    2367,
+    2352,
+    2369,
+    2325,
+    2306
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "marks-off",
+   "codepoints": [
+    2325,
+    2369,
+    2306
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-mark",
+    "-mkmk",
+    "-abvm",
+    "-blwm"
+   ]
+  },
+  {
+   "name": "kern-off",
+   "codepoints": [
+    2325,
+    2367,
+    2340,
+    2366
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-kern",
+    "-dist"
+   ]
+  },
+  {
+   "name": "tra-matra-ii",
+   "codepoints": [
+    2340,
+    2381,
+    2352,
+    2368
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "nukta-ra",
+   "codepoints": [
+    2396
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "ha-matra-ri",
+   "codepoints": [
+    2361,
+    2371
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "om",
+   "codepoints": [
+    2384
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "danda",
+   "codepoints": [
+    2325,
+    2404,
+    32,
+    2405
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  }
+ ]
+}

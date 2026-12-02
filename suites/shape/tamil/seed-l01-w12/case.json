@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/tamil/seed-l01-w12",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/tamil",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/testdata/complex/tamil.txt line 1"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansTamil-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Taml",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 44, "cluster": 0, "ax": 901, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 16, "cluster": 0, "ax": 825, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 52, "cluster": 0, "ax": 1070, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

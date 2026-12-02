@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/devanagari/seed-l13-w01",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/devanagari",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/testdata/complex/devanagari.txt line 13"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Deva",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 112, "cluster": 0, "ax": 520, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 113, "cluster": 1, "ax": 520, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 114, "cluster": 2, "ax": 520, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 115, "cluster": 3, "ax": 520, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 116, "cluster": 4, "ax": 520, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

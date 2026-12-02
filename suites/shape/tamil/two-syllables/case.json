@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/tamil/two-syllables",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/tamil",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "syllable"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansTamil-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Taml",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 16, "cluster": 0, "ax": 825, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 164, "cluster": 0, "ax": 262, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 23, "cluster": 2, "ax": 825, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 39, "cluster": 2, "ax": 640, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
