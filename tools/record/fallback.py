@@ -20,6 +20,8 @@ from pathlib import Path
 import uharfbuzz as hb
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+from record import shape as shape_record  # noqa: E402
 SUITE = ROOT / "suites" / "fallback"
 RECIPE = SUITE / "recipe.json"
 OUT = SUITE / "own"
@@ -62,6 +64,25 @@ def runs_for(fonts: Fonts, chain: list, clusters: list) -> list:
     return runs
 
 
+def shaped_runs(chain: list, cps: list, runs: list, shape: dict, name: str) -> list:
+    """The glyphs of each run: its text shaped on its own with HarfBuzz, in its font, in the case's direction, with
+    the script HarfBuzz works out from the run (docs/ops-fallback.md, Shaped output). Clusters count the whole text.
+    A run must not mix scripts, so that the script rule is not what a case tests."""
+    out = []
+    features = dict(shape_record.parse_feature(f) for f in shape.get("features", []))
+    for start, end, font_index in runs:
+        part = cps[start:end]
+        scripts = {shape_record.infer_script(hb, [c]) for c in part} - {None}
+        # a script is a script of its own whatever the character: only distinct real scripts are a problem
+        if len(scripts) > 1:
+            raise SystemExit(f"{name}: run {start}-{end} mixes scripts {sorted(scripts)}")
+        font = shape_record.font_of(hb, chain[font_index])
+        buf = shape_record._run(hb, font, part, shape["direction"], shape_record.infer_script(hb, part),
+                                shape.get("language"), features)
+        out.append(shape_record._glyphs(buf, start))
+    return out
+
+
 def generate() -> dict:
     recipe = json.loads(RECIPE.read_text("utf-8"))
     chains = recipe["chains"]
@@ -82,7 +103,20 @@ def generate() -> dict:
             "operation": {"type": "fallback", "codepoints": cps, "fonts": chain, "args": {}},
             "expect": {"runs": runs_for(fonts, chain, c["clusters"])},
         }
-        files[f"{c['name']}/case.json"] = (json.dumps(case, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
+        body = None
+        if c.get("shape"):
+            case["requires"] = ["fallback-shape"]
+            case["operation"]["args"] = {"shape": c["shape"]}
+            case["provenance"]["note"] += "; then each run shaped alone by HarfBuzz in its font"
+            glyphs = shaped_runs(chain, cps, case["expect"]["runs"], c["shape"], c["name"])
+            case["expect"]["run_glyphs"] = [f"@@RUN{i}@@" for i in range(len(glyphs))]
+            body = json.dumps(case, indent=1, ensure_ascii=False)
+            for i, g in enumerate(glyphs):
+                body = body.replace(f'"@@RUN{i}@@"', shape_record.glyph_lines(g))
+            body += "\n"
+        if body is None:
+            body = json.dumps(case, indent=1, ensure_ascii=False) + "\n"
+        files[f"{c['name']}/case.json"] = body.encode("utf-8")
     return files
 
 

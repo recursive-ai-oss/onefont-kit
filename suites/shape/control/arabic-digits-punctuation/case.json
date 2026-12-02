@@ -1,0 +1,79 @@
+{
+ "id": "harfbuzz:shape/control/arabic-digits-punctuation",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "runs"
+ ],
+ "requires": [
+  "shape-runs"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "two runs in a row without a script of their own: both carry Arabic"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "script": null,
+   "language": null,
+   "features": [],
+   "runs": [
+    {
+     "start": 0,
+     "end": 5,
+     "direction": "rtl"
+    },
+    {
+     "start": 5,
+     "end": 8,
+     "direction": "ltr"
+    },
+    {
+     "start": 8,
+     "end": 14,
+     "direction": "ltr"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "runs": [
+   {"script": "Arab", "glyphs": [
+   {"gid": 32, "cluster": 4, "ax": 291, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 72, "cluster": 3, "ax": 343, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 296, "cluster": 2, "ax": 549, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 734, "cluster": 1, "ax": 396, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 571, "cluster": 0, "ax": 525, "ay": 0, "dx": 0, "dy": 0}
+  ]},
+   {"script": "Arab", "glyphs": [
+   {"gid": 1, "cluster": 5, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 675, "cluster": 6, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1054, "cluster": 7, "ax": 572, "ay": 0, "dx": 0, "dy": 0}
+  ]},
+   {"script": "Arab", "glyphs": [
+   {"gid": 1, "cluster": 8, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 372, "cluster": 9, "ax": 322, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 10, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 11, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1037, "cluster": 12, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 13, "ax": 600, "ay": 0, "dx": 0, "dy": 0}
+  ]}
+  ]
+ }
+}
