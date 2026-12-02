@@ -89,6 +89,7 @@ internal sealed class ShapeOperation : IOperation
             _faces[(font.Path, font.Face)] = face;
         }
 
+        face = Variations.Instance(face, args);
         var run = new ShapedRun();
         try
         {

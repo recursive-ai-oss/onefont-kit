@@ -1,0 +1,52 @@
+{
+ "id": "harfbuzz:shape/variable/liga-wght-700",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/avar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "variations"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "ligature glyphs take the instance's advances"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Variable-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 700
+   }
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 80, "cluster": 0, "ax": 619, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 180, "cluster": 1, "ax": 1079, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 68, "cluster": 4, "ax": 514, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 70, "cluster": 5, "ax": 591, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 6, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 178, "cluster": 7, "ax": 692, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 9, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 179, "cluster": 10, "ax": 692, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

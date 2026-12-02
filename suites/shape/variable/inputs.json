@@ -1,0 +1,145 @@
+{
+ "font": {
+  "path": "NotoSans-Variable-Subset.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "tags": [
+  "variations"
+ ],
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/avar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "default",
+   "text": "Hamburgefonstiv",
+   "note": "the default instance, no variations"
+  },
+  {
+   "name": "default-explicit",
+   "text": "Hamburgefonstiv",
+   "note": "every axis named, at its default",
+   "variations": {
+    "wght": 400,
+    "wdth": 100
+   }
+  },
+  {
+   "name": "wght-100",
+   "text": "Hamburgefonstiv",
+   "note": "the weight axis's minimum",
+   "variations": {
+    "wght": 100
+   }
+  },
+  {
+   "name": "wght-700",
+   "text": "Hamburgefonstiv",
+   "note": "the named instance Bold",
+   "variations": {
+    "wght": 700
+   }
+  },
+  {
+   "name": "wght-900",
+   "text": "Hamburgefonstiv",
+   "note": "the weight axis's maximum",
+   "variations": {
+    "wght": 900
+   }
+  },
+  {
+   "name": "wght-500-avar",
+   "text": "Hamburgefonstiv",
+   "note": "avar moves the normalised 0.2 to 0.18",
+   "variations": {
+    "wght": 500
+   }
+  },
+  {
+   "name": "wdth-62.5",
+   "text": "Hamburgefonstiv",
+   "note": "the width axis's minimum",
+   "variations": {
+    "wdth": 62.5
+   }
+  },
+  {
+   "name": "wght-700-wdth-80",
+   "text": "Hamburgefonstiv",
+   "note": "two axes at once",
+   "variations": {
+    "wght": 700,
+    "wdth": 80
+   }
+  },
+  {
+   "name": "wght-1500-clamped",
+   "text": "Hamburgefonstiv",
+   "note": "beyond the maximum: the instance at 900",
+   "variations": {
+    "wght": 1500
+   }
+  },
+  {
+   "name": "wght-700-opsz-14",
+   "text": "Hamburgefonstiv",
+   "note": "an axis the font does not have is ignored",
+   "variations": {
+    "wght": 700,
+    "opsz": 14
+   }
+  },
+  {
+   "name": "kerning-wght-900",
+   "text": "AVAWaToTyVo",
+   "note": "pair kerning at a heavy instance (GPOS values at the instance)",
+   "variations": {
+    "wght": 900
+   }
+  },
+  {
+   "name": "kerning-off-wght-900",
+   "text": "AVAWaToTyVo",
+   "note": "the same text with kern off: advances only",
+   "variations": {
+    "wght": 900
+   },
+   "features": [
+    "-kern"
+   ]
+  },
+  {
+   "name": "liga-wght-700",
+   "text": "office fi fl",
+   "note": "ligature glyphs take the instance's advances",
+   "variations": {
+    "wght": 700
+   }
+  },
+  {
+   "name": "accents-wght-700",
+   "text": "Été Ångström",
+   "note": "composite glyphs, whose components move with the weight",
+   "variations": {
+    "wght": 700
+   }
+  },
+  {
+   "name": "greek-cyrillic-wght-900",
+   "text": "ЖαΓ",
+   "note": "other scripts of the same font at an instance",
+   "variations": {
+    "wght": 900
+   },
+   "script": "Grek"
+  }
+ ]
+}

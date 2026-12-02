@@ -31,6 +31,11 @@ uv pip install --python "$VENV/bin/python" uharfbuzz==0.57.0
 `KIT_RECORD_PYTHON=$VENV/bin/python bin/kit test` also runs the `check` as part of the kit's own tests; without
 the variable that test is skipped and says so.
 
+A `variations` object in a group's defaults or a case (axis tag to user-space value, as in
+[variations.md](variations.md)) is set on a fresh HarfBuzz font for that case, so one case's coordinates never
+reach another. The `parse` suite has its own recorder, `tools/record/parse.py` ([ops-parse.md](ops-parse.md),
+Recording), which also uses fontTools 4.69.1; its `--check` runs in `bin/kit test` the same way.
+
 ## What a case is made from
 
 `suites/shape/<group>/inputs.json` holds the inputs: defaults for the group (`font`, `direction`, `script`,

@@ -1,7 +1,10 @@
+import os
+import subprocess
 import unittest
 
 import support  # noqa: F401
 from onefont_kit import cases
+from onefont_kit.cases import ROOT
 from onefont_kit.ops import parse
 
 SQUARE = [["M", 0, 0], ["L", 10, 0], ["L", 10, 10], ["L", 0, 10], ["Z"]]
@@ -94,6 +97,54 @@ class JudgeTests(unittest.TestCase):
         self.assertIsNotNone(judge(want, {"status": "crash", "detail": "x"}, {}))
 
 
+class InstanceTests(unittest.TestCase):
+    def judge_outline(self, want, got, tol):
+        return judge({"outlines": {"1": want}, "outline_tolerance": tol}, {"status": "ok", "outlines": {"1": got}},
+                     {"outlines": [1]})
+
+    def test_a_tolerance_accepts_small_differences_from_any_start_point_and_nothing_else(self):
+        near = [["M", 10.4, 10.4], ["L", 0.4, 10], ["L", 0, 0.5], ["L", 10, 0], ["Z"]]
+        self.assertIsNone(self.judge_outline(SQUARE, near, 1))
+        self.assertIsNotNone(self.judge_outline(SQUARE, near, 0))
+        self.assertIsNotNone(self.judge_outline(SQUARE, [["M", 0, 0], ["L", 10, 0], ["L", 10, 12], ["L", 0, 10], ["Z"]], 1))
+        # a curve is not a line, and a different contour count is a different outline
+        curve = [["M", 0, 0], ["L", 10, 0], ["Q", 10, 10, 0, 10], ["Z"]]
+        self.assertIsNotNone(self.judge_outline(SQUARE[:3] + [["L", 0, 10], ["Z"]], curve, 1))
+        self.assertIsNotNone(self.judge_outline(SQUARE, SQUARE + SQUARE, 1))
+        self.assertIsNotNone(self.judge_outline(SQUARE, [], 1))
+
+    def test_advances_and_axes_are_compared_in_full(self):
+        q = {"advances": [1, 2]}
+        want = {"advances": {"1": 500, "2": 600}}
+        self.assertIsNone(judge(want, {"status": "ok", "advances": {"1": 500, "2": 600}}, q))
+        self.assertIn("advances[2]", judge(want, {"status": "ok", "advances": {"1": 500, "2": 601}}, q))
+        self.assertIn("integer", judge(want, {"status": "ok", "advances": {"1": 500, "2": 600.5}}, q))
+        axes = {"axes": [{"tag": "wght", "name": "Weight", "min": 100, "default": 400, "max": 900, "hidden": False}],
+                "instances": []}
+        qa = {"axes": True}
+        self.assertIsNone(judge({"axes": axes}, {"status": "ok", "axes": axes}, qa))
+        other = {"axes": [dict(axes["axes"][0], max=800)], "instances": []}
+        self.assertIn("axes[axes]", judge({"axes": axes}, {"status": "ok", "axes": other}, qa))
+        self.assertIn("unsupported-variations", judge({"axes": axes}, {"status": "error", "error": {"category": "unsupported-variations", "message": "m"}}, qa))
+
+    def test_the_instance_cases_exist_and_ask_for_a_different_design_than_the_default(self):
+        by_id = {c.id: c for c in cases.load_suite("parse")}
+        for font in ("notosans-variable-subset", "notosanscjk-variable-subset"):
+            self.assertIn(f"own:parse/{font}/axes", by_id)
+            for kind in ("tables", "metrics-core", "cmap", "glyphs", "outlines"):
+                self.assertIn(f"own:parse/{font}/{kind}", by_id)
+        lo, hi = by_id["own:parse/notosans-variable-subset/wght-100"], by_id["own:parse/notosans-variable-subset/wght-900"]
+        self.assertEqual(lo.variants[0]["variations"], {"wght": 100})
+        self.assertNotEqual(lo.expect["advances"], hi.expect["advances"])
+        self.assertNotEqual(lo.expect["outlines"], hi.expect["outlines"])
+        self.assertNotEqual(lo.expect["metrics"]["x_height"], hi.expect["metrics"]["x_height"])
+        # clamping and ignored axes: the same answer as the instance they stand for
+        clamped = by_id["own:parse/notosans-variable-subset/wght-1500-clamped"].expect
+        self.assertEqual(clamped["advances"], hi.expect["advances"])
+        ignored = by_id["own:parse/notosans-variable-subset/wght-700-opsz-14"].expect
+        self.assertEqual(ignored["outlines"], by_id["own:parse/notosans-variable-subset/wght-700"].expect["outlines"])
+
+
 class SuiteTests(unittest.TestCase):
     def test_the_suite_loads_and_every_case_asks_for_what_it_expects(self):
         loaded = cases.load_suite("parse")
@@ -103,9 +154,10 @@ class SuiteTests(unittest.TestCase):
             self.assertEqual(len(c.fonts), 1)
             queries = c.variants[0]["queries"]
             if "error" not in c.expect and "robust" not in c.expect:
-                self.assertEqual(set(queries), set(c.expect), c.id)
+                self.assertEqual(set(queries), set(c.expect) - {"outline_tolerance"}, c.id)
                 for kind, asked in queries.items():
-                    self.assertEqual(len(asked), len(c.expect[kind]), c.id)
+                    if kind != "axes":
+                        self.assertEqual(len(asked), len(c.expect[kind]), c.id)
             else:
                 self.assertIn("hostile", c.id)
 
@@ -114,6 +166,13 @@ class SuiteTests(unittest.TestCase):
         for stem in ("notosans-subset-face0", "notosans-subset-face1", "notosanscjk-subset", "notosanshebrew-subset-regular"):
             for kind in ("tables", "metrics-core", "metrics-line", "names", "cmap", "glyphs", "outlines"):
                 self.assertIn(f"own:parse/{stem}/{kind}", ids)
+
+    @unittest.skipUnless(os.environ.get("KIT_RECORD_PYTHON"),
+                         "KIT_RECORD_PYTHON is not set: point it at a Python with uharfbuzz and fonttools to check the recorded cases")
+    def test_the_recorded_expectations_can_be_derived_again(self):
+        r = subprocess.run([os.environ["KIT_RECORD_PYTHON"], str(ROOT / "tools" / "record" / "parse.py"), "--check"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,30 @@
+{
+ "id": "own:parse/notosans-variable-subset/axes",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Variable-Subset.ttf",
+  "face": 0,
+  "font_sha256": "0d3fe0787b88bf4606b9a317a51dc02ad872cb5bd9151d93d3d324db9f1052f7",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Variable-Subset.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "axes": true
+   }
+  }
+ },
+ "expect": {
+  "axes": {
+   "axes": [{"tag": "wght", "name": "Weight", "min": 100, "default": 400, "max": 900, "hidden": false}, {"tag": "wdth", "name": "Width", "min": 62.5, "default": 100, "max": 100, "hidden": false}],
+   "instances": [{"name": "Thin", "coordinates": {"wght": 100, "wdth": 100}}, {"name": "ExtraLight", "coordinates": {"wght": 200, "wdth": 100}}, {"name": "Light", "coordinates": {"wght": 300, "wdth": 100}}, {"name": "Regular", "coordinates": {"wght": 400, "wdth": 100}}, {"name": "Medium", "coordinates": {"wght": 500, "wdth": 100}}, {"name": "SemiBold", "coordinates": {"wght": 600, "wdth": 100}}, {"name": "Bold", "coordinates": {"wght": 700, "wdth": 100}}, {"name": "ExtraBold", "coordinates": {"wght": 800, "wdth": 100}}, {"name": "Black", "coordinates": {"wght": 900, "wdth": 100}}]
+  }
+ }
+}

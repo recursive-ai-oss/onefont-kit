@@ -34,7 +34,7 @@ import uharfbuzz as hb
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from onefont_kit.ops import parse as judge  # noqa: E402
-from record import hostile  # noqa: E402
+from record import hostile, variable  # noqa: E402
 
 SUITE = ROOT / "suites" / "parse" / "own"
 FONTS = ROOT / "fonts"
@@ -150,7 +150,7 @@ class Face:
         return {
             "units_per_em": int(val(self.tt, "head", "unitsPerEm")),
             "glyph_count": self.glyph_count,
-            "outline_format": "truetype" if "glyf" in self.tags else "cff",
+            "outline_format": "truetype" if "glyf" in self.tags else "cff2" if "CFF2" in self.tags else "cff",
             "ascender": int(val(self.tt, "hhea", "ascent")),
             "descender": int(val(self.tt, "hhea", "descent")),
             "line_gap": int(val(self.tt, "hhea", "lineGap")),
@@ -299,8 +299,11 @@ def build(tool_versions: dict) -> dict:
         for index in range(face_count(data)):
             for rel, content in face_cases(path, index, tool_versions).items():
                 files[f"suites/parse/own/{rel}"] = content
+    files.update({f"suites/parse/own/{rel}": c for rel, c in variable.build(
+        font_files(), FONTS, tool_versions, case_json, spread, ttx, Face, judge.outline_commands,
+        judge.canonical_outline, judge.outlines_close).items()})
     files.update(hostile.build(FONTS / "NotoSansHebrew-Subset-Regular.ttf", FONTS / "NotoSansCJK-Subset.otf",
-                               FONTS / "NotoSans-Subset.ttc", tool_versions, case_json, dump))
+                               FONTS / "NotoSans-Subset.ttc", tool_versions, case_json, dump, FONTS / "NotoSans-Variable-Subset.ttf"))
     return files
 
 

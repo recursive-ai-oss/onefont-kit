@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/hostile/variable-gvar-shared-tuples-past-end-wght-700",
+ "suite": "parse",
+ "origin": "own",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile", "variations"],
+ "provenance": {
+  "font": "hostile/variable-gvar-shared-tuples-past-end.ttf",
+  "face": 0,
+  "font_sha256": "5618adc7e39ee4810e008db2d0f06f8ef8478845a4c03453c44aef06b41788b8",
+  "note": "gvar.sharedTuplesOffset is far past the table",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/variable-gvar-shared-tuples-past-end.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 700
+   },
+   "queries": {
+    "axes": true,
+    "advances": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

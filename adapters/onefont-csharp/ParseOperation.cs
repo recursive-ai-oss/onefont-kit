@@ -32,7 +32,7 @@ internal sealed class ParseOperation : IOperation
 
         try
         {
-            Answer(face, request.Args.GetProperty("queries"), answer);
+            Answer(Variations.Instance(face, request.Args), request.Args.GetProperty("queries"), answer);
         }
         catch (FontFormatException e)
         {
@@ -116,6 +116,18 @@ internal sealed class ParseOperation : IOperation
                     }
 
                     w.WriteEndObject();
+                    break;
+                case "advances":
+                    w.WriteStartObject("advances");
+                    foreach (JsonElement g in q.Value.EnumerateArray())
+                    {
+                        w.WriteNumber(g.GetInt32().ToString(System.Globalization.CultureInfo.InvariantCulture), Whole(face.GetAdvance(g.GetInt32())));
+                    }
+
+                    w.WriteEndObject();
+                    break;
+                case "axes":
+                    Variations.RequireAxes();
                     break;
                 case "load":
                     break;

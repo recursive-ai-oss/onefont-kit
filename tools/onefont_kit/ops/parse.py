@@ -10,7 +10,7 @@ from . import is_int, not_ok
 
 NAME = "parse"
 
-ERROR_CLASSES = ("invalid-font", "unsupported-format", "face-index-out-of-range")
+ERROR_CLASSES = ("invalid-font", "unsupported-format", "unsupported-variations", "face-index-out-of-range")
 TABLE_TAG_LEN = 4
 ROLES = ("family", "subfamily", "full", "postscript")
 METRICS = (
@@ -18,7 +18,7 @@ METRICS = (
     "underline_position", "underline_thickness", "strikeout_position", "strikeout_size", "x_height",
     "cap_height", "subscript_y_offset", "superscript_y_offset",
 )
-OUTLINE_FORMATS = ("truetype", "cff")
+OUTLINE_FORMATS = ("truetype", "cff", "cff2")
 # Coordinates are compared at this resolution: a font stores integers or halves (the implied on-curve point
 # between two TrueType off-curve points) and a library may hold them as 32-bit floats.
 SCALE = 1000
@@ -67,9 +67,8 @@ def _contours(commands) -> list:
     return contours
 
 
-def _canonical_contour(start, segs):
-    # Make the closing line explicit, drop lines that do not move, then pick the rotation that starts
-    # lowest. A contour of nothing draws nothing and is dropped.
+def _cycle(start, segs):
+    """A contour as a cycle of (from-point, segment): the closing line explicit, lines that do not move dropped."""
     cyc, pos = [], start
     for seg in segs:
         if seg[0] == "L" and seg[1] == pos:
@@ -78,6 +77,12 @@ def _canonical_contour(start, segs):
         pos = seg[-1]
     if pos != start:
         cyc.append((pos, ("L", start)))
+    return cyc
+
+
+def _canonical_contour(start, segs):
+    # Pick the rotation of the cycle that starts lowest. A contour of nothing draws nothing and is dropped.
+    cyc = _cycle(start, segs)
     if not cyc:
         return None
     best = None
@@ -104,6 +109,36 @@ def canonical_outline(commands) -> list:
     return out
 
 
+def outlines_close(want, got, tolerance) -> bool:
+    """Whether two outlines agree to within `tolerance` font units per coordinate: the same contours in the same
+    order, each with the same segment kinds, matched from any start point."""
+    tol = round(tolerance * SCALE)
+    wc = [c for c in (_cycle(*k) for k in _contours(want)) if c]
+    gc = [c for c in (_cycle(*k) for k in _contours(got)) if c]
+    if len(wc) != len(gc):
+        return False
+
+    def flat(item):
+        pos, seg = item
+        return seg[0], (pos, *seg[1:])
+    for w, g in zip(wc, gc):
+        n = len(w)
+        if len(g) != n:
+            return False
+        for r in range(n):
+            ok = True
+            for i in range(n):
+                (wv, wp), (gv, gp) = flat(w[i]), flat(g[(i + r) % n])
+                if wv != gv or any(abs(a - b) > tol for p, q in zip(wp, gp) for a, b in zip(p, q)):
+                    ok = False
+                    break
+            if ok:
+                break
+        else:
+            return False
+    return True
+
+
 def _unscale(n: int):
     v = n / SCALE
     return int(v) if n % SCALE == 0 else v
@@ -120,7 +155,7 @@ def outline_commands(canon) -> list:
     return cmds
 
 
-def _compare(kind: str, want, got):
+def _compare(kind: str, want, got, tolerance=0):
     """None when equal, else the first difference."""
     if kind == "outlines":
         if got.keys() != want.keys():
@@ -130,7 +165,10 @@ def _compare(kind: str, want, got):
                 g = canonical_outline(got[gid])
             except OutlineError as e:
                 return f"outlines[{gid}]: {e}"
-            if g != canonical_outline(w):
+            if tolerance:
+                if not outlines_close(w, got[gid], tolerance):
+                    return f"outlines[{gid}]: not within {tolerance} unit: expected {_short(outline_commands(canonical_outline(w)))}, got {_short(g and outline_commands(g))}"
+            elif g != canonical_outline(w):
                 return f"outlines[{gid}]: expected {_short(outline_commands(canonical_outline(w)))}, got {_short(outline_commands(g))}"
         return None
     if got.keys() != want.keys():
@@ -163,6 +201,10 @@ def _check_shape(kind: str, asked, got):
             return f"names[{key}] is not a string or null"
         if kind in ("cmap",) and not is_int(v):
             return f"cmap[{key}] is not an integer"
+        if kind == "advances" and not is_int(v):
+            return f"advances[{key}] is not an integer"
+        if kind == "axes" and not isinstance(v, list):
+            return f"axes[{key}] is not a list"
         if kind == "glyphs" and not (isinstance(v, dict) and all(is_int(x) for x in v.values())):
             return f"glyphs[{key}] is not an object of integers"
     return None
@@ -186,7 +228,8 @@ def judge(case, response, args):
         return not_ok(response) or "error outside the parse error classes"
     bad = not_ok(response)
     if bad:
-        return bad
+        err = response.get("error")
+        return f"error {err.get('category')}: {err.get('message')}" if isinstance(err, dict) else bad
     for kind in args["queries"]:
         if kind not in want:
             continue
@@ -196,7 +239,7 @@ def judge(case, response, args):
         shape = _check_shape(kind, want[kind], got)
         if shape:
             return shape
-        diff = _compare(kind, want[kind], got)
+        diff = _compare(kind, want[kind], got, want.get("outline_tolerance", 0))
         if diff:
             return diff
     return None

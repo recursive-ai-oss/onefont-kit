@@ -80,7 +80,7 @@ def woff1(data: bytes) -> bytes:
     return head + directory_bytes + body
 
 
-def build(hebrew_path, cff_path, ttc_path, versions, case_json, dump) -> dict:
+def build(hebrew_path, cff_path, ttc_path, versions, case_json, dump, variable_path=None) -> dict:
     base = hebrew_path.read_bytes()
     cff = cff_path.read_bytes()
     ttc = ttc_path.read_bytes()
@@ -136,6 +136,34 @@ def build(hebrew_path, cff_path, ttc_path, versions, case_json, dump) -> dict:
     add("number-of-hmetrics-65535", put(base, t["hhea"][1] + 34, b"\xff\xff"), {"robust": True}, "hhea.numberOfHMetrics is 65535")
     add("woff-container", woff1(base), {"robust": True}, "the font in an uncompressed WOFF 1.0 container; a library may read WOFF or refuse it")
 
+    variable_cases = []
+    if variable_path is not None:
+        vbase = variable_path.read_bytes()
+        vt = directory(vbase)
+
+        def shorten(tag, length):
+            return put(vbase, vt[tag][0] + 12, struct.pack(">I", length))
+
+        def setat(tag, at, raw):
+            return put(vbase, vt[tag][1] + at, raw)
+        garbage = vbase
+        rng = Lcg(11)
+        for _ in range(10):
+            garbage = put(garbage, vt["gvar"][1] + rng.next(160), bytes([rng.next(256)]))
+        for name, data, note in (
+            ("fvar-truncated", shorten("fvar", 20), "the fvar table is cut to 20 bytes, inside its header"),
+            ("fvar-axis-count-65535", setat("fvar", 8, b"\xff\xff"), "fvar.axisCount is 65535"),
+            ("fvar-axis-size-zero", setat("fvar", 10, b"\0\0"), "fvar.axisSize is 0"),
+            ("avar-truncated", shorten("avar", 6), "the avar table is cut to 6 bytes, inside its first segment map"),
+            ("gvar-truncated", shorten("gvar", vt["gvar"][2] // 2), "the gvar table is cut to half its length"),
+            ("gvar-shared-tuples-past-end", setat("gvar", 8, struct.pack(">I", 0x7FFFFFF0)), "gvar.sharedTuplesOffset is far past the table"),
+            ("gvar-header-bytes-replaced", garbage, "ten bytes of the gvar header and offsets replaced (seed 11)"),
+            ("hvar-truncated", shorten("HVAR", 12), "the HVAR table is cut to 12 bytes, before its item variation store"),
+            ("hvar-store-offset-past-end", setat("HVAR", 4, struct.pack(">I", 0x00FFFFFF)), "HVAR.itemVariationStoreOffset is past the table"),
+            ("mvar-truncated", shorten("MVAR", 10), "the MVAR table is cut to 10 bytes"),
+        ):
+            variable_cases.append((name, data, note))
+
     for name, data, face, expect, note, source in cases:
         if data is None:
             rel = source.name
@@ -148,6 +176,17 @@ def build(hebrew_path, cff_path, ttc_path, versions, case_json, dump) -> dict:
         op = {"type": "parse", "fonts": [{"path": rel, "face": face}], "args": {"queries": QUERIES}}
         files[f"suites/parse/own/hostile/{name}/case.json"] = case_json(
             f"own:parse/hostile/{name}", "spec" if "error" in expect else "own", REFS, op, expect, prov, tags=["hostile"])
+    vq = {"axes": True, "advances": list(range(0, 12)), "outlines": list(range(0, 24))}
+    for name, data, note in variable_cases:
+        rel = f"hostile/variable-{name}.ttf"
+        files[f"fonts/{rel}"] = data
+        sha = hashlib.sha256(data).hexdigest()
+        for suffix, variations in (("", None), ("-wght-700", {"wght": 700})):
+            args = {"queries": vq} if variations is None else {"variations": variations, "queries": vq}
+            prov = {"font": rel, "face": 0, "font_sha256": sha, "note": note, "recipe": "tools/record/hostile.py"}
+            op = {"type": "parse", "fonts": [{"path": rel, "face": 0}], "args": args}
+            files[f"suites/parse/own/hostile/variable-{name}{suffix}/case.json"] = case_json(
+                f"own:parse/hostile/variable-{name}{suffix}", "own", REFS, op, {"robust": True}, prov, tags=["hostile", "variations"])
     return files
 
 
@@ -158,7 +197,8 @@ def source_rows(files: dict) -> list:
         if not rel.startswith("fonts/hostile/"):
             continue
         name = rel.rsplit("/", 1)[1]
-        base = ("NotoSansCJK-Subset.otf" if name.startswith("cff-") else
+        base = ("NotoSans-Variable-Subset.ttf" if name.startswith("variable-") else
+                "NotoSansCJK-Subset.otf" if name.startswith("cff-") else
                 "NotoSans-Subset.ttc" if name.startswith("ttc-") else "NotoSansHebrew-Subset-Regular.ttf")
         rows.append(f"| `{rel[6:]}` | derived from `{base}` | as `{base}` | OFL-1.1 (`OFL.txt`) | "
                     f"`{hashlib.sha256(data).hexdigest()}` | byte edits made by `tools/record/hostile.py` (the case's `provenance.note` says which) |")

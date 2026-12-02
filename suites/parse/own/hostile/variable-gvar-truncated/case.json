@@ -1,0 +1,28 @@
+{
+ "id": "own:parse/hostile/variable-gvar-truncated",
+ "suite": "parse",
+ "origin": "own",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile", "variations"],
+ "provenance": {
+  "font": "hostile/variable-gvar-truncated.ttf",
+  "face": 0,
+  "font_sha256": "11bbbb14ad66b7009f34c371441e1516d6dfb9e868bdd5c4bb657993c260db72",
+  "note": "the gvar table is cut to half its length",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/variable-gvar-truncated.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "axes": true,
+    "advances": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

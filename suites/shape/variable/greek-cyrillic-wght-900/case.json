@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/variable/greek-cyrillic-wght-900",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/avar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "variations"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "other scripts of the same font at an instance"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Variable-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Grek",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 900
+   }
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 174, "cluster": 0, "ax": 1060, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 170, "cluster": 1, "ax": 677, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 168, "cluster": 2, "ax": 519, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

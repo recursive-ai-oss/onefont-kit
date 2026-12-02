@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/hostile/variable-fvar-truncated-wght-700",
+ "suite": "parse",
+ "origin": "own",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile", "variations"],
+ "provenance": {
+  "font": "hostile/variable-fvar-truncated.ttf",
+  "face": 0,
+  "font_sha256": "cc57cb1ca5c580a13701dadcbe12782037864ea7d9527f2989c3031d8eafff48",
+  "note": "the fvar table is cut to 20 bytes, inside its header",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/variable-fvar-truncated.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 700
+   },
+   "queries": {
+    "axes": true,
+    "advances": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

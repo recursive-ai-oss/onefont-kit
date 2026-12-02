@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/hostile/variable-fvar-axis-size-zero-wght-700",
+ "suite": "parse",
+ "origin": "own",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile", "variations"],
+ "provenance": {
+  "font": "hostile/variable-fvar-axis-size-zero.ttf",
+  "face": 0,
+  "font_sha256": "aed2691cc1a7f2403ffc1f32f6f62c44e311135eb5e2ca425eef867b3958b5bf",
+  "note": "fvar.axisSize is 0",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/variable-fvar-axis-size-zero.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 700
+   },
+   "queries": {
+    "axes": true,
+    "advances": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

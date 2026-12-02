@@ -1,0 +1,57 @@
+{
+ "id": "harfbuzz:shape/variable/kerning-off-wght-900",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/avar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "variations"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "the same text with kern off: advances only"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Variable-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-kern"
+   ],
+   "variations": {
+    "wght": 900
+   }
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 34, "cluster": 0, "ax": 726, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 55, "cluster": 1, "ax": 694, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 34, "cluster": 2, "ax": 726, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 56, "cluster": 3, "ax": 1039, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 66, "cluster": 4, "ax": 623, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 53, "cluster": 5, "ax": 591, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 80, "cluster": 6, "ax": 637, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 53, "cluster": 7, "ax": 591, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 90, "cluster": 8, "ax": 610, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 55, "cluster": 9, "ax": 694, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 80, "cluster": 10, "ax": 637, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
