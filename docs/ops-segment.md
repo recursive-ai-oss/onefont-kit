@@ -13,6 +13,7 @@ Where a text breaks: line break opportunities (UAX #14) and grapheme cluster, wo
 | Field | Values |
 |---|---|
 | `kind` | `line`: UAX #14 line break opportunities, default rules, no tailoring. `grapheme`: UAX #29 section 3, extended grapheme clusters. `word`: UAX #29 section 4, rules WB1 to WB999. `sentence`: UAX #29 section 5, rules SB1 to SB998. |
+| `after` | Optional, `word` and `sentence`: ask for the next break after this index instead of the list. The index is a break of the text (`0`, `n` or a position in `breaks`); the answer for any other index is not specified and not tested. |
 | `mandatory` | Optional, `line` only, `true` to ask which breaks are mandatory (see below). Absent means not asked. |
 
 The default rules are meant exactly: no locale tailoring, no abbreviation list for sentences, and the
@@ -47,13 +48,22 @@ So for non-empty text `grapheme`, `word` and `sentence` answers begin with `0` a
 A library whose API returns segment starts (a list that ends with `n`) or one flag per UTF-16 offset
 converts to this list.
 
+### Next break
+
+With `args.after` set to `i` the answer is `{"status": "ok", "next": j}`, where `j` is the first break strictly
+greater than `i` in the text's `breaks`, and `n` when `i` is `n` (a walk over the text stops at the end). A
+library that has a call for the end of the segment starting at a boundary (the way a text is walked one
+segment at a time) answers with it; one that has none may decline with `unsupported`. `grapheme` and `line`
+are not asked.
+
 ## Comparison
 
 All of it: every position of `breaks`, in order, and `mandatory` when the case states it. The judge
 rejects a position that is not an integer, is outside `0..n` or is not greater than the one before. A
 reason names the positions that are missing and the ones that should not be there.
 
-The test files do not say which line breaks are mandatory, so only own cases state `mandatory`.
+The test files do not say which line breaks are mandatory, so only own cases state `mandatory`. For `next`
+the one integer is compared.
 
 ## Cases
 
@@ -70,4 +80,11 @@ The test files do not say which line breaks are mandatory, so only own cases sta
   samples may change; the kit follows the vendored release, and the annex's rules govern anything the file
   does not cover.
 
-`suites/segment/own/` holds our own cases, which state `mandatory` where they ask for it.
+- `unicode-next:<file>#<line>`: for `WordBreakTest.txt` and `SentenceBreakTest.txt`, the same lines asked as a
+  walk: one request per break of the text (each position with a `÷`, from the start to the end), expecting the
+  next break after it, derived from the file's own marks (`*-break-test-next.source.json`).
+
+`suites/segment/own/` holds our own cases, which state `mandatory` where they ask for it. `line-mandatory/` has a
+case for each hard break of rules LB4 and LB5 (BK as U+000B, U+000C, U+2028 and U+2029, CR, LF, CR LF, NL as
+U+0085), for the end of a text that ends with one and one that does not, for a space before one, and for runs
+of them.

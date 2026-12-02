@@ -1,0 +1,42 @@
+{
+ "id": "own:parse/notosans-variable-subset/instance-default-explicit",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar", "https://learn.microsoft.com/typography/opentype/spec/avar"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Variable-Subset.ttf",
+  "face": 0,
+  "font_sha256": "0d3fe0787b88bf4606b9a317a51dc02ad872cb5bd9151d93d3d324db9f1052f7",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "every axis named, at its default; the weight is the font's OS/2 field at every instance"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Variable-Subset.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 400,
+    "wdth": 100
+   },
+   "queries": {
+    "variations": true,
+    "normalized": true,
+    "metrics": ["weight"]
+   }
+  }
+ },
+ "expect": {
+  "variations": {
+   "wght": 400,
+   "wdth": 100
+  },
+  "normalized": [],
+  "normalized_tolerance": 1,
+  "metrics": {
+   "weight": 400
+  }
+ }
+}

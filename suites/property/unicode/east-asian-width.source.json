@@ -1,0 +1,26 @@
+{
+ "kind": "east-asian-wide",
+ "style": "ranges",
+ "files": "EastAsianWidth.txt",
+ "values": {
+  "F": true,
+  "W": true,
+  "H": true,
+  "A": false,
+  "N": false,
+  "Na": false
+ },
+ "refs": [
+  "https://www.unicode.org/reports/tr11/",
+  "https://www.unicode.org/Public/17.0.0/ucd/EastAsianWidth.txt"
+ ],
+ "format": "property-file",
+ "suite": "property",
+ "prefix": "unicode",
+ "origin": "unicode",
+ "provenance": {
+  "url": "https://www.unicode.org/Public/17.0.0/ucd/EastAsianWidth.txt",
+  "ucd": "17.0.0",
+  "licence": "Unicode License v3"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "own:parse/notosans-variable-subset/instance-name-extralight",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Variable-Subset.ttf",
+  "face": 0,
+  "font_sha256": "0d3fe0787b88bf4606b9a317a51dc02ad872cb5bd9151d93d3d324db9f1052f7",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "the named instance ExtraLight, asked as 'extralight' (compared ignoring case)"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Variable-Subset.ttf", "face": 0}],
+  "args": {
+   "instance": "extralight",
+   "queries": {
+    "variations": true,
+    "normalized": true,
+    "advances": [0, 1, 15, 34, 38, 41, 48, 66, 70, 71]
+   }
+  }
+ },
+ "expect": {
+  "variations": {
+   "wght": 200,
+   "wdth": 100
+  },
+  "normalized": [-13056, 0],
+  "normalized_tolerance": 1,
+  "advances": {
+   "0": 600,
+   "1": 260,
+   "15": 230,
+   "34": 590,
+   "38": 551,
+   "41": 713,
+   "48": 759,
+   "66": 521,
+   "70": 545,
+   "71": 288
+  }
+ }
+}

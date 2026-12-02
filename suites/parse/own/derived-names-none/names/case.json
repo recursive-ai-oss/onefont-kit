@@ -1,0 +1,33 @@
+{
+ "id": "own:parse/derived-names-none/names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/names-none.ttf",
+  "face": 0,
+  "font_sha256": "9d473cb7807af66aa2b299abb252cc8d2bbb018385d2bbad552603edf2f85e16",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "recipe": "NotoSans-Subset-Regular.ttf with one change (tools/record/identity.py): no name table: every role is absent"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/names-none.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "names": ["family", "subfamily", "full", "postscript"]
+   }
+  }
+ },
+ "expect": {
+  "names": {
+   "family": null,
+   "subfamily": null,
+   "full": null,
+   "postscript": null
+  }
+ }
+}

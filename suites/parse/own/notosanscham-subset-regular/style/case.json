@@ -1,0 +1,35 @@
+{
+ "id": "own:parse/notosanscham-subset-regular/style",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/head"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansCham-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "4733397a19cf1f05fd77276c2351daf050661ef9c16ae6144b89b16d1cc5bf21",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "fields": {
+   "fsSelection": 192,
+   "usWeightClass": 400,
+   "macStyle": 0
+  }
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansCham-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "style": true
+   }
+  }
+ },
+ "expect": {
+  "style": {
+   "is_bold": false,
+   "is_italic": false
+  }
+ }
+}

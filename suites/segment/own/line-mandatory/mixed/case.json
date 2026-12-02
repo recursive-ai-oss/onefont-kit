@@ -1,0 +1,50 @@
+{
+ "id": "own:segment/line/mandatory/mixed",
+ "suite": "segment",
+ "origin": "spec",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB4"
+ ],
+ "tags": [
+  "mandatory"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "written from UAX #14 17.0.0: one text with every kind of hard break and an allowed break between words"
+ },
+ "operation": {
+  "type": "segment",
+  "codepoints": [
+   97,
+   11,
+   98,
+   13,
+   10,
+   99,
+   133,
+   100,
+   32,
+   101,
+   8233
+  ],
+  "args": {
+   "kind": "line",
+   "mandatory": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   2,
+   5,
+   7,
+   9,
+   11
+  ],
+  "mandatory": [
+   2,
+   5,
+   7,
+   11
+  ]
+ }
+}

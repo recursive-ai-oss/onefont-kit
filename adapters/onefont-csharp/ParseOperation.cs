@@ -36,7 +36,7 @@ internal sealed class ParseOperation : IOperation
 
         try
         {
-            Answer(Variations.Instance(face, request.Args), request.Args.GetProperty("queries"), Transform(request.Args), answer);
+            Answer(Variations.Instance(face, request.Args), font.Data, request.Args.GetProperty("queries"), Transform(request.Args), answer);
         }
         catch (FontFormatException e)
         {
@@ -56,7 +56,7 @@ internal sealed class ParseOperation : IOperation
         return m.Length == 6 ? new Matrix3x2(m[0], m[1], m[2], m[3], m[4], m[5]) : throw new UnsupportedCase("transform is not six numbers");
     }
 
-    private static void Answer(FontFace face, JsonElement queries, Matrix3x2? transform, Utf8JsonWriter w)
+    private static void Answer(FontFace face, byte[] fileBytes, JsonElement queries, Matrix3x2? transform, Utf8JsonWriter w)
     {
         w.WriteString("status", "ok");
         foreach (JsonProperty q in queries.EnumerateObject())
@@ -178,12 +178,61 @@ internal sealed class ParseOperation : IOperation
                 case "axes":
                     Variations.WriteAxes(face, w);
                     break;
+                case "instance_names":
+                    Variations.WriteInstanceNames(face, w);
+                    break;
+                case "variations":
+                    Variations.WriteCoordinates(face, w);
+                    break;
+                case "normalized":
+                    Variations.WriteNormalized(face, w);
+                    break;
+                case "faces":
+                    w.WriteNumber("faces", FontFace.GetFaceCount(fileBytes));
+                    break;
+                case "style":
+                    w.WriteStartObject("style");
+                    w.WriteBoolean("is_bold", face.IsBold);
+                    w.WriteBoolean("is_italic", face.IsItalic);
+                    w.WriteEndObject();
+                    break;
+                case "table_digests":
+                    w.WriteStartObject("table_digests");
+                    foreach (JsonElement tag in q.Value.EnumerateArray())
+                    {
+                        string t = tag.GetString()!;
+                        if (!face.HasTable(t))
+                        {
+                            w.WriteNull(t);
+                            continue;
+                        }
+
+                        byte[] bytes = face.GetTable(t).ToArray();
+                        w.WriteStartObject(t);
+                        w.WriteNumber("length", bytes.Length);
+                        w.WriteString("sha256", Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant());
+                        w.WriteEndObject();
+                    }
+
+                    w.WriteEndObject();
+                    break;
                 case "load":
                     break;
                 default:
                     throw new UnsupportedCase($"query {q.Name}");
             }
         }
+    }
+
+    /// <summary>
+    /// The font's <c>OS/2.usWeightClass</c> as stored. The library's <c>Weight</c> follows the <c>wght</c> axis at an
+    /// instance, which the contract does not (docs/ops-parse.md, <c>weight</c>), so the field is read from the table.
+    /// A font without an <c>OS/2</c> table has no field to state, and the library's own default is passed on.
+    /// </summary>
+    private static int WeightClass(FontFace face)
+    {
+        byte[] os2 = face.GetTable("OS/2").ToArray();
+        return os2.Length >= 6 ? (os2[4] << 8) | os2[5] : face.Weight;
     }
 
     private static void Box(Utf8JsonWriter w, string name, (float X0, float Y0, float X1, float Y1) box)
@@ -209,7 +258,7 @@ internal sealed class ParseOperation : IOperation
             case "ascender": w.WriteNumber(name, Whole(m.Ascender)); break;
             case "descender": w.WriteNumber(name, Whole(m.Descender)); break;
             case "line_gap": w.WriteNumber(name, Whole(m.LineGap)); break;
-            case "weight": w.WriteNumber(name, face.Weight); break;
+            case "weight": w.WriteNumber(name, WeightClass(face)); break;
             case "underline_position": w.WriteNumber(name, Whole(m.UnderlinePosition)); break;
             case "underline_thickness": w.WriteNumber(name, Whole(m.UnderlineThickness)); break;
             case "strikeout_position": w.WriteNumber(name, Whole(m.StrikeoutPosition)); break;

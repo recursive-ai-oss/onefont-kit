@@ -1,0 +1,27 @@
+{
+ "id": "own:parse/notosans-bidi-subset/faces",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Bidi-Subset.ttf",
+  "face": 0,
+  "font_sha256": "7e55e39420e33af1fdbc3d7ea3622659b49038f3de60b9ddc560cbdf9cbef520",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Bidi-Subset.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "faces": true
+   }
+  }
+ },
+ "expect": {
+  "faces": 1
+ }
+}

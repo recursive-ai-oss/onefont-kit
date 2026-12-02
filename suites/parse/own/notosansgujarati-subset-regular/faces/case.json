@@ -1,0 +1,27 @@
+{
+ "id": "own:parse/notosansgujarati-subset-regular/faces",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansGujarati-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "194a1c36ff9f91effdef208d611e6cade53888f64f4e886603fe713b4a2ee9c5",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansGujarati-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "faces": true
+   }
+  }
+ },
+ "expect": {
+  "faces": 1
+ }
+}
