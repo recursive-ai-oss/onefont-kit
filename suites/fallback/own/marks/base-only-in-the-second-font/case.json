@@ -1,0 +1,72 @@
+{
+ "id": "own:fallback/marks/base-only-in-the-second-font",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "marks"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "a Devanagari base with a combining acute that only the first font has: the base's font (the second) takes the cluster"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   769,
+   2325,
+   769,
+   98,
+   2325,
+   2367,
+   99
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    2,
+    0
+   ],
+   [
+    2,
+    4,
+    1
+   ],
+   [
+    4,
+    5,
+    0
+   ],
+   [
+    5,
+    7,
+    1
+   ],
+   [
+    7,
+    8,
+    0
+   ]
+  ]
+ }
+}

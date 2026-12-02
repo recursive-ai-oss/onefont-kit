@@ -1,0 +1,63 @@
+{
+ "id": "own:fallback/order/digits-and-spaces-follow-the-first-font-with-them",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "order"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "the Arabic font has the space and ASCII digits, so they stay with it; the letters it lacks go to the next font"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   49,
+   50,
+   32,
+   97,
+   98,
+   32,
+   1605,
+   32,
+   51
+  ],
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    3,
+    0
+   ],
+   [
+    3,
+    5,
+    1
+   ],
+   [
+    5,
+    9,
+    0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "own:fallback/edge/one-character",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "edge"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "a text of one cluster is one run"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   1605
+  ],
+  "fonts": [
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    1,
+    4
+   ]
+  ]
+ }
+}

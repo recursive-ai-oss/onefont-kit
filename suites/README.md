@@ -6,6 +6,7 @@ Cases for font and text libraries, one directory per suite. See `docs/case-forma
 |---|---|---|
 | `bidi` | `bidi` | the Unicode 17.0.0 `BidiTest.txt` and `BidiCharacterTest.txt` (`unicode/`, vendored) |
 | `segment` | `segment` | the Unicode 17.0.0 `LineBreakTest.txt`, `GraphemeBreakTest.txt`, `WordBreakTest.txt` and `SentenceBreakTest.txt` (`unicode/`, vendored) and our own cases (`own/`) |
+| `fallback` | `fallback` | our own cases (`own/`), generated from `recipe.json` by `tools/record/fallback.py` over the Noto subsets in `fonts/` |
 
 ## Licences
 

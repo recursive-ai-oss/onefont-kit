@@ -1,0 +1,61 @@
+{
+ "id": "own:fallback/invisible/after-a-covered-control",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "invisible"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "invisible characters after Latin stay with the first font even where a later font could cover them, and the chain returns to the second font after them"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   8203,
+   1605,
+   8203,
+   1585,
+   173,
+   98
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    2,
+    0
+   ],
+   [
+    2,
+    6,
+    1
+   ],
+   [
+    6,
+    7,
+    0
+   ]
+  ]
+ }
+}

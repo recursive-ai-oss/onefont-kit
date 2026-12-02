@@ -1,0 +1,46 @@
+{
+ "id": "own:fallback/uncovered/single-font-chain",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "uncovered"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "one font in the chain: every cluster is font 0, covered or not, so one run results"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   1605,
+   26085,
+   128512,
+   32,
+   98
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    6,
+    0
+   ]
+  ]
+ }
+}
