@@ -1,0 +1,216 @@
+package main
+
+import (
+	"errors"
+	"strconv"
+
+	"recursiveai.org/go/onefont"
+)
+
+func init() { register("parse", opParse) }
+
+// parseQueries are the keys of args.queries (docs/ops-parse.md).
+type parseQueries struct {
+	Tables   []string `json:"tables"`
+	Metrics  []string `json:"metrics"`
+	Names    []string `json:"names"`
+	Cmap     []int    `json:"cmap"`
+	Glyphs   []int    `json:"glyphs"`
+	Outlines []int    `json:"outlines"`
+	Load     bool     `json:"load"`
+}
+
+// parseError maps a library error to the operation's error categories.
+func parseError(err error) error {
+	switch {
+	case errors.Is(err, onefont.ErrFaceIndex):
+		return &opError{"face-index-out-of-range", err.Error()}
+	case errors.Is(err, onefont.ErrUnsupportedFormat):
+		return &opError{"unsupported-format", err.Error()}
+	case errors.Is(err, onefont.ErrInvalidFont), errors.Is(err, onefont.ErrGlyphID):
+		return &opError{"invalid-font", err.Error()}
+	}
+	return err
+}
+
+func opParse(req *request) ([]byte, error) {
+	var args struct {
+		Queries parseQueries `json:"queries"`
+	}
+	if err := req.decodeArgs(&args); err != nil {
+		return nil, err
+	}
+	if len(req.Fonts) != 1 {
+		return nil, unsupported("parse takes exactly one font")
+	}
+	q := args.Queries
+	fo := req.Fonts[0]
+	face, err := onefont.Parse(fo.Data, onefont.WithFace(fo.Face))
+	if err != nil {
+		return nil, parseError(err)
+	}
+
+	var w jw
+	first := true
+	section := func(name string) {
+		if !first {
+			w.raw(",")
+		}
+		first = false
+		w.key(name)
+	}
+
+	if q.Tables != nil {
+		section("tables")
+		w.raw("{")
+		for i, t := range q.Tables {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(t)
+			w.bool(face.HasTable(onefont.MakeTag(t)))
+		}
+		w.raw("}")
+	}
+	if q.Metrics != nil {
+		m := face.Metrics()
+		section("metrics")
+		w.raw("{")
+		for i, name := range q.Metrics {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(name)
+			if name == "outline_format" {
+				switch face.OutlineFormat() {
+				case onefont.OutlineTrueType:
+					w.str("truetype")
+				case onefont.OutlineCFF:
+					w.str("cff")
+				default:
+					w.null()
+				}
+				continue
+			}
+			vals := map[string]int{
+				"units_per_em": m.UnitsPerEm, "glyph_count": m.NumGlyphs,
+				"ascender": m.Ascender, "descender": m.Descender, "line_gap": m.LineGap,
+				"weight":             m.Weight,
+				"underline_position": m.UnderlinePosition, "underline_thickness": m.UnderlineThickness,
+				"strikeout_position": m.StrikeoutPosition, "strikeout_size": m.StrikeoutSize,
+				"x_height": m.XHeight, "cap_height": m.CapHeight,
+				"subscript_y_offset": m.SubscriptYOffset, "superscript_y_offset": m.SuperscriptYOffset,
+			}
+			v, ok := vals[name]
+			if !ok {
+				return nil, unsupported("metric " + name)
+			}
+			w.int(v)
+		}
+		w.raw("}")
+	}
+	if q.Names != nil {
+		section("names")
+		w.raw("{")
+		for i, role := range q.Names {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(role)
+			var s string
+			switch role {
+			case "family":
+				s = face.Family()
+			case "subfamily":
+				s = face.Subfamily()
+			case "full":
+				s = face.FullName()
+			case "postscript":
+				s = face.PostScriptName()
+			default:
+				return nil, unsupported("name role " + role)
+			}
+			if s == "" {
+				w.null()
+			} else {
+				w.str(s)
+			}
+		}
+		w.raw("}")
+	}
+	if q.Cmap != nil {
+		section("cmap")
+		w.raw("{")
+		for i, cp := range q.Cmap {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(strconv.Itoa(cp))
+			w.int(int(face.GlyphIndex(rune(cp))))
+		}
+		w.raw("}")
+	}
+	if q.Glyphs != nil {
+		section("glyphs")
+		w.raw("{")
+		for i, g := range q.Glyphs {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(strconv.Itoa(g))
+			adv, lsb := face.HMetrics(onefont.GlyphID(g))
+			w.raw(`{"advance":`)
+			w.int(adv)
+			w.raw(`,"lsb":`)
+			w.int(lsb)
+			w.raw("}")
+		}
+		w.raw("}")
+	}
+	if q.Outlines != nil {
+		section("outlines")
+		w.raw("{")
+		for i, g := range q.Outlines {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(strconv.Itoa(g))
+			path, err := face.GlyphPath(onefont.GlyphID(g))
+			if err != nil {
+				return nil, parseError(err)
+			}
+			w.raw("[")
+			for j, s := range path.Segments {
+				if j > 0 {
+					w.raw(",")
+				}
+				letter, n := "Z", 0
+				switch s.Kind {
+				case onefont.SegMove:
+					letter, n = "M", 1
+				case onefont.SegLine:
+					letter, n = "L", 1
+				case onefont.SegQuad:
+					letter, n = "Q", 2
+				case onefont.SegCubic:
+					letter, n = "C", 3
+				}
+				w.raw(`["` + letter + `"`)
+				for _, p := range s.Pts[:n] {
+					w.raw(",")
+					w.b = strconv.AppendFloat(w.b, float64(p.X), 'f', -1, 32)
+					w.raw(",")
+					w.b = strconv.AppendFloat(w.b, float64(p.Y), 'f', -1, 32)
+				}
+				w.raw("]")
+			}
+			w.raw("]")
+		}
+		w.raw("}")
+	}
+	if first {
+		// A load-only request answers nothing beyond ok.
+		return nil, nil
+	}
+	return w.b, nil
+}
