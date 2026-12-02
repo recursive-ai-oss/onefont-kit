@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/thai/digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Thai digits"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Thai",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 125, "cluster": 0, "ax": 570, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 62, "cluster": 1, "ax": 545, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 115, "cluster": 2, "ax": 613, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 58, "cluster": 3, "ax": 504, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

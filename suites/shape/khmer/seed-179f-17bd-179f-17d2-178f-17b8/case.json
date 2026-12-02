@@ -1,0 +1,45 @@
+{
+ "id": "harfbuzz:shape/khmer/seed-179f-17bd-179f-17d2-178f-17b8",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/khmer",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKhmer-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Khmr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 39, "cluster": 0, "ax": 928, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 75, "cluster": 0, "ax": 0, "ay": 0, "dx": -6, "dy": -26},
+   {"gid": 39, "cluster": 2, "ax": 928, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 160, "cluster": 2, "ax": 0, "ay": 0, "dx": 14, "dy": -26},
+   {"gid": 65, "cluster": 2, "ax": 0, "ay": 0, "dx": -32, "dy": -29}
+  ]
+ }
+}

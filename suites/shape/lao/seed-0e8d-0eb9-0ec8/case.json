@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/lao/seed-0e8d-0eb9-0ec8",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansLao-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Laoo",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 22, "cluster": 0, "ax": 614, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 76, "cluster": 0, "ax": 0, "ay": 0, "dx": -441, "dy": 0},
+   {"gid": 87, "cluster": 0, "ax": 0, "ay": 0, "dx": -220, "dy": 0}
+  ]
+ }
+}

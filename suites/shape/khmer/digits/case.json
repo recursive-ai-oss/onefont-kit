@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/khmer/digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/khmer",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Khmer digits"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKhmer-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Khmr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 129, "cluster": 0, "ax": 635, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 130, "cluster": 1, "ax": 635, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 131, "cluster": 2, "ax": 752, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 138, "cluster": 3, "ax": 635, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

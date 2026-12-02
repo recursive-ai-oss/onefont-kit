@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/tibetan/stack-long",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/tibetan",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "stack"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "a long stack with vowel and suffix"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSerifTibetan-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Tibt",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 25, "cluster": 0, "ax": 641, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1101, "cluster": 1, "ax": 675, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 41, "cluster": 5, "ax": 675, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

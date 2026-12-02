@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/khmer/split-oe-ya-ie",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/khmer",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "split"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "vowels that split into a pre-base part and another part"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKhmer-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Khmr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 87, "cluster": 0, "ax": 288, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 0, "ax": 636, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 65, "cluster": 0, "ax": 0, "ay": 0, "dx": -23, "dy": -29},
+   {"gid": 87, "cluster": 2, "ax": 288, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 2, "ax": 636, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 79, "cluster": 2, "ax": 288, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 87, "cluster": 4, "ax": 288, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 4, "ax": 636, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 83, "cluster": 4, "ax": 288, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

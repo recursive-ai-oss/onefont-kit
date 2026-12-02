@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/tibetan/digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/tibetan",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Tibetan digits"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSerifTibetan-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Tibt",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1238, "cluster": 0, "ax": 549, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1239, "cluster": 1, "ax": 484, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1240, "cluster": 2, "ax": 518, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1247, "cluster": 3, "ax": 505, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

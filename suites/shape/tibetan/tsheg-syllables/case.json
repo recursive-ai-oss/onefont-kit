@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/tibetan/tsheg-syllables",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/tibetan",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "words"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "syllables with tsheg"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSerifTibetan-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Tibt",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 18, "cluster": 0, "ax": 568, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1405, "cluster": 0, "ax": 0, "ay": 0, "dx": -598, "dy": 0},
+   {"gid": 1258, "cluster": 2, "ax": 210, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 18, "cluster": 3, "ax": 568, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1405, "cluster": 3, "ax": 0, "ay": 0, "dx": -598, "dy": 0},
+   {"gid": 1258, "cluster": 5, "ax": 210, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

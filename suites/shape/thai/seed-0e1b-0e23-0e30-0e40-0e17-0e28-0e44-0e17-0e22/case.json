@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/thai/seed-0e1b-0e23-0e30-0e40-0e17-0e28-0e44-0e17-0e22",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Thai",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 69, "cluster": 0, "ax": 605, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 70, "cluster": 1, "ax": 488, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 74, "cluster": 2, "ax": 338, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 80, "cluster": 3, "ax": 295, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 106, "cluster": 4, "ax": 609, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 97, "cluster": 5, "ax": 628, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 77, "cluster": 6, "ax": 304, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 106, "cluster": 7, "ax": 609, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 122, "cluster": 8, "ax": 594, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/myanmar/medial-ra",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/myanmar",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "medial",
+  "reorder"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "medial ra is drawn before the base"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansMyanmar-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Mymr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 196, "cluster": 0, "ax": 229, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2, "cluster": 0, "ax": 1124, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
