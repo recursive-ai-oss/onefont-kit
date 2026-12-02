@@ -1,13 +1,20 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"strconv"
 
 	"recursiveai.org/go/onefont"
 )
 
-func init() { register("parse", opParse) }
+func init() {
+	register("parse", opParse)
+	capability("parse-kerning")
+	capability("parse-bounds")
+	capability("parse-transform")
+}
 
 // parseQueries are the keys of args.queries (docs/ops-parse.md).
 type parseQueries struct {
@@ -20,6 +27,15 @@ type parseQueries struct {
 	Advances []int    `json:"advances"`
 	Axes     bool     `json:"axes"`
 	Load     bool     `json:"load"`
+
+	Kerning      [][2]int `json:"kerning"`
+	Bounds       []int    `json:"bounds"`
+	InstanceName bool     `json:"instance_names"`
+	Variations   bool     `json:"variations"`
+	Normalized   bool     `json:"normalized"`
+	Faces        bool     `json:"faces"`
+	Style        bool     `json:"style"`
+	Digests      []string `json:"table_digests"`
 }
 
 // parseError maps a library error to the operation's error categories.
@@ -39,6 +55,8 @@ func opParse(req *request) ([]byte, error) {
 	var args struct {
 		Queries    parseQueries       `json:"queries"`
 		Variations map[string]float64 `json:"variations"`
+		Instance   *string            `json:"instance"`
+		Transform  []float32          `json:"transform"`
 	}
 	if err := req.decodeArgs(&args); err != nil {
 		return nil, err
@@ -57,9 +75,21 @@ func opParse(req *request) ([]byte, error) {
 	for tag, v := range args.Variations {
 		vars = append(vars, onefont.Variation{Tag: onefont.MakeTag(tag), Value: v})
 	}
-	inst, err := face.Instance(vars...)
+	var inst *onefont.Instance
+	if args.Instance != nil {
+		var ok bool
+		inst, ok, err = face.InstanceNamed(*args.Instance)
+		if err == nil && !ok {
+			return nil, unsupported("no instance named " + *args.Instance)
+		}
+	} else {
+		inst, err = face.Instance(vars...)
+	}
 	if err != nil {
 		return nil, parseError(err)
+	}
+	if args.Transform != nil && len(args.Transform) != 6 {
+		return nil, unsupported("transform needs six numbers")
 	}
 
 	var w jw
@@ -172,7 +202,7 @@ func opParse(req *request) ([]byte, error) {
 				w.raw(",")
 			}
 			w.key(strconv.Itoa(g))
-			adv, lsb := face.HMetrics(onefont.GlyphID(g))
+			adv, lsb := inst.HMetrics(onefont.GlyphID(g))
 			w.raw(`{"advance":`)
 			w.int(adv)
 			w.raw(`,"lsb":`)
@@ -246,6 +276,9 @@ func opParse(req *request) ([]byte, error) {
 			if err != nil {
 				return nil, parseError(err)
 			}
+			if t := args.Transform; t != nil {
+				path.Transform(onefont.Affine{A: t[0], B: t[1], C: t[2], D: t[3], E: t[4], F: t[5]})
+			}
 			w.raw("[")
 			for j, s := range path.Segments {
 				if j > 0 {
@@ -275,6 +308,126 @@ func opParse(req *request) ([]byte, error) {
 		}
 		w.raw("}")
 	}
+	if q.Kerning != nil {
+		section("kerning")
+		w.raw("{")
+		for i, p := range q.Kerning {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(strconv.Itoa(p[0]) + "," + strconv.Itoa(p[1]))
+			w.int(inst.Kerning(onefont.GlyphID(p[0]), onefont.GlyphID(p[1])))
+		}
+		w.raw("}")
+	}
+	if q.Bounds != nil {
+		section("bounds")
+		w.raw("{")
+		for i, g := range q.Bounds {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(strconv.Itoa(g))
+			tight, control, err := inst.GlyphBounds(onefont.GlyphID(g))
+			if err != nil {
+				return nil, parseError(err)
+			}
+			w.raw(`{"tight":`)
+			writeRect(&w, tight)
+			w.raw(`,"control":`)
+			writeRect(&w, control)
+			w.raw("}")
+		}
+		w.raw("}")
+	}
+	if q.InstanceName {
+		section("instance_names")
+		w.raw("[")
+		for i, ni := range face.NamedInstances() {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.raw(`{"name":`)
+			w.str(ni.Name)
+			w.raw(`,"postscript_name":`)
+			if ni.PostScriptName == "" {
+				w.null()
+			} else {
+				w.str(ni.PostScriptName)
+			}
+			w.raw("}")
+		}
+		w.raw("]")
+	}
+	if q.Variations {
+		section("variations")
+		w.raw("{")
+		for i, v := range inst.Variations() {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(v.Tag.String())
+			w.num(v.Value)
+		}
+		w.raw("}")
+	}
+	if q.Normalized {
+		section("normalized")
+		w.raw("[")
+		c := inst.Coords()
+		active := false
+		for _, v := range c {
+			active = active || v != 0
+		}
+		if !active {
+			c = nil
+		}
+		for i, v := range c {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.int(int(v))
+		}
+		w.raw("]")
+	}
+	if q.Faces {
+		n, err := onefont.NumFaces(fo.Data)
+		if err != nil {
+			return nil, parseError(err)
+		}
+		section("faces")
+		w.int(n)
+	}
+	if q.Style {
+		m := face.Metrics()
+		section("style")
+		w.raw(`{"is_bold":`)
+		w.bool(m.IsBold)
+		w.raw(`,"is_italic":`)
+		w.bool(m.IsItalic)
+		w.raw("}")
+	}
+	if q.Digests != nil {
+		section("table_digests")
+		w.raw("{")
+		for i, t := range q.Digests {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(t)
+			tag := onefont.MakeTag(t)
+			if !face.HasTable(tag) {
+				w.null()
+				continue
+			}
+			data := face.Table(tag)
+			sum := sha256.Sum256(data)
+			w.raw(`{"length":`)
+			w.int(len(data))
+			w.raw(`,"sha256":"` + hex.EncodeToString(sum[:]) + `"}`)
+		}
+		w.raw("}")
+	}
 	if first {
 		// A load-only request answers nothing beyond ok.
 		return nil, nil
@@ -284,3 +437,15 @@ func opParse(req *request) ([]byte, error) {
 
 // num appends a JSON number, an integer when the value is one.
 func (w *jw) num(v float64) { w.b = strconv.AppendFloat(w.b, v, 'f', -1, 64) }
+
+// writeRect writes [xMin, yMin, xMax, yMax].
+func writeRect(w *jw, r onefont.Rect) {
+	w.raw("[")
+	for i, v := range []float32{r.MinX, r.MinY, r.MaxX, r.MaxY} {
+		if i > 0 {
+			w.raw(",")
+		}
+		w.b = strconv.AppendFloat(w.b, float64(v), 'f', -1, 32)
+	}
+	w.raw("]")
+}
