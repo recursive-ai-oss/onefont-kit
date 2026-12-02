@@ -1,0 +1,41 @@
+{
+ "id": "own:shape/robust/gpos-flipped-bytes-4",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout",
+  "damaged"
+ ],
+ "provenance": {
+  "font": "robust/gpos-flipped-bytes-4.ttf",
+  "face": 0,
+  "font_sha256": "29238f44970322eab55a61bb155c290c9a0d7bacdd72860a74a2cb0c4bd1f7fd",
+  "note": "eight bytes of the GPOS table replaced (seed 32)",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHA\u0301\u0302",
+  "fonts": [
+   {
+    "path": "robust/gpos-flipped-bytes-4.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

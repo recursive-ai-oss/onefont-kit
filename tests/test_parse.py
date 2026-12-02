@@ -169,12 +169,12 @@ class SuiteTests(unittest.TestCase):
             self.assertEqual(len(c.fonts), 1)
             queries = c.variants[0]["queries"]
             if "error" not in c.expect and "robust" not in c.expect:
-                self.assertEqual(set(queries), set(c.expect) - {"outline_tolerance"}, c.id)
+                self.assertEqual(set(queries), set(c.expect) - {"outline_tolerance", "normalized_tolerance"}, c.id)
                 for kind, asked in queries.items():
-                    if kind != "axes":
+                    if asked is not True:
                         self.assertEqual(len(asked), len(c.expect[kind]), c.id)
             else:
-                self.assertIn("hostile", c.id)
+                self.assertTrue("hostile" in c.id or "/robust/" in c.id, c.id)
 
     def test_every_face_of_every_font_is_covered(self):
         ids = {c.id for c in cases.load_suite("parse")}
@@ -186,6 +186,13 @@ class SuiteTests(unittest.TestCase):
                          "KIT_RECORD_PYTHON is not set: point it at a Python with uharfbuzz and fonttools to check the recorded cases")
     def test_the_recorded_expectations_can_be_derived_again(self):
         r = subprocess.run([os.environ["KIT_RECORD_PYTHON"], str(ROOT / "tools" / "record" / "parse.py"), "--check"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+
+    @unittest.skipUnless(os.environ.get("KIT_RECORD_PYTHON"),
+                         "KIT_RECORD_PYTHON is not set: point it at a Python with fonttools to check the synthetic fonts")
+    def test_the_synthetic_fonts_can_be_built_again(self):
+        r = subprocess.run([os.environ["KIT_RECORD_PYTHON"], str(ROOT / "tools" / "record" / "synth.py"), "--check"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
 

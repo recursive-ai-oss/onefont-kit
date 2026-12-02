@@ -1,0 +1,40 @@
+{
+ "id": "harfbuzz:shape/cham/broken-sign-alone",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "broken"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCham-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cham",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 3, "cluster": 0, "ax": 594, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 87, "cluster": 0, "ax": 0, "ay": 0, "dx": -69, "dy": 0}
+  ]
+ }
+}

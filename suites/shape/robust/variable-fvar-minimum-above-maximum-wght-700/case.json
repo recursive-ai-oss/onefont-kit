@@ -1,0 +1,43 @@
+{
+ "id": "own:shape/robust/variable-fvar-minimum-above-maximum-wght-700",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-fvar-minimum-above-maximum.ttf",
+  "face": 0,
+  "font_sha256": "e191dc0f446e9b719ce3c357b0b138678d84ad94a17e9abadd9f266fe52bc6a8",
+  "note": "the first axis has minimum 900, default 400, maximum 100, at wght 700",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "robust/variable-fvar-minimum-above-maximum.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 700
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

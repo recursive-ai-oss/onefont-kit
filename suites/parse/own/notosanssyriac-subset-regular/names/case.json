@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosanssyriac-subset-regular/names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansSyriac-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "1c7e56c8844e80a7daa81c27cd6766a83a200e63322a7cf0c6301a70a23272b3",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansSyriac-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "names": ["family", "subfamily", "full", "postscript"]
+   }
+  }
+ },
+ "expect": {
+  "names": {
+   "family": "Noto Sans Syriac",
+   "subfamily": "Regular",
+   "full": "Noto Sans Syriac Regular",
+   "postscript": "NotoSansSyriac-Regular"
+  }
+ }
+}

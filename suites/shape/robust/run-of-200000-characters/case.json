@@ -1,0 +1,42 @@
+{
+ "id": "own:shape/robust/run-of-200000-characters",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "limit"
+ ],
+ "provenance": {
+  "font": "NotoSans-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "718bd9fc0d53f0cce00b9896c3c7058c1f9c32177ed5b09bd32e79290e15b0a9",
+  "note": "a run of 200,000 characters in one font: long enough that a library with a cap on run length may refuse it",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

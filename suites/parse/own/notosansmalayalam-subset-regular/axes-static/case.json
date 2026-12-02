@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosansmalayalam-subset-regular/axes",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansMalayalam-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "f6461ac28e67c771278039163d89bc91a14317f6c4d634f841f5443aeb05ac0d",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansMalayalam-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "axes": true,
+    "instance_names": true
+   }
+  }
+ },
+ "expect": {
+  "axes": {
+   "axes": [],
+   "instances": []
+  },
+  "instance_names": []
+ }
+}

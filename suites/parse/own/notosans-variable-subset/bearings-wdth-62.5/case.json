@@ -1,0 +1,116 @@
+{
+ "id": "own:parse/notosans-variable-subset/bearings-wdth-62.5",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hvar"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Variable-Subset.ttf",
+  "face": 0,
+  "font_sha256": "0d3fe0787b88bf4606b9a317a51dc02ad872cb5bd9151d93d3d324db9f1052f7",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "advance from HarfBuzz; left side bearing is the glyph's xMin at the instance, asked only where HarfBuzz's extents and the instancer's hmtx agree to the unit"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Variable-Subset.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wdth": 62.5
+   },
+   "queries": {
+    "glyphs": [0, 1, 15, 34, 38, 41, 48, 66, 70, 71, 72, 100, 130, 140, 170, 174, 176, 178, 183, 101, 103]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 595,
+    "lsb": 85
+   },
+   "1": {
+    "advance": 185,
+    "lsb": 0
+   },
+   "15": {
+    "advance": 226,
+    "lsb": 59
+   },
+   "34": {
+    "advance": 450,
+    "lsb": 0
+   },
+   "38": {
+    "advance": 402,
+    "lsb": 73
+   },
+   "41": {
+    "advance": 533,
+    "lsb": 73
+   },
+   "48": {
+    "advance": 550,
+    "lsb": 50
+   },
+   "66": {
+    "advance": 416,
+    "lsb": 34
+   },
+   "70": {
+    "advance": 418,
+    "lsb": 43
+   },
+   "71": {
+    "advance": 253,
+    "lsb": 9
+   },
+   "72": {
+    "advance": 462,
+    "lsb": 42
+   },
+   "100": {
+    "advance": 450,
+    "lsb": 0
+   },
+   "130": {
+    "advance": 457,
+    "lsb": 65
+   },
+   "140": {
+    "advance": 418,
+    "lsb": 43
+   },
+   "170": {
+    "advance": 479,
+    "lsb": 42
+   },
+   "174": {
+    "advance": 627,
+    "lsb": -4
+   },
+   "176": {
+    "advance": 189,
+    "lsb": 25
+   },
+   "178": {
+    "advance": 463,
+    "lsb": 9
+   },
+   "183": {
+    "advance": 211,
+    "lsb": 65
+   },
+   "101": {
+    "advance": 450,
+    "lsb": 0
+   },
+   "103": {
+    "advance": 450,
+    "lsb": 0
+   }
+  }
+ }
+}

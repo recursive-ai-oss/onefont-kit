@@ -4,10 +4,13 @@ The answer is the list of runs, each `[start, end, font]` in code point indices,
 adjacent runs on different fonts. The whole list is compared.
 """
 
-from . import is_int, not_ok
+from . import is_int, not_ok, refusal_failure
 from . import shape as shape_op
 
 NAME = "fallback"
+
+# What a library may refuse with in `robust` mode (docs/ops-fallback.md).
+REFUSALS = ("invalid-font", "limit", "unsupported-format", "unsupported-variations")
 
 
 def _check_shape(runs, n: int, fonts: int):
@@ -46,13 +49,19 @@ def _check_glyphs(run_glyphs, runs, n: int):
 
 
 def judge(case, response, args):
+    robust = case.expect.get("robust")
+    if robust and response.get("status") != "ok":
+        return refusal_failure(response, REFUSALS)
     bad = not_ok(response)
     if bad:
         return bad
-    got, want = response.get("runs"), case.expect["runs"]
+    got = response.get("runs")
     bad = _check_shape(got, len(case.text), len(case.fonts))
     if bad:
         return bad
+    if robust:
+        return None
+    want = case.expect["runs"]
     if got != want:
         n = min(len(got), len(want))
         i = next((k for k in range(n) if got[k] != want[k]), n)

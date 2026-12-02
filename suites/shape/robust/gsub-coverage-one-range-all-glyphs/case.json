@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/gsub-coverage-one-range-all-glyphs",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gsub-coverage-one-range-all-glyphs.ttf",
+  "face": 0,
+  "font_sha256": "2304a498d50a7494e70330cb1266b037c33bd1aa20e27f90142daf92d9929064",
+  "note": "a coverage table with a single range from glyph 0 to 65535",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGH",
+  "fonts": [
+   {
+    "path": "robust/gsub-coverage-one-range-all-glyphs.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

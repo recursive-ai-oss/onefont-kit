@@ -1,0 +1,42 @@
+{
+ "id": "own:shape/robust/gpos-cursive-20000-glyphs-both-directions",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gpos-cursive-20000-glyphs-both-directions.ttf",
+  "face": 0,
+  "font_sha256": "bb6c4000fb2a9990bb87a2bb6cbebe10e99dedfcf8a90a3a8cc3532dbab95eec",
+  "note": "two cursive lookups of opposite directions over 20000 glyphs",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "robust/gpos-cursive-20000-glyphs-both-directions.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

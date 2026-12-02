@@ -35,6 +35,11 @@ def parse_line(raw: str) -> tuple[str, list]:
     return text, [i for i, m in enumerate(marks) if m == BREAK]
 
 
+def next_after(breaks: list, index: int):
+    """The first break strictly greater than `index`; at the end of the text, the end (docs/ops-segment.md)."""
+    return next((b for b in breaks if b > index), breaks[-1])
+
+
 def read(meta: dict, base) -> list:
     kind = meta["kind"]
     if kind not in KINDS:
@@ -50,6 +55,22 @@ def read(meta: dict, base) -> list:
                 text, breaks = parse_line(raw)
             except ValueError as e:
                 raise CaseError(f"{where}:{n}: cannot read {raw!r}: {e}") from None
+            if meta.get("after"):
+                # "boundaries": ask from every position that is a break (walking a text one segment at a time).
+                # "inside": ask from every other position, which a library may read differently.
+                # `every` keeps one line in k, so the second set stays small.
+                if n % meta.get("every", 1):
+                    continue
+                want_break = meta["after"] == "boundaries"
+                idx = [i for i in range(len(text) + 1) if (i in breaks) == want_break]
+                if not idx:
+                    continue
+                out.append(Case(
+                    id=f"{meta['prefix']}:{f.name}#{n}", suite=meta["suite"], origin=meta["origin"], op="segment",
+                    variants=[{"kind": kind, "after": i} for i in idx],
+                    expect={"next": {str(i): next_after(breaks, i) for i in idx}}, text=text,
+                    refs=meta["refs"], provenance=meta.get("provenance", {}), where=f"{where}:{n}"))
+                continue
             out.append(Case(
                 id=f"{meta['prefix']}:{f.name}#{n}", suite=meta["suite"], origin=meta["origin"], op="segment",
                 variants=[ARGS[kind]], expect={"breaks": breaks}, text=text,

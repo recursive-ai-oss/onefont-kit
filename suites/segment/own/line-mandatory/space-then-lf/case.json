@@ -1,0 +1,37 @@
+{
+ "id": "own:segment/line/mandatory/space-then-lf",
+ "suite": "segment",
+ "origin": "spec",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB5"
+ ],
+ "tags": [
+  "mandatory"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "written from UAX #14 17.0.0: LB7 and LB5: no break before the space; the mandatory break is after LF"
+ },
+ "operation": {
+  "type": "segment",
+  "codepoints": [
+   97,
+   32,
+   10,
+   98
+  ],
+  "args": {
+   "kind": "line",
+   "mandatory": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   3,
+   4
+  ],
+  "mandatory": [
+   3
+  ]
+ }
+}

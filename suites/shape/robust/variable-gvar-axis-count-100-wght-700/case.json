@@ -1,0 +1,43 @@
+{
+ "id": "own:shape/robust/variable-gvar-axis-count-100-wght-700",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-gvar-axis-count-100.ttf",
+  "face": 0,
+  "font_sha256": "a22981973425808392fc2757b232f0a45f95b63ca8b186a6e916b59f2df46169",
+  "note": "gvar says it has 100 axes, at wght 700",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "robust/variable-gvar-axis-count-100.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 700
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

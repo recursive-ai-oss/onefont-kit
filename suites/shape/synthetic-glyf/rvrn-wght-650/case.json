@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/synthetic-glyf/rvrn-wght-650",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2#featurevariations-table",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar"
+ ],
+ "tags": [
+  "variations"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "witness": "fontTools 4.69.1 instancer",
+  "note": "wght 650 is exactly 0.5, inside the record: GSUB rvrn swaps A for A.alt"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "synthetic/OneFontKit-Glyf.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 650
+   }
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 7, "cluster": 0, "ax": 760, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 4, "cluster": 1, "ax": 675, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

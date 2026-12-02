@@ -1,0 +1,34 @@
+{
+ "id": "own:segment/line/mandatory/allowed-only",
+ "suite": "segment",
+ "origin": "spec",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB18"
+ ],
+ "tags": [
+  "mandatory"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "written from UAX #14 17.0.0: LB18: a break after a space is allowed, never mandatory"
+ },
+ "operation": {
+  "type": "segment",
+  "codepoints": [
+   97,
+   32,
+   98
+  ],
+  "args": {
+   "kind": "line",
+   "mandatory": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   2,
+   3
+  ],
+  "mandatory": []
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosanssinhala-subset-regular/axes",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansSinhala-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "34bb28337fefd4151bf8309956ca99210ceb09459526b6cb137420ade9295ccd",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansSinhala-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "axes": true,
+    "instance_names": true
+   }
+  }
+ },
+ "expect": {
+  "axes": {
+   "axes": [],
+   "instances": []
+  },
+  "instance_names": []
+ }
+}

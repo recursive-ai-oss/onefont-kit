@@ -12,6 +12,8 @@ beside it with the URL, the release and the SHA-256 of every file; a kit self-te
   and grapheme, word and sentence segmentation (UAX #29): `LineBreakTest.txt`, `GraphemeBreakTest.txt`,
   `WordBreakTest.txt`, `SentenceBreakTest.txt`.
 - `suites/parse/own/`: expectations recorded from the bytes of `fonts/` with uharfbuzz 0.57.0 (HarfBuzz 15.0.0) and fontTools 4.69.1 (`ttx`), both prebuilt wheels used as black boxes; see `docs/ops-parse.md`, Recording. Our own data, CC0.
+- `suites/property/unicode/`: the Unicode Character Database 17.0.0 data files for joining type, East Asian
+  width and scripts: `ArabicShaping.txt`, `DerivedJoiningType.txt`, `EastAsianWidth.txt`, `Scripts.txt`.
 - `fonts/`: the shared font corpus, with its own `SOURCE.md` and licence texts (see `docs/case-format.md`).
 
 - `suites/fallback/own/`: not vendored but recorded. Coverage of the Noto subsets in `fonts/` comes from

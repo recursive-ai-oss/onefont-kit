@@ -1,0 +1,39 @@
+{
+ "id": "own:segment/line/mandatory/ps-then-ls",
+ "suite": "segment",
+ "origin": "spec",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB4"
+ ],
+ "tags": [
+  "mandatory"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "written from UAX #14 17.0.0: LB4 before LB6: a break after BK even before another BK"
+ },
+ "operation": {
+  "type": "segment",
+  "codepoints": [
+   97,
+   8233,
+   8232,
+   98
+  ],
+  "args": {
+   "kind": "line",
+   "mandatory": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   2,
+   3,
+   4
+  ],
+  "mandatory": [
+   2,
+   3
+  ]
+ }
+}

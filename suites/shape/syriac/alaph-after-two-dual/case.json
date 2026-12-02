@@ -1,0 +1,42 @@
+{
+ "id": "harfbuzz:shape/syriac/alaph-after-two-dual",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/syriac",
+  "https://learn.microsoft.com/typography/opentype/spec/features_fj#fin2",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "alaph"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansSyriac-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Syrc",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 211, "cluster": 2, "ax": 986, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 15, "cluster": 1, "ax": 665, "ay": 0, "dx": -75, "dy": 0},
+   {"gid": 55, "cluster": 0, "ax": 673, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "own:segment/line/mandatory/crlf",
+ "suite": "segment",
+ "origin": "spec",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB5"
+ ],
+ "tags": [
+  "mandatory"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "written from UAX #14 17.0.0: LB5: CR x LF stay together, then a mandatory break"
+ },
+ "operation": {
+  "type": "segment",
+  "codepoints": [
+   97,
+   13,
+   10,
+   98
+  ],
+  "args": {
+   "kind": "line",
+   "mandatory": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   3,
+   4
+  ],
+  "mandatory": [
+   3
+  ]
+ }
+}

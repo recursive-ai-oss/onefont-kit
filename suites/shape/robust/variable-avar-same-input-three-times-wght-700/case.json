@@ -1,0 +1,43 @@
+{
+ "id": "own:shape/robust/variable-avar-same-input-three-times-wght-700",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-avar-same-input-three-times.ttf",
+  "face": 0,
+  "font_sha256": "3ad4d7eccce5cd68b23dfe8e4ba98a831ea1ae0f33b20c55165d571ba78b6b83",
+  "note": "avar maps the input 0 to 0, 0.5 and 1: the segment cannot be interpolated, at wght 700",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "robust/variable-avar-same-input-three-times.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 700
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "own:shape/robust/run-of-100000-characters-in-the-doubling-font",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "limit",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gsub-context-doubles-each-time.ttf",
+  "face": 0,
+  "font_sha256": "7e79e08db6d7c52ca611bee8c0e5eedb9da879de27a2bae48d5fe250b9c99c19",
+  "note": "a context lookup that doubles the glyph under the cursor, over 100,000 characters",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "robust/gsub-context-doubles-each-time.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

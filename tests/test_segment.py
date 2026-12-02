@@ -91,5 +91,41 @@ class JudgeTests(unittest.TestCase):
         self.assertIn("unsupported", JUDGE.judge(self.CASE, {"status": "unsupported", "detail": "d"}, {}))
 
 
+class NextTests(unittest.TestCase):
+    def test_a_walk_over_a_line_asks_every_break_and_expects_the_next_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            (base / "WordBreakTest.txt").write_bytes(FILE.encode("utf-8"))
+            meta = {"suite": "segment", "prefix": "unicode-next", "origin": "unicode", "kind": "word", "after": "boundaries",
+                    "files": "WordBreakTest.txt", "refs": ["r"]}
+            cs = break_test.read(meta, base)
+        # ÄB has breaks 0, 2, 3 (code point positions).
+        self.assertEqual(cs[0].id, "unicode-next:WordBreakTest.txt#3")
+        self.assertEqual([v["after"] for v in cs[0].variants], [0, 2, 3])
+        self.assertEqual(cs[0].expect, {"next": {"0": 2, "2": 3, "3": 3}})
+
+    def test_the_judge_compares_the_next_break_for_the_index_asked(self):
+        c = Case(id="x", suite="segment", origin="own", op="segment", variants=[{"kind": "word", "after": 0}],
+                 expect={"next": {"0": 2, "2": 3}}, text="abc")
+        ok = {"status": "ok", "next": 2}
+        self.assertIsNone(JUDGE.judge(c, ok, {"kind": "word", "after": 0}))
+        self.assertIn("expected 2, got 3", JUDGE.judge(c, {"status": "ok", "next": 3}, {"kind": "word", "after": 0}))
+        self.assertTrue(JUDGE.judge(c, {"status": "ok", "next": None}, {"kind": "word", "after": 0}))
+        self.assertTrue(JUDGE.judge(c, {"status": "ok", "breaks": [2]}, {"kind": "word", "after": 0}))
+
+    def test_the_vendored_word_and_sentence_files_load_as_walks(self):
+        cs = [c for c in cases.load_suite("segment") if c.id.startswith("unicode-next:")]
+        self.assertEqual(len(cs), 1944 + 512)
+        for c in cs:
+            self.assertEqual(max(c.expect["next"].values()), len(c.text))
+
+    def test_own_mandatory_cases_agree_with_the_rules(self):
+        for c in cases.load_suite("segment"):
+            if c.id.startswith("own:segment/line/mandatory/"):
+                hard = [i + 1 for i, ch in enumerate(c.text) if ch in "\n\x0b\x0c\x85\u2028\u2029"
+                        or (ch == "\r" and c.text[i + 1:i + 2] != "\n")]
+                self.assertEqual(c.expect["mandatory"], hard, c.id)
+
+
 if __name__ == "__main__":
     unittest.main()

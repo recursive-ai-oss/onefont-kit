@@ -120,10 +120,19 @@ An empty text gives an empty `glyphs` array.
 
 ### Errors
 
-`error` with a category is an answer only when a case expects it; no shaping case does today. A library that
-does not read variations answers `unsupported-variations` ([variations.md](variations.md#unsupported)); the
-case then fails, and the library's deviations record it. A library
-that cannot read the font answers `error`, which fails the case.
+`error` with a category is an answer only when a case expects it, and only `robust` cases (below) do. The
+categories:
+
+| Category | Meaning |
+|---|---|
+| `invalid-font` | the bytes are not a font the specification allows, or a table the shaper needs cannot be read |
+| `limit` | the run or the work it asks for is over a limit of the library (a run longer than its maximum length, a budget spent) |
+| `unsupported-format` | a valid font in a form the library does not read |
+| `unsupported-variations` | the request has `variations`, the font has an `fvar` table, and the library does not read variations ([variations.md](variations.md#unsupported)) |
+
+A library that does not read variations answers `unsupported-variations`; a case that expects glyphs then fails,
+and the library's deviations record it. A library that cannot read a font a case expects glyphs from answers
+`error`, which fails the case.
 
 ## Comparison
 
@@ -132,6 +141,21 @@ with `origins`),
 exactly. A failure reports the first differing glyph and prints both runs in `hb-shape`'s glyph-string form
 (`[gid=cluster@dx,dy+ax|...]`, offsets only when not both zero, a y advance only when not zero). With `runs`
 the number of runs, each run's `script` and each run's glyphs are compared.
+
+### Robust mode
+
+A case with `"expect": {"robust": true}` carries no glyphs. The font or the run is hostile or beyond any sensible
+size: a lookup that applies itself, lookups that multiply the glyph count, a chain of extension subtables a
+thousand deep, a coverage table of tens of thousands of glyphs, marks attached in a cycle, a table cut short or
+damaged byte by byte, a variable font whose `fvar`, `avar`, `gvar`, `HVAR` or `MVAR` lies about its counts, a run
+of 100,000 characters. An answer passes when it is `ok` (with well-formed glyphs, whatever they are) or an `error`
+in the categories above. A `crash`, an `unsupported`, an error of another category, an answer that is not
+well-formed, or no answer within the adapter's time limit fails. This is a named, narrower comparison: it checks
+that a library survives, not what it answers, and it does not judge where a library draws its limits. The time limit
+is the judge of hangs, so a case is built to finish at once in a library that bounds its work.
+
+The robust cases are `suites/shape/robust/`, ids `own:shape/robust/<name>`; the same fonts and the damaged variable
+fonts also feed `parse` and `fallback` robust cases ([ops-parse.md](ops-parse.md), [ops-fallback.md](ops-fallback.md)).
 
 ## Cases
 
@@ -158,5 +182,8 @@ versions, and for an input taken from a library's own tests the revision it came
 | `myanmar` | `NotoSansMyanmar-Subset-Regular.ttf` | medials, pre-base vowel e, kinzi after the base, stacked consonants, joiners, broken clusters |
 | `thai`, `lao` | `NotoSansThai-Subset-Regular.ttf`, `NotoSansLao-Subset-Regular.ttf` | sara am, tone mark and vowel stacking, pre-base vowels, descender forms, broken clusters |
 | `tibetan` | `NotoSerifTibetan-Subset-Regular.ttf` | subjoined letters and stacks, vowel signs and their order, precomposed vowels, tsheg |
+| `syriac`, `nko` | `NotoSansSyriac-Subset-Regular.ttf`, `NotoSansNKo-Subset-Regular.ttf` | right-to-left joining scripts: isolated, initial, medial and final forms, the Alaph forms (`fin2`, `fin3`, `med2`) by preceding letter, vowel and diacritic marks, ZWJ and ZWNJ, tatweel, the abbreviation mark and its `stch` stretch, digits, punctuation, switching features off |
+| `taitham`, `batak`, `cham`, `kharoshthi`, `sundanese`, `chakma`, `tirhuta`, `grantha` | the script's `NotoSans<Script>-Subset-Regular.ttf` | further Universal Shaping Engine scripts (Kharoshthi runs right to left): consonants, vowel signs, medials, final consonants, virama conjuncts and stacks, ZWJ and ZWNJ, reph, signs, broken clusters (a dotted circle), digits, switching features off |
+| `hangul` | `NotoSansCJKkr-Subset-Hangul.otf` (CFF) | precomposed syllables; conjoining jamo that compose to a syllable (`ljmo`, `vjmo`, `tjmo` and the composition step), jamo that do not compose, fillers, archaic and extended jamo, compatibility jamo, joiners; the full hiragana and katakana rows, voiced marks, width and locale features |
 
 Neither variable font carries a `FeatureVariations` table, so no case covers the lookups it selects; the contract ([variations.md](variations.md)) names it for fonts that do.

@@ -1,0 +1,42 @@
+{
+ "id": "harfbuzz:shape/chakma/broken-vowel-first-prebase",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "broken"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansChakma-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cakm",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 5, "cluster": 0, "ax": 599, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 101, "cluster": 0, "ax": 0, "ay": 0, "dx": 193, "dy": -31},
+   {"gid": 66, "cluster": 0, "ax": 0, "ay": 0, "dx": 204, "dy": -74},
+   {"gid": 33, "cluster": 1, "ax": 988, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

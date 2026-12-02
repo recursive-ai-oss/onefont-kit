@@ -1,0 +1,124 @@
+{
+ "id": "own:parse/notosanschakma-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansChakma-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "343bb0d968542b5f8df6c2ca874efe3f86019964c1cd23247dd8717ebab1ba15",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansChakma-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 5, 21, 32, 39, 42, 46, 53, 61, 62, 65, 69, 83, 101, 104, 110, 117, 125, 146, 167, 187, 208, 229]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "5": {
+    "advance": 599,
+    "lsb": 80
+   },
+   "21": {
+    "advance": 0,
+    "lsb": -468
+   },
+   "32": {
+    "advance": 677,
+    "lsb": 60
+   },
+   "39": {
+    "advance": 799,
+    "lsb": 64
+   },
+   "42": {
+    "advance": 756,
+    "lsb": 70
+   },
+   "46": {
+    "advance": 775,
+    "lsb": 60
+   },
+   "53": {
+    "advance": 703,
+    "lsb": 60
+   },
+   "61": {
+    "advance": 1030,
+    "lsb": 60
+   },
+   "62": {
+    "advance": 638,
+    "lsb": 60
+   },
+   "65": {
+    "advance": 689,
+    "lsb": 60
+   },
+   "69": {
+    "advance": 0,
+    "lsb": -316
+   },
+   "83": {
+    "advance": 0,
+    "lsb": -567
+   },
+   "101": {
+    "advance": 0,
+    "lsb": -437
+   },
+   "104": {
+    "advance": 0,
+    "lsb": -383
+   },
+   "110": {
+    "advance": 704,
+    "lsb": 60
+   },
+   "117": {
+    "advance": 687,
+    "lsb": 50
+   },
+   "125": {
+    "advance": 0,
+    "lsb": -121
+   },
+   "146": {
+    "advance": 0,
+    "lsb": -418
+   },
+   "167": {
+    "advance": 1099,
+    "lsb": 60
+   },
+   "187": {
+    "advance": 998,
+    "lsb": 60
+   },
+   "208": {
+    "advance": 0,
+    "lsb": -704
+   },
+   "229": {
+    "advance": 876,
+    "lsb": 92
+   }
+  }
+ }
+}

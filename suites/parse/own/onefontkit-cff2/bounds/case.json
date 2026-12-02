@@ -1,0 +1,53 @@
+{
+ "id": "own:parse/onefontkit-cff2/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/cff"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2.otf",
+  "face": 0,
+  "font_sha256": "b33a84a3c43b948a76eb9732464e7b6fdba5d039134d9c51e9cfaec7f8afcb10",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 1, 2, 3, 4, 5]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [50, 0, 450, 700],
+    "control": [50, 0, 450, 700]
+   },
+   "1": {
+    "tight": [0, 0, 300, 700],
+    "control": [0, 0, 300, 700]
+   },
+   "2": {
+    "tight": [0, 0, 300, 700],
+    "control": [0, 0, 300, 700]
+   },
+   "3": {
+    "tight": [0, 0, 340, 700],
+    "control": [0, 0, 340, 700]
+   },
+   "4": {
+    "tight": [50, 0, 250, 500],
+    "control": [50, 0, 250, 500]
+   },
+   "5": {
+    "tight": [0, 0, 280, 600],
+    "control": [0, 0, 280, 600]
+   }
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "font": {
+  "path": "synthetic/OneFontKit-Glyf-NoHVAR.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "witness": "instancer",
+ "tags": [
+  "variations"
+ ],
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2#featurevariations-table",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar"
+ ],
+ "cases": [
+  {
+   "name": "default",
+   "text": "ABTVAV\u00c1I",
+   "note": "the default instance: no FeatureVariations record matches, kerning at the default"
+  },
+  {
+   "name": "rvrn-wght-650",
+   "text": "AB",
+   "note": "wght 650 is exactly 0.5, inside the record: GSUB rvrn swaps A for A.alt",
+   "variations": {
+    "wght": 650
+   }
+  },
+  {
+   "name": "kern-device-wght-100",
+   "text": "AVTAV",
+   "note": "GPOS pair values carry variation indices: kerning at the weight minimum",
+   "variations": {
+    "wght": 100
+   }
+  },
+  {
+   "name": "kern-featurevariations-narrow",
+   "text": "AVTAV",
+   "note": "GPOS FeatureVariations at wdth 80 replace the kern feature's lookup",
+   "variations": {
+    "wdth": 80
+   }
+  },
+  {
+   "name": "mark-anchors-wght-900",
+   "text": "B\u0301I\u0301",
+   "note": "anchor device deltas at the weight maximum",
+   "variations": {
+    "wght": 900
+   }
+  },
+  {
+   "name": "advances-wght-900-wdth-125",
+   "text": "ABITV",
+   "note": "advances of every glyph at the far corner of the design space",
+   "variations": {
+    "wght": 900,
+    "wdth": 125
+   }
+  },
+  {
+   "name": "advances-wght-250-wdth-80",
+   "text": "ABITV",
+   "note": "advances at a light narrow instance",
+   "variations": {
+    "wght": 250,
+    "wdth": 80
+   }
+  },
+  {
+   "name": "advances-wght-525",
+   "text": "ABITV",
+   "note": "between the default and the intermediate master",
+   "variations": {
+    "wght": 525
+   }
+  },
+  {
+   "name": "advances-wdth-90",
+   "text": "ABITV",
+   "note": "a width between the default and the minimum",
+   "variations": {
+    "wdth": 90
+   }
+  }
+ ]
+}

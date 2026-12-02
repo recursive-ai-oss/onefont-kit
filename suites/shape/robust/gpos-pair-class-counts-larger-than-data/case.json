@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/gpos-pair-class-counts-larger-than-data",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gpos-pair-class-counts-larger-than-data.ttf",
+  "face": 0,
+  "font_sha256": "7e613e463307318085011ea4a0743a71df922f1e90448d90e7b0f6fc5d6b1b38",
+  "note": "a pair-position class matrix that declares 65535 by 65535 classes and holds four values",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGH",
+  "fonts": [
+   {
+    "path": "robust/gpos-pair-class-counts-larger-than-data.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

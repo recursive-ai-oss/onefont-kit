@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/derived-names-mac-fills-gaps/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/names-mac-fills-gaps.ttf",
+  "face": 0,
+  "font_sha256": "aa40ea7fce8b007fa0e951a32f7f38ad7cc1b72d15404cc09d1fe479e2660706",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "recipe": "NotoSans-Subset-Regular.ttf with one change (tools/record/identity.py): the Windows record where there is one, the Macintosh record for the IDs it lacks"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/names-mac-fills-gaps.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["name", "head"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "name": true,
+   "head": true
+  }
+ }
+}

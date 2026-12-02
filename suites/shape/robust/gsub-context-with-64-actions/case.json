@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/gsub-context-with-64-actions",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gsub-context-with-64-actions.ttf",
+  "face": 0,
+  "font_sha256": "cf8fe1949a8bfdb245485580e9b7dc44c5306c756713aa7983e2208ae277d24a",
+  "note": "one context rule with 64 lookup records that each apply a glyph-doubling lookup at the same position",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "fonts": [
+   {
+    "path": "robust/gsub-context-with-64-actions.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

@@ -74,6 +74,15 @@ units of the run's font. A character no font covers is shaped as the first font'
 
 Cases keep each run to one script (and characters without one), so the script rule is not what they test.
 
+## Errors and robust mode
+
+A library that cannot read one of the fonts answers `error` with `invalid-font`, and one that refuses a chain
+longer than it holds answers `error` with `limit` (the other categories of [ops-shape.md](ops-shape.md#errors) are
+possible too). Only a `robust` case may expect that: `"expect": {"robust": true}` passes with an `ok` answer that
+tiles the text as described below, or with an `error` in those categories, and fails with a crash or a hang.
+`suites/fallback/robust/` has chains whose first or last font is damaged, chains led by a hostile layout font, and
+chains of 32 to 1000 copies of one font.
+
 ## Comparison
 
 All of it: every triple, in order, and with `args.shape` every glyph of every run (the six fields, exactly, as

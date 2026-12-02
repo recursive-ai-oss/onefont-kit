@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/synthetic-glyf/rvrn-wdth-87",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2#featurevariations-table",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar"
+ ],
+ "tags": [
+  "variations"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "witness": "fontTools 4.69.1 instancer",
+  "note": "wdth 87 is below -0.5: rvrn swaps B for B.alt"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "synthetic/OneFontKit-Glyf.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wdth": 87
+   }
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 8, "cluster": 0, "ax": 487, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2, "cluster": 1, "ax": 557, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "id": "own:parse/onefontkit-glyf/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Glyf.ttf",
+  "face": 0,
+  "font_sha256": "0f99bafd418f9e50454e239485d3f0cb10beb3e716adfb62521d5e2f2b9f0682",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Glyf.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 500,
+    "lsb": 50
+   },
+   "1": {
+    "advance": 300,
+    "lsb": 0
+   },
+   "2": {
+    "advance": 640,
+    "lsb": 20
+   },
+   "3": {
+    "advance": 320,
+    "lsb": 60
+   },
+   "4": {
+    "advance": 600,
+    "lsb": 70
+   },
+   "5": {
+    "advance": 560,
+    "lsb": 20
+   },
+   "6": {
+    "advance": 620,
+    "lsb": 10
+   },
+   "7": {
+    "advance": 660,
+    "lsb": 30
+   },
+   "8": {
+    "advance": 560,
+    "lsb": 70
+   },
+   "9": {
+    "advance": 580,
+    "lsb": 20
+   },
+   "10": {
+    "advance": 300,
+    "lsb": 60
+   },
+   "11": {
+    "advance": 0,
+    "lsb": -240
+   },
+   "12": {
+    "advance": 640,
+    "lsb": 20
+   }
+  }
+ }
+}

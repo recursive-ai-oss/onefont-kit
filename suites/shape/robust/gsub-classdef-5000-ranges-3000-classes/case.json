@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/gsub-classdef-5000-ranges-3000-classes",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gsub-classdef-5000-ranges-3000-classes.ttf",
+  "face": 0,
+  "font_sha256": "9a668aaf870b2582a6a819ee2463cda2117f2589ba7f185ccaf087786eb351a0",
+  "note": "a chained-class lookup with 3000 class slots and a class definition of 5000 ranges",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGH",
+  "fonts": [
+   {
+    "path": "robust/gsub-classdef-5000-ranges-3000-classes.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "own:shape/robust/variable-gvar-every-glyph-reserved-tuple-bits-wght-700",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-gvar-every-glyph-reserved-tuple-bits.ttf",
+  "face": 0,
+  "font_sha256": "5d2316b7fbb5d7bc5499f5cb0e48122a333dad7f08cd0190caa056a40a3aabf1",
+  "note": "every glyph's tuple count has the reserved bits set, at wght 700",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "robust/variable-gvar-every-glyph-reserved-tuple-bits.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 700
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/grantha/feature-off-rphf",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "feature"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansGrantha-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Gran",
+   "language": null,
+   "features": [
+    "-rphf"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 16, "cluster": 0, "ax": 1830, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 423, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 151, "cluster": 0, "ax": 0, "ay": 0, "dx": -746, "dy": -60},
+   {"gid": 66, "cluster": 0, "ax": 0, "ay": 0, "dx": -685, "dy": 0}
+  ]
+ }
+}
