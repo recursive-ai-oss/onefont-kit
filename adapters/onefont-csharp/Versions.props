@@ -2,6 +2,6 @@
   <PropertyGroup>
     <!-- The one place the library version is named. The package is pinned to this exact
          version; packages.lock.json records the resolved graph and the restore is locked. -->
-    <OneFontVersion>1.5.0</OneFontVersion>
+    <OneFontVersion>1.5.1</OneFontVersion>
   </PropertyGroup>
 </Project>

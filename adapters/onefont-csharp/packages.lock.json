@@ -4,9 +4,9 @@
     "net10.0": {
       "RecursiveAI.OneFont": {
         "type": "Direct",
-        "requested": "[1.5.0, 1.5.0]",
-        "resolved": "1.5.0",
-        "contentHash": "2uYQSqEPGyf2RmTPJcK2wmIHVK6yjI9dwPkx0gdR4A2p6jGBdqfpTMlwh31Xrv+VCvyYSJ+E5j5VULp0KDAbfw=="
+        "requested": "[1.5.1, 1.5.1]",
+        "resolved": "1.5.1",
+        "contentHash": "LluZ+JUQBVbpcWX7Jw+RhM6YqC4/2uOU+G4JmdG7t0OCgEgXnGsJnQYOzG8JkKTC/A1GjOib68PNqd5Zg2ybpQ=="
       }
     }
   }
