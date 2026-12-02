@@ -36,7 +36,7 @@ func direction(s string) onefont.Direction {
 }
 
 // shapeFont opens the request's one font, at the requested variation instance.
-func shapeFont(req *request, variations map[string]float64) (onefont.ShapeFont, error) {
+func shapeFont(req *request, variations map[string]float64) (onefont.Font, error) {
 	if len(req.Fonts) != 1 {
 		return nil, unsupported("shape takes exactly one font")
 	}
@@ -48,7 +48,7 @@ func shapeFont(req *request, variations map[string]float64) (onefont.ShapeFont, 
 	if len(variations) > 0 && face.IsVariable() {
 		var vars []onefont.Variation
 		for tag, v := range variations {
-			vars = append(vars, onefont.Variation{Tag: onefont.MakeTag(tag), Value: v})
+			vars = append(vars, onefont.Variation{Tag: onefont.MakeTag(tag), Value: float32(v)})
 		}
 		inst, err := face.Instance(vars...)
 		if err != nil {

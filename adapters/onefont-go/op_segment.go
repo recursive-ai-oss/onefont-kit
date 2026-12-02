@@ -15,96 +15,64 @@ func opSegment(req *request) ([]byte, error) {
 		return nil, err
 	}
 	cps := req.codePoints()
+	if hasSurrogate(cps) {
+		return nil, unsupported("surrogate code points are not valid UTF-8")
+	}
 	var s onefont.Segmenter
 
-	// Without surrogate code points the case goes through the string form
-	// and its byte offsets, as a caller's would; with them, the rune form.
-	surrogates := hasSurrogate(cps)
-	var runeText []rune
-	var text string
-	var toCP func(int) int
-	var byteOff []int
-	if surrogates {
-		runeText = make([]rune, len(cps))
-		for i, c := range cps {
-			runeText[i] = rune(c)
+	// The library walks the string in bytes and lists the boundaries after 0; the case's
+	// positions are code points and its lists start at 0.
+	b, byteOff := utf8Text(cps)
+	text := string(b)
+	m := byteToCodePoint(byteOff)
+	toCP := func(p int) int { return m[p] }
+	withStart := func(raw []int) []int {
+		out := make([]int, 0, len(raw)+1)
+		if len(cps) > 0 {
+			out = append(out, 0)
 		}
-		toCP = func(p int) int { return p }
-	} else {
-		var b []byte
-		b, byteOff = utf8Text(cps)
-		text = string(b)
-		m := byteToCodePoint(byteOff)
-		toCP = func(p int) int { return m[p] }
-	}
-
-	if args.After != nil {
-		if args.Kind != "word" && args.Kind != "sentence" {
-			return nil, unsupported("after for kind " + args.Kind)
+		for _, p := range raw {
+			out = append(out, toCP(p))
 		}
-		n := len(cps)
-		after := *args.After
-		var next int
-		switch {
-		case after >= n:
-			next = n
-		case surrogates && args.Kind == "word":
-			next = s.NextWordBreakRunes(runeText, after)
-		case surrogates:
-			next = s.NextSentenceBreakRunes(runeText, after)
-		default:
-			// The library walks in bytes; the case's positions are code points.
-			var b int
-			if args.Kind == "word" {
-				b = s.NextWordBreak(text, byteOff[after])
-			} else {
-				b = s.NextSentenceBreak(text, byteOff[after])
-			}
-			next = toCP(b)
-		}
-		var w jw
-		w.key("next")
-		w.int(next)
-		return w.b, nil
+		return out
 	}
 
 	var breaks []int
 	var mandatory []int
 	switch args.Kind {
 	case "line":
-		var lb []onefont.LineBreak
-		if surrogates {
-			lb = s.AppendLineBreaksRunes(nil, runeText)
-		} else {
-			lb = s.AppendLineBreaks(nil, text)
-		}
-		for _, b := range lb {
+		for _, b := range s.AppendLineBreaks(nil, text) {
 			breaks = append(breaks, toCP(b.Pos))
 			if b.Mandatory {
 				mandatory = append(mandatory, toCP(b.Pos))
 			}
 		}
-	case "grapheme", "word", "sentence":
-		var raw []int
-		switch {
-		case surrogates && args.Kind == "grapheme":
-			raw = s.AppendGraphemeBreaksRunes(nil, runeText)
-		case surrogates && args.Kind == "word":
-			raw = s.AppendWordBreaksRunes(nil, runeText)
-		case surrogates:
-			raw = s.AppendSentenceBreaksRunes(nil, runeText)
-		case args.Kind == "grapheme":
-			raw = s.AppendGraphemeBreaks(nil, text)
-		case args.Kind == "word":
-			raw = s.AppendWordBreaks(nil, text)
-		default:
-			raw = s.AppendSentenceBreaks(nil, text)
-		}
-		for _, p := range raw {
-			breaks = append(breaks, toCP(p))
-		}
+	case "grapheme":
+		breaks = withStart(s.AppendGraphemeBreaks(nil, text))
+	case "word":
+		breaks = withStart(s.AppendWordBreaks(nil, text))
+	case "sentence":
+		breaks = withStart(s.AppendSentenceBreaks(nil, text))
 	default:
 		return nil, unsupported("kind " + args.Kind)
+	}
+
+	if args.After != nil {
+		if args.Kind != "word" && args.Kind != "sentence" {
+			return nil, unsupported("after for kind " + args.Kind)
+		}
+		// The first break after the position, from the list; the end of the text when none.
+		next := len(cps)
+		for _, p := range breaks {
+			if p > *args.After {
+				next = p
+				break
+			}
+		}
+		var w jw
+		w.key("next")
+		w.int(next)
+		return w.b, nil
 	}
 
 	var w jw

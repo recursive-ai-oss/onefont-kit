@@ -10,6 +10,8 @@ import (
 	"fmt"
 	"os"
 	"runtime/debug"
+
+	"recursiveai.org/go/onefont"
 )
 
 // libraryRevision is set by build.sh to the revision of the checkout the adapter was built against.
@@ -111,6 +113,11 @@ func answer(req *request) (resp []byte) {
 		w.str(oe.category)
 		w.raw(`,"message":`)
 		w.str(oe.message)
+		w.raw("}")
+	case errors.Is(err, onefont.ErrLimit):
+		// A refusal at one of the library's documented limits, whichever operation hit it.
+		w.raw(`,"status":"error","error":{"category":"limit","message":`)
+		w.str(err.Error())
 		w.raw("}")
 	default:
 		w.raw(`,"status":"crash","detail":`)
