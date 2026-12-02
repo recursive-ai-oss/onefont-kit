@@ -1,0 +1,6 @@
+# Case inputs, expectations and vendored data are compared byte for byte: git must never
+# convert line endings or touch BOMs, so nothing is treated as text.
+* -text
+*.ttf binary
+*.otf binary
+*.ttc binary

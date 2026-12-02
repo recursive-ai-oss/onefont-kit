@@ -1,0 +1,17 @@
+# Suites
+
+Cases for font and text libraries, one directory per suite. See `docs/case-format.md` for the layout.
+
+| Suite | Operation | Contents |
+|---|---|---|
+| `bidi` | `bidi` | the Unicode 17.0.0 `BidiTest.txt` and `BidiCharacterTest.txt` (`unicode/`, vendored) |
+
+## Licences
+
+- Vendored Unicode files (`*/unicode/`) are unchanged copies under the Unicode License v3
+  (`LICENSE-UNICODE` at the top of the repository), each directory holding a `SOURCE.md` with the URL,
+  release and SHA-256 of every file.
+- Our own cases (everything under a directory named `own/`) are dedicated to the public domain under
+  CC0 1.0: <https://creativecommons.org/publicdomain/zero/1.0/>.
+- Fonts are excluded from that and keep their own licences, stated in `fonts/README.md`.
+- The kit's code is `MIT OR Apache-2.0`.

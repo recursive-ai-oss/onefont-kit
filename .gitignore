@@ -1,0 +1,31 @@
+# Allowlist: everything at the top level is ignored unless listed below, so a
+# new file stays out of the repository until it is deliberately added here.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/SOURCE.md
+!/LICENSE-MIT
+!/LICENSE-APACHE
+!/LICENSE-UNICODE
+!/bin
+!/docs
+!/fonts
+!/suites
+!/tools
+!/tests
+!/adapters
+
+# Never commit these anywhere in the tree.
+out/
+__pycache__/
+*.pyc
+bin/Debug/
+bin/Release/
+obj/
+.venv/
+core
+core.[0-9]*
+*.swp
+*~
+.DS_Store

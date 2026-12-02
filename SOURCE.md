@@ -1,0 +1,20 @@
+# Sources of vendored data
+
+Everything the kit vendors is unchanged upstream data. Each directory that holds some has a `SOURCE.md`
+beside it with the URL, the release and the SHA-256 of every file; a kit self-test checks the hashes.
+
+- `suites/bidi/unicode/`: the Unicode Character Database 17.0.0 test files for the Unicode Bidirectional
+  Algorithm (`BidiTest.txt`, `BidiCharacterTest.txt`).
+- `fonts/`: the shared font corpus, with its own `SOURCE.md` and licence texts (see `docs/case-format.md`).
+
+## Unicode data files
+
+Files from the Unicode Character Database (every `.txt` under `suites/*/unicode/`) are
+© Unicode, Inc. and are distributed under the Unicode License v3, whose text is in `LICENSE-UNICODE`
+(<https://www.unicode.org/license.txt>). The files carry that notice in their own headers and are
+not modified; the kit reads them as they are.
+
+## Not covered
+
+The kit's code is `MIT OR Apache-2.0` (`LICENSE-MIT`, `LICENSE-APACHE`) and its own cases are CC0
+(`suites/README.md`). Fonts keep their own licences (`fonts/README.md`).
