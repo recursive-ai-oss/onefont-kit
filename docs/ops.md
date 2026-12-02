@@ -2,14 +2,14 @@
 
 An operation is a verb the kit asks a library to perform, with a canonical answer the kit can compare.
 One page per operation defines its `args`, its canonical answer and how the judge compares. The five
-operations below are the family's contract; `bidi` is written in full, the others are sketches that their
+operations below are the family's contract; `bidi` and `shape` are written in full, the others are sketches that their
 own pages replace as each suite lands.
 
 | Operation | Page | Suite |
 |---|---|---|
 | `bidi` | [ops-bidi.md](ops-bidi.md) | `bidi` |
 | `parse` | sketch below | `parse` |
-| `shape` | sketch below | `shape` |
+| `shape` | [ops-shape.md](ops-shape.md) | `shape` |
 | `segment` | sketch below | `segment` |
 | `fallback` | sketch below | `fallback` |
 
@@ -40,16 +40,6 @@ the case lists (`args`); and, for the glyph ids the case lists, advances and out
 (`M`, `L`, `Q`, `C`, `Z`) in font units. Expectations come from the OpenType specification applied to the
 bytes and from a reference shaper's black-box answers (nominal glyph, advances, extents, outlines). The
 whole summary is compared.
-
-### `shape`
-
-Input: one font and a text, with `args` `direction` (`ltr`, `rtl`), `script` (ISO 15924), `language` (BCP 47)
-and `features` (a list of feature settings in the reference shaper's `hb-shape` syntax such as `-liga`,
-`smcp`, `ss01=2`). Answer: the glyph run in the form `hb-shape --no-glyph-names` prints: for each glyph, in the
-shaper's output order, its glyph id, cluster, x advance, and x and y offsets, in font units at the font's
-units per em with no scaling (a y advance only for vertical text), with clusters as code point indices
-at the reference's default cluster level. Expectations are recorded from a pinned reference version.
-Every glyph and every field is compared.
 
 ### `segment`
 

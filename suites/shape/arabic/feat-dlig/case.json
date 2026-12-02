@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/arabic/feat-dlig",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "feature"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": [
+    "dlig"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 836, "cluster": 6, "ax": 1346, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 71, "cluster": 5, "ax": 269, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 4, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 61, "cluster": 0, "ax": 1284, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

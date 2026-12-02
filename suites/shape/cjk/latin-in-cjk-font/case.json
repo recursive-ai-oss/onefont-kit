@@ -1,0 +1,64 @@
+{
+ "id": "harfbuzz:shape/cjk/latin-in-cjk-font",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/cff",
+  "https://learn.microsoft.com/typography/opentype/spec/languagetags",
+  "https://www.unicode.org/reports/tr24/"
+ ],
+ "tags": [
+  "latin"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 41, "cluster": 0, "ax": 728, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 70, "cluster": 1, "ax": 554, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 77, "cluster": 2, "ax": 284, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 77, "cluster": 3, "ax": 284, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 80, "cluster": 4, "ax": 595, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 13, "cluster": 5, "ax": 278, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 6, "ax": 224, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 56, "cluster": 7, "ax": 878, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 80, "cluster": 8, "ax": 606, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 83, "cluster": 9, "ax": 388, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 77, "cluster": 10, "ax": 284, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 69, "cluster": 11, "ax": 620, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2, "cluster": 12, "ax": 323, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 13, "ax": 224, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 556, "cluster": 14, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 16, "ax": 224, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 34, "cluster": 17, "ax": 593, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 55, "cluster": 18, "ax": 560, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 34, "cluster": 19, "ax": 547, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 53, "cluster": 20, "ax": 554, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 34, "cluster": 21, "ax": 608, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 51, "cluster": 22, "ax": 635, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/cjk/cyrillic-in-cjk-font",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/cff",
+  "https://learn.microsoft.com/typography/opentype/spec/languagetags",
+  "https://www.unicode.org/reports/tr24/"
+ ],
+ "tags": [
+  "cyrillic"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cyrl",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 286, "cluster": 0, "ax": 618, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 287, "cluster": 1, "ax": 620, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 279, "cluster": 2, "ax": 631, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 273, "cluster": 3, "ax": 567, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 276, "cluster": 4, "ax": 543, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 289, "cluster": 5, "ax": 514, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

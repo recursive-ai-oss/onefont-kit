@@ -1,0 +1,52 @@
+{
+ "id": "harfbuzz:shape/mixed/arabic-lam-alef-rtl",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://www.unicode.org/reports/tr9/"
+ ],
+ "tags": [
+  "joining",
+  "lam-alef"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1748, "cluster": 11, "ax": 562, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1577, "cluster": 10, "ax": 508, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2271, "cluster": 9, "ax": 373, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1659, "cluster": 8, "ax": 300, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1186, "cluster": 7, "ax": 503, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1179, "cluster": 6, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1747, "cluster": 5, "ax": 484, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1686, "cluster": 3, "ax": 599, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1985, "cluster": 2, "ax": 850, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1658, "cluster": 1, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1209, "cluster": 0, "ax": 238, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

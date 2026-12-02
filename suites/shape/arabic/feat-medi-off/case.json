@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/arabic/feat-medi-off",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "feature",
+  "feature-off"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": [
+    "-medi"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 70, "cluster": 2, "ax": 1093, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 69, "cluster": 1, "ax": 993, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 71, "cluster": 0, "ax": 269, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

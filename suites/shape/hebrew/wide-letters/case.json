@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/hebrew/wide-letters",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/script-development/hebrew"
+ ],
+ "tags": [
+  "presentation-forms"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "note": "U+FB21.. are not in the font"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Hebr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 129, "cluster": 6, "ax": 679, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 103, "cluster": 5, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 128, "cluster": 4, "ax": 799, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 103, "cluster": 3, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 127, "cluster": 2, "ax": 674, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 103, "cluster": 1, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 126, "cluster": 0, "ax": 761, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "harfbuzz:shape/latin/greek-final-sigma",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/kern",
+  "https://harfbuzz.github.io/harfbuzz/en/shaping-and-shape-plans.html"
+ ],
+ "tags": [
+  "greek"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Grek",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 390, "cluster": 0, "ax": 617, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 386, "cluster": 1, "ax": 605, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 393, "cluster": 2, "ax": 725, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 399, "cluster": 3, "ax": 605, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 389, "cluster": 4, "ax": 484, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 5, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 358, "cluster": 6, "ax": 570, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 364, "cluster": 7, "ax": 782, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 361, "cluster": 8, "ax": 804, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 355, "cluster": 9, "ax": 771, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 358, "cluster": 10, "ax": 570, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

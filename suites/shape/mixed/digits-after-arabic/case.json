@@ -1,0 +1,51 @@
+{
+ "id": "harfbuzz:shape/mixed/digits-after-arabic",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://www.unicode.org/reports/tr9/"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/OneFont.Tests/CodePointApiTests.cs",
+  "note": "digits after Arabic text are shaped with the Arabic script"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 2215, "cluster": 9, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2232, "cluster": 8, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1853, "cluster": 7, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1179, "cluster": 6, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1747, "cluster": 5, "ax": 484, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1686, "cluster": 3, "ax": 599, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1985, "cluster": 2, "ax": 850, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1658, "cluster": 1, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1209, "cluster": 0, "ax": 238, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "harfbuzz:shape/arabic/marks-muhammad",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "marks"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 141, "cluster": 13, "ax": 532, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 865, "cluster": 10, "ax": 0, "ay": 0, "dx": 128, "dy": -96},
+   {"gid": 572, "cluster": 10, "ax": 578, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 198, "cluster": 8, "ax": 0, "ay": 0, "dx": -6, "dy": -106},
+   {"gid": 297, "cluster": 8, "ax": 637, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 154, "cluster": 6, "ax": 0, "ay": 0, "dx": 130, "dy": -100},
+   {"gid": 571, "cluster": 6, "ax": 525, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 5, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 141, "cluster": 4, "ax": 532, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 859, "cluster": 2, "ax": 0, "ay": 0, "dx": 128, "dy": -96},
+   {"gid": 572, "cluster": 2, "ax": 578, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 297, "cluster": 1, "ax": 637, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 571, "cluster": 0, "ax": 525, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

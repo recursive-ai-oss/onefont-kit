@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/cjk/cff-missing-glyph",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/cff",
+  "https://learn.microsoft.com/typography/opentype/spec/languagetags",
+  "https://www.unicode.org/reports/tr24/"
+ ],
+ "tags": [
+  "cff"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "note": "U+4E5D is not in the font"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Hani",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 550, "cluster": 0, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 1, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 551, "cluster": 2, "ax": 1000, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

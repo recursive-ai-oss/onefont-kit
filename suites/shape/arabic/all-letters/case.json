@@ -1,0 +1,82 @@
+{
+ "id": "harfbuzz:shape/arabic/all-letters",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "joining"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1091, "cluster": 41, "ax": 736, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 42, "cluster": 40, "ax": 269, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1079, "cluster": 39, "ax": 472, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 336, "cluster": 38, "ax": 507, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 618, "cluster": 37, "ax": 343, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 572, "cluster": 36, "ax": 578, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 481, "cluster": 35, "ax": 300, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 399, "cluster": 34, "ax": 508, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 709, "cluster": 33, "ax": 495, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 208, "cluster": 32, "ax": 495, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 441, "cluster": 31, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1146, "cluster": 30, "ax": 373, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1154, "cluster": 29, "ax": 373, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1162, "cluster": 28, "ax": 343, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 453, "cluster": 27, "ax": 508, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 457, "cluster": 26, "ax": 508, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 274, "cluster": 25, "ax": 521, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 9, "cluster": 24, "ax": 521, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1198, "cluster": 23, "ax": 710, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 927, "cluster": 22, "ax": 710, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 108, "cluster": 21, "ax": 949, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 765, "cluster": 20, "ax": 949, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 874, "cluster": 19, "ax": 850, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 806, "cluster": 18, "ax": 784, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1202, "cluster": 17, "ax": 367, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 733, "cluster": 16, "ax": 367, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1014, "cluster": 15, "ax": 477, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 141, "cluster": 14, "ax": 532, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 462, "cluster": 13, "ax": 637, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 297, "cluster": 12, "ax": 637, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 378, "cluster": 11, "ax": 637, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1019, "cluster": 10, "ax": 373, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 961, "cluster": 9, "ax": 299, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 964, "cluster": 8, "ax": 486, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 71, "cluster": 7, "ax": 269, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 32, "cluster": 6, "ax": 291, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1100, "cluster": 5, "ax": 269, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 35, "cluster": 4, "ax": 238, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1082, "cluster": 3, "ax": 447, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 33, "cluster": 2, "ax": 235, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 38, "cluster": 1, "ax": 235, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 322, "cluster": 0, "ax": 411, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

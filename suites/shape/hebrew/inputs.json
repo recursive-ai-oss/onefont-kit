@@ -1,0 +1,258 @@
+{
+ "font": {
+  "path": "NotoSansHebrew-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "rtl",
+ "script": "Hebr",
+ "language": null,
+ "features": [],
+ "tags": [
+  "hebrew"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/script-development/hebrew"
+ ],
+ "cases": [
+  {
+   "name": "shalom",
+   "text": "\u05e9\u05dc\u05d5\u05dd",
+   "tags": [
+    "letters"
+   ]
+  },
+  {
+   "name": "ivrit",
+   "text": "\u05e2\u05d1\u05e8\u05d9\u05ea",
+   "tags": [
+    "letters"
+   ]
+  },
+  {
+   "name": "alphabet",
+   "text": "\u05d0\u05d1\u05d2\u05d3\u05d4\u05d5\u05d6\u05d7\u05d8\u05d9\u05da\u05db\u05dc\u05dd\u05de\u05df\u05e0\u05e1\u05e2\u05e3\u05e4\u05e5\u05e6\u05e7\u05e8\u05e9\u05ea",
+   "tags": [
+    "letters"
+   ]
+  },
+  {
+   "name": "final-forms",
+   "text": "\u05db\u05da \u05de\u05dd \u05e0\u05df \u05e4\u05e3 \u05e6\u05e5",
+   "tags": [
+    "letters"
+   ]
+  },
+  {
+   "name": "niqqud-shalom",
+   "text": "\u05e9\u05c1\u05b8\u05dc\u05d5\u05b9\u05dd",
+   "tags": [
+    "marks",
+    "niqqud"
+   ]
+  },
+  {
+   "name": "niqqud-bereshit",
+   "text": "\u05d1\u05b0\u05bc\u05e8\u05b5\u05d0\u05e9\u05c1\u05b4\u05d9\u05ea",
+   "tags": [
+    "marks",
+    "niqqud"
+   ]
+  },
+  {
+   "name": "marks-all-points",
+   "text": "\u05d1\u05b0 \u05d1\u05b1 \u05d1\u05b2 \u05d1\u05b3 \u05d1\u05b4 \u05d1\u05b5 \u05d1\u05b6 \u05d1\u05b7 \u05d1\u05b8 \u05d1\u05b9 \u05d1\u05ba \u05d1\u05bb",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-dagesh-order",
+   "text": "\u05d1\u05bc\u05b0 \u05d1\u05b0\u05bc",
+   "tags": [
+    "marks",
+    "canonical-order"
+   ],
+   "note": "the reference reorders marks by combining class; the two orders give one result"
+  },
+  {
+   "name": "marks-sin-shin-dots",
+   "text": "\u05e9\u05c1 \u05e9\u05c2 \u05e9\u05bc\u05c1 \u05e9\u05c1\u05bc",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-cantillation",
+   "text": "\u05d1\u05b0\u0591 \u05d1\u05bc\u0592 \u05d0\u05b8\u05a3",
+   "tags": [
+    "marks",
+    "cantillation"
+   ]
+  },
+  {
+   "name": "marks-lone",
+   "text": "\u05b8",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-after-space",
+   "text": " \u05b8\u05d1",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-meteg-rafe",
+   "text": "\u05d1\u05bd \u05d1\u05bf \u05d1\u05c0",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-qamats-qatan",
+   "text": "\u05db\u05c7 \u05db\u05b8",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-upper-lower-dot",
+   "text": "\u05d0\u05c4 \u05d0\u05c5",
+   "tags": [
+    "marks"
+   ]
+  },
+  {
+   "name": "marks-off",
+   "text": "\u05e9\u05c1\u05b8 \u05d1\u05b0",
+   "features": [
+    "-mark"
+   ],
+   "tags": [
+    "marks",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "punct-maqaf-geresh",
+   "text": "\u05d1\u05be\u05d1 \u05d1\u05f3 \u05d1\u05f4",
+   "tags": [
+    "punctuation"
+   ]
+  },
+  {
+   "name": "yiddish-ligatures",
+   "text": "\u05f0 \u05f1 \u05f2",
+   "tags": [
+    "letters"
+   ]
+  },
+  {
+   "name": "presentation-forms",
+   "text": "\ufb2a \ufb2b \ufb2c \ufb2d \ufb2e \ufb2f \ufb30 \ufb31 \ufb4b \ufb4c \ufb4d \ufb4e",
+   "tags": [
+    "presentation-forms"
+   ]
+  },
+  {
+   "name": "alef-lamed-ligature",
+   "text": "\ufb4f \u05d0\u05dc",
+   "tags": [
+    "presentation-forms"
+   ]
+  },
+  {
+   "name": "wide-letters",
+   "text": "\ufb21 \ufb22 \ufb23 \ufb24",
+   "tags": [
+    "presentation-forms"
+   ],
+   "note": "U+FB21.. are not in the font"
+  },
+  {
+   "name": "zwj",
+   "text": "\u05d1\u200d\u05d1",
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "zwnj",
+   "text": "\u05d1\u200c\u05d1",
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "zwj-after-mark",
+   "text": "\u05d1\u05b8\u200d\u05d1",
+   "tags": [
+    "zwj",
+    "marks"
+   ]
+  },
+  {
+   "name": "lrm-rlm",
+   "text": "\u05d1\u200e\u05d1\u200f\u05d1",
+   "tags": [
+    "format"
+   ]
+  },
+  {
+   "name": "digits-missing",
+   "text": "\u05d1 123",
+   "tags": [
+    "digits"
+   ],
+   "note": "digits are not in the Hebrew font"
+  },
+  {
+   "name": "spaces",
+   "text": "\u05d1 \u05d1\u00a0\u05d1",
+   "tags": [
+    "spaces"
+   ]
+  },
+  {
+   "name": "feat-kern-off",
+   "text": "\u05d1\u05d1\u05d1\u05b8",
+   "features": [
+    "-kern"
+   ],
+   "tags": [
+    "feature",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "feat-dlig",
+   "text": "\u05d0\u05dc \u05d1\u05d1",
+   "features": [
+    "dlig"
+   ],
+   "tags": [
+    "feature"
+   ]
+  },
+  {
+   "name": "feat-ccmp-off",
+   "text": "\u05d1\u05b0\u05bc",
+   "features": [
+    "-ccmp"
+   ],
+   "tags": [
+    "feature",
+    "feature-off"
+   ]
+  },
+  {
+   "name": "empty",
+   "text": ""
+  }
+ ]
+}
