@@ -10,7 +10,7 @@ own pages replace as each suite lands.
 | `bidi` | [ops-bidi.md](ops-bidi.md) | `bidi` |
 | `parse` | sketch below | `parse` |
 | `shape` | sketch below | `shape` |
-| `segment` | sketch below | `segment` |
+| `segment` | [ops-segment.md](ops-segment.md) | `segment` |
 | `fallback` | sketch below | `fallback` |
 
 A case that names an operation with no handler is a load error.
@@ -50,14 +50,6 @@ shaper's output order, its glyph id, cluster, x advance, and x and y offsets, in
 units per em with no scaling (a y advance only for vertical text), with clusters as code point indices
 at the reference's default cluster level. Expectations are recorded from a pinned reference version.
 Every glyph and every field is compared.
-
-### `segment`
-
-Input: a text and `args.kind`: `line`, `grapheme`, `word` or `sentence`. Answer: the break positions, as
-code point offsets in increasing order, in the `÷` / `×` form of the Unicode test files (a boundary between
-two characters, and at the start and end of the text as the algorithm defines). For `line`, a case can ask
-that each position say whether it is a mandatory break or an allowed one. Expectations are the UCD
-conformance files (UAX #14, #29) and the annexes' rules. All positions are compared.
 
 ### `fallback`
 

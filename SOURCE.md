@@ -5,6 +5,9 @@ beside it with the URL, the release and the SHA-256 of every file; a kit self-te
 
 - `suites/bidi/unicode/`: the Unicode Character Database 17.0.0 test files for the Unicode Bidirectional
   Algorithm (`BidiTest.txt`, `BidiCharacterTest.txt`).
+- `suites/segment/unicode/`: the Unicode Character Database 17.0.0 test files for line breaking (UAX #14)
+  and grapheme, word and sentence segmentation (UAX #29): `LineBreakTest.txt`, `GraphemeBreakTest.txt`,
+  `WordBreakTest.txt`, `SentenceBreakTest.txt`.
 - `fonts/`: the shared font corpus, with its own `SOURCE.md` and licence texts (see `docs/case-format.md`).
 
 ## Unicode data files

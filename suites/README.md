@@ -5,6 +5,7 @@ Cases for font and text libraries, one directory per suite. See `docs/case-forma
 | Suite | Operation | Contents |
 |---|---|---|
 | `bidi` | `bidi` | the Unicode 17.0.0 `BidiTest.txt` and `BidiCharacterTest.txt` (`unicode/`, vendored) |
+| `segment` | `segment` | the Unicode 17.0.0 `LineBreakTest.txt`, `GraphemeBreakTest.txt`, `WordBreakTest.txt` and `SentenceBreakTest.txt` (`unicode/`, vendored) and our own cases (`own/`) |
 
 ## Licences
 

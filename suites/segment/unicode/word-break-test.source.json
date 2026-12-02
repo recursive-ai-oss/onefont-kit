@@ -1,0 +1,17 @@
+{
+ "format": "break-test",
+ "suite": "segment",
+ "prefix": "unicode",
+ "origin": "unicode",
+ "kind": "word",
+ "files": "WordBreakTest.txt",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Word_Boundaries",
+  "https://www.unicode.org/Public/17.0.0/ucd/auxiliary/WordBreakTest.txt"
+ ],
+ "provenance": {
+  "url": "https://www.unicode.org/Public/17.0.0/ucd/auxiliary/WordBreakTest.txt",
+  "ucd": "17.0.0",
+  "licence": "Unicode License v3"
+ }
+}
