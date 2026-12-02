@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/control/thai-sara-am",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "origins"
+ ],
+ "requires": [
+  "shape-origins"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "sara am is split into two glyphs"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Thai",
+   "language": null,
+   "features": [],
+   "origins": true
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 26, "cluster": 0, "ax": 600, "ay": 0, "dx": 0, "dy": 0, "codepoint": 3585, "order": 0},
+   {"gid": 56, "cluster": 0, "ax": 0, "ay": 0, "dx": -2, "dy": 0, "codepoint": 3635, "order": 1},
+   {"gid": 46, "cluster": 0, "ax": 0, "ay": 0, "dx": -31, "dy": 0, "codepoint": 3657, "order": 2},
+   {"gid": 75, "cluster": 0, "ax": 406, "ay": 0, "dx": 0, "dy": 0, "codepoint": 3635, "order": 3}
+  ]
+ }
+}

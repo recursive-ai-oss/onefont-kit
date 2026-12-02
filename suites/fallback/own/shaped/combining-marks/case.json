@@ -1,0 +1,66 @@
+{
+ "id": "own:fallback/shaped/combining-marks",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "shaped"
+ ],
+ "requires": [
+  "fallback-shape"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; then each run shaped alone by HarfBuzz in its font",
+  "why": "marks that have no precomposed form, on bases of the first font"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   120,
+   769,
+   121,
+   122,
+   776
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "shape": {
+    "direction": "ltr",
+    "language": null,
+    "features": []
+   }
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    5,
+    0
+   ]
+  ],
+  "run_glyphs": [
+   [
+   {"gid": 89, "cluster": 0, "ax": 529, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 0, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 90, "cluster": 2, "ax": 510, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 91, "cluster": 3, "ax": 470, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 3, "ax": 600, "ay": 0, "dx": 0, "dy": 0}
+  ]
+  ]
+ }
+}

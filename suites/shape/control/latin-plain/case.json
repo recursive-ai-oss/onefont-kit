@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/control/latin-plain",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "origins"
+ ],
+ "requires": [
+  "shape-origins"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "one glyph per character"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "origins": true
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 41, "cluster": 0, "ax": 741, "ay": 0, "dx": 0, "dy": 0, "codepoint": 72, "order": 0},
+   {"gid": 70, "cluster": 1, "ax": 564, "ay": 0, "dx": 0, "dy": 0, "codepoint": 101, "order": 1},
+   {"gid": 77, "cluster": 2, "ax": 258, "ay": 0, "dx": 0, "dy": 0, "codepoint": 108, "order": 2},
+   {"gid": 77, "cluster": 3, "ax": 258, "ay": 0, "dx": 0, "dy": 0, "codepoint": 108, "order": 3},
+   {"gid": 80, "cluster": 4, "ax": 605, "ay": 0, "dx": 0, "dy": 0, "codepoint": 111, "order": 4}
+  ]
+ }
+}

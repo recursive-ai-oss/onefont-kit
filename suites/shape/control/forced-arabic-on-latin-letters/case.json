@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/control/forced-arabic-on-latin-letters",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "forced"
+ ],
+ "requires": [
+  "shape-forced-script"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Latin letters shaped as Arabic"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": [],
+   "script_mode": "forced"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 68, "cluster": 2, "ax": 480, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 67, "cluster": 1, "ax": 615, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 66, "cluster": 0, "ax": 561, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
