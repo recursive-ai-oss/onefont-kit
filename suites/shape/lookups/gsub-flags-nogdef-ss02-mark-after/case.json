@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/lookups/gsub-flags-nogdef-ss02-mark-after",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gsub",
+  "flags",
+  "gdef",
+  "ignore-marks"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "ss02"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 9, "cluster": 0, "ax": 900, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

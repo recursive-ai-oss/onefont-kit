@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/lookups/gsub-flag-ss05-m2",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gsub",
+  "flags",
+  "mark-filtering-set-beats-attachment-type"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "MarkAttachmentType 1 and UseMarkFilteringSet with set 1 = {m2}: the set decides and the attachment type is ignored, so m2 (class 2) blocks and m1 (class 1) is skipped."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "ss05"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1, "cluster": 0, "ax": 500, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 6, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2, "cluster": 2, "ax": 510, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

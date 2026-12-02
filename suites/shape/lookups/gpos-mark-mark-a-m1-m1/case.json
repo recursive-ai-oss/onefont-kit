@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/lookups/gpos-mark-mark-a-m1-m1",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gpos",
+  "mark-mark"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-liga"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1, "cluster": 0, "ax": 500, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 9, "cluster": 0, "ax": 0, "ay": 0, "dx": -250, "dy": 600},
+   {"gid": 9, "cluster": 0, "ax": 0, "ay": 0, "dx": -250, "dy": 800}
+  ]
+ }
+}

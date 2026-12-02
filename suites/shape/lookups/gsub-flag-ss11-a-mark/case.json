@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/lookups/gsub-flag-ss11-a-mark",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gsub",
+  "flags",
+  "ignore-marks-single"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "IgnoreMarks on a single substitution that lists a mark: the mark is never touched."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "ss11"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 12, "cluster": 0, "ax": 700, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

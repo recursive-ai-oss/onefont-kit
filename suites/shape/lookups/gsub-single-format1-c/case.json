@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/lookups/gsub-single-format1-c",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gsub",
+  "single",
+  "format1"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Single substitution format 1: every output is its input plus one delta."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-liga",
+    "ss01"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 10, "cluster": 0, "ax": 720, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

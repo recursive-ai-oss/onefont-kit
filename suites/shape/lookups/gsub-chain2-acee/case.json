@@ -1,0 +1,50 @@
+{
+ "id": "harfbuzz:shape/lookups/gsub-chain2-acee",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gsub",
+  "chain",
+  "format2"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Chained context format 2: three class definitions (backtrack, input, lookahead)."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "ss07"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1, "cluster": 0, "ax": 500, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 8, "cluster": 1, "ax": 621, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 2, "ax": 540, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 3, "ax": 540, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

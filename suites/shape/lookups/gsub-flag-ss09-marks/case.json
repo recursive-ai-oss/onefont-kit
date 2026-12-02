@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/lookups/gsub-flag-ss09-marks",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gsub",
+  "flags",
+  "mark-attachment-type-single"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "MarkAttachmentType 1 on a single substitution: the flag decides which glyphs the lookup looks at, not only what lies between."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "ss09"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 13, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 6, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 15, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
