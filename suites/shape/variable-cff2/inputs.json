@@ -1,0 +1,63 @@
+{
+ "font": {
+  "path": "NotoSansCJK-Variable-Subset.otf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Hani",
+ "language": "ja",
+ "features": [],
+ "tags": [
+  "variations",
+  "cff2"
+ ],
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/avar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/cff2"
+ ],
+ "cases": [
+  {
+   "name": "default",
+   "text": "日本語あアA",
+   "note": "the default instance (weight 100), no variations"
+  },
+  {
+   "name": "wght-900",
+   "text": "日本語あアA",
+   "note": "the weight axis's maximum",
+   "variations": {
+    "wght": 900
+   }
+  },
+  {
+   "name": "wght-350",
+   "text": "日本語あアA",
+   "note": "the named instance DemiLight",
+   "variations": {
+    "wght": 350
+   }
+  },
+  {
+   "name": "wght-2000-clamped",
+   "text": "日本語あアA",
+   "note": "beyond the maximum: the instance at 900",
+   "variations": {
+    "wght": 2000
+   }
+  },
+  {
+   "name": "palt-wght-900",
+   "text": "あア、日",
+   "note": "proportional alternates at an instance",
+   "variations": {
+    "wght": 900
+   },
+   "features": [
+    "palt"
+   ]
+  }
+ ]
+}

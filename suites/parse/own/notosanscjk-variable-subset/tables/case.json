@@ -1,0 +1,51 @@
+{
+ "id": "own:parse/notosanscjk-variable-subset/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff#table-directory"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansCJK-Variable-Subset.otf",
+  "face": 0,
+  "font_sha256": "4dcda1da75855f70eaf5b973b2f91548c19f4a0e95ed081065549f1c6715bc71",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansCJK-Variable-Subset.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["BASE", "CFF2", "GDEF", "GPOS", "GSUB", "HVAR", "OS/2", "STAT", "VORG", "VVAR", "avar", "cmap", "fvar", "head", "hhea", "hmtx", "maxp", "name", "post", "vhea", "vmtx", "COLR", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "BASE": true,
+   "CFF2": true,
+   "GDEF": true,
+   "GPOS": true,
+   "GSUB": true,
+   "HVAR": true,
+   "OS/2": true,
+   "STAT": true,
+   "VORG": true,
+   "VVAR": true,
+   "avar": true,
+   "cmap": true,
+   "fvar": true,
+   "head": true,
+   "hhea": true,
+   "hmtx": true,
+   "maxp": true,
+   "name": true,
+   "post": true,
+   "vhea": true,
+   "vmtx": true,
+   "COLR": false,
+   "ZZZZ": false
+  }
+ }
+}

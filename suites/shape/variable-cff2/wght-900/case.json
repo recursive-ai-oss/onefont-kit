@@ -1,0 +1,52 @@
+{
+ "id": "harfbuzz:shape/variable-cff2/wght-900",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/avar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/cff2"
+ ],
+ "tags": [
+  "variations",
+  "cff2"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "the weight axis's maximum"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Variable-Subset.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Hani",
+   "language": "ja",
+   "features": [],
+   "variations": {
+    "wght": 900
+   }
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 112, "cluster": 0, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 113, "cluster": 1, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 116, "cluster": 2, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 99, "cluster": 3, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 105, "cluster": 4, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 34, "cluster": 5, "ax": 660, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/hostile/variable-avar-truncated-wght-700",
+ "suite": "parse",
+ "origin": "own",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile", "variations"],
+ "provenance": {
+  "font": "hostile/variable-avar-truncated.ttf",
+  "face": 0,
+  "font_sha256": "73681c843c922a683c8580ed6bfbd77013d2059eef98a9fd294c6e3218fabd68",
+  "note": "the avar table is cut to 6 bytes, inside its first segment map",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/variable-avar-truncated.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 700
+   },
+   "queries": {
+    "axes": true,
+    "advances": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

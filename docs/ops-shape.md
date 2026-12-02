@@ -91,4 +91,8 @@ versions, and for an input taken from a library's own tests the revision it came
 | `cjk` | `NotoSansCJK-Subset.otf` (CFF) | ideographs, kana, per-language forms, width and positioning features, missing glyphs |
 | `arabic` | `NotoSansArabic-Subset-Regular.ttf` | joining forms, lam-alef, marks, tatweel, joiners, digits, features |
 | `hebrew` | `NotoSansHebrew-Subset-Regular.ttf` | final forms, points, cantillation, presentation forms, joiners |
+| `variable` | `NotoSans-Variable-Subset.ttf` | the TrueType variable font at the default instance and at `variations` (axis ends, a named instance, an `avar`-moved value, two axes, a clamped value, an axis the font lacks), with kerning, ligatures and composites at an instance |
+| `variable-cff2` | `NotoSansCJK-Variable-Subset.otf` | the `CFF2` variable font at the default instance and at `wght` values (CJK advances from `HVAR`, `palt` at an instance) |
 | `mixed` | `NotoSans-Bidi-Subset.ttf` | texts of several scripts shaped as one run of one direction, with the script the case names |
+
+Neither variable font carries a `FeatureVariations` table, so no case covers the lookups it selects; the contract ([variations.md](variations.md)) names it for fonts that do.

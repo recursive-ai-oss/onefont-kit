@@ -190,6 +190,18 @@ from a small subset (a byte edit each, recorded in the case's `provenance.note`)
 glyphs past `numberOfHMetrics`, composite glyphs, empty glyphs, and code points the font does not map
 (0, 0xFFFF, 0x10FFFF and the ones next to the mapped range).
 
+**Variable fonts.** `NotoSans-Variable-Subset.ttf` (`glyf` with `gvar`, `avar`, `HVAR`, `MVAR`; axes `wght` and
+`wdth`) and `NotoSansCJK-Variable-Subset.otf` (`CFF2` with `avar`, `HVAR`; axis `wght`) get the cases above at
+their default instance, an `axes` case, and one case per instance in `INSTANCES` of `tools/record/variable.py`,
+named after the coordinates (`own:parse/notosans-variable-subset/wght-700`). Each instance case asks for
+`metrics`, `advances` and `outlines` of about twenty glyphs (letters, accented composites, ligature, Greek and
+Cyrillic, kana and ideographs; the TrueType font's `gvar` has tuples with inferred deltas and composites that
+move). The instances cover the axis ends, a named instance, values `avar` moves, two axes at once, values
+beyond an axis's range (their expectation is the clamped instance's), an axis the font does not have, and the
+default named explicitly. The `hostile/variable-*` cases are the TrueType variable font with its `fvar`, `avar`,
+`gvar`, `HVAR` or `MVAR` table truncated or its fields corrupted, each asked at the default instance and at
+`wght=700` in `robust` mode.
+
 ## Recording
 
 Expectations are recorded from the font bytes, not from any library under test, by
@@ -198,13 +210,20 @@ Expectations are recorded from the font bytes, not from any library under test, 
 | Tool | Version | Used for |
 |---|---|---|
 | uharfbuzz | 0.57.0 (HarfBuzz 15.0.0) | nominal glyph (`cmap` answers), advances, outlines through draw callbacks |
-| fonttools | 4.69.1 (`ttx` command line) | the table directory, `head`, `hhea`, `maxp`, `post`, `OS/2`, `name`, `hmtx`, `cmap` tables as the bytes state them |
+| fonttools | 4.69.1 (`ttx` command line) | the table directory, `head`, `hhea`, `maxp`, `post`, `OS/2`, `name`, `hmtx`, `cmap`, `fvar` tables as the bytes state them |
+| fonttools | 4.69.1 (`varLib.instancer`) | a second route for variable instances: the same coordinates baked into a static font that HarfBuzz reads with no variations |
 
 ```
 uv venv --python 3.13 venv && VIRTUAL_ENV=venv uv pip install uharfbuzz==0.57.0 fonttools==4.69.1
 venv/bin/python tools/record/parse.py            # rewrite suites/parse/own/ and fonts/hostile/
 venv/bin/python tools/record/parse.py --check    # fail when a committed file differs
 ```
+
+An instance case is recorded from HarfBuzz with the coordinates set, and written only when the instancer's
+static font agrees: advances exactly, metrics and outline coordinates within one unit (the instancer rounds
+points to whole units, HarfBuzz does not), and HarfBuzz at a value beyond an axis's range matches HarfBuzz at
+the clamped value exactly. At the default instance HarfBuzz's metric answers are checked against the table
+fields the contract names.
 
 The recorder checks, for every code point and glyph it records, that HarfBuzz and the table dump agree, and
 stops if they do not. Its `provenance` in each case names the HarfBuzz, uharfbuzz and fontTools versions and the

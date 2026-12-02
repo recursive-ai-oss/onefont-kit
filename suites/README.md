@@ -8,7 +8,7 @@ Cases for font and text libraries, one directory per suite. See `docs/case-forma
 | `segment` | `segment` | the Unicode 17.0.0 `LineBreakTest.txt`, `GraphemeBreakTest.txt`, `WordBreakTest.txt` and `SentenceBreakTest.txt` (`unicode/`, vendored) and our own cases (`own/`) |
 | `shape` | `shape` | glyph runs recorded from HarfBuzz for Latin, Greek, Cyrillic, CJK, Arabic, Hebrew and mixed-direction texts (`<group>/`, generated from `<group>/inputs.json`) |
 | `fallback` | `fallback` | our own cases (`own/`), generated from `recipe.json` by `tools/record/fallback.py` over the Noto subsets in `fonts/` |
-| `parse` | `parse` | tables, metrics, names, cmap, advances and outlines of every font in `fonts/`, recorded from the font bytes (`own/`), and damaged fonts (`own/hostile/`) |
+| `parse` | `parse` | tables, metrics, names, cmap, advances and outlines of every font in `fonts/`, recorded from the font bytes (`own/`), and damaged fonts (`own/hostile/`), and variable-font instances (`own/<font>/<instance>/`) |
 
 ## Licences
 

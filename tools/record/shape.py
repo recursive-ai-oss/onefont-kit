@@ -15,6 +15,8 @@ Input is `suites/shape/<group>/inputs.json`:
      "refs": [...], "tags": [...], "revision": "<commit of the seed repository>",
      "cases": [{"name": "liga-fi", "text": "fi", "features": ["-liga"], "note": "..."}, ...]}
 
+A case may add `variations`, an object from axis tag to user-space value (docs/variations.md).
+
 A case sets `text` (a string, written with JSON escapes for anything invisible) or `codepoints`, and may
 override any default. The output of a case is `suites/shape/<group>/<name>/case.json` and `text.txt`
 (the text, UTF-8, byte for byte).
@@ -53,18 +55,25 @@ def parse_feature(spec: str) -> tuple[str, int]:
 _faces: dict = {}
 
 
-def font_of(hb, ref: dict):
+def font_of(hb, ref: dict, variations: dict | None = None):
+    """The font at the units per em; with `variations` (axis tag -> user-space value) a fresh font set to that
+    instance, so one case's coordinates never leak into the next."""
     key = (ref["path"], ref.get("face", 0))
     if key not in _faces:
         face = hb.Face((FONTS / ref["path"]).read_bytes(), key[1])
         font = hb.Font(face)
         font.scale = (face.upem, face.upem)
         _faces[key] = font
-    return _faces[key]
+    if not variations:
+        return _faces[key]
+    font = hb.Font(_faces[key].face)
+    font.scale = _faces[key].scale
+    font.set_variations(variations)
+    return font
 
 
 def shape(hb, text: str, font_ref: dict, args: dict) -> list[dict]:
-    font = font_of(hb, font_ref)
+    font = font_of(hb, font_ref, args.get("variations"))
     buf = hb.Buffer()
     buf.add_codepoints([ord(c) for c in text])
     buf.direction = args["direction"]
@@ -99,6 +108,8 @@ def render(hb, group: str, spec: dict, case: dict, versions: dict) -> dict[str, 
     font_ref = {"path": get("font")["path"], "face": get("font").get("face", 0)}
     args = {"direction": get("direction"), "script": get("script"), "language": get("language"),
             "features": get("features", [])}
+    if get("variations"):
+        args["variations"] = get("variations")
     glyphs = shape(hb, text, font_ref, args)
 
     prov = {"harfbuzz": versions["harfbuzz"], "uharfbuzz": versions["uharfbuzz"]}

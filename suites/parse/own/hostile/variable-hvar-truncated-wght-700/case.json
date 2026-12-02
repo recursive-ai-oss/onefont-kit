@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/hostile/variable-hvar-truncated-wght-700",
+ "suite": "parse",
+ "origin": "own",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile", "variations"],
+ "provenance": {
+  "font": "hostile/variable-hvar-truncated.ttf",
+  "face": 0,
+  "font_sha256": "e5fd8a5eb6063413f6142d6d3e63a6a384508942042bbf4edb74fbe90b0971d2",
+  "note": "the HVAR table is cut to 12 bytes, before its item variation store",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/variable-hvar-truncated.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 700
+   },
+   "queries": {
+    "axes": true,
+    "advances": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}
