@@ -1,0 +1,71 @@
+{
+ "id": "own:fallback/invisible/stay-with-the-cluster-before",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "invisible"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "a zero width space, a soft hyphen (which the second font has), a line feed and a left-to-right mark take the font of the cluster before them"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   1605,
+   8203,
+   97,
+   173,
+   98,
+   13,
+   10,
+   1585,
+   8206,
+   99,
+   8294,
+   100
+  ],
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    2,
+    0
+   ],
+   [
+    2,
+    7,
+    1
+   ],
+   [
+    7,
+    9,
+    0
+   ],
+   [
+    9,
+    12,
+    1
+   ]
+  ]
+ }
+}

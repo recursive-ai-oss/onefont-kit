@@ -1,0 +1,57 @@
+{
+ "id": "own:fallback/invisible/leading",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "invisible"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "an invisible character that starts the text has no cluster before it and is treated as any other character"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   8203,
+   97,
+   1605
+  ],
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    3,
+    0
+   ]
+  ]
+ }
+}

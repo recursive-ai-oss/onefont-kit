@@ -11,7 +11,7 @@ own pages replace as each suite lands.
 | `parse` | sketch below | `parse` |
 | `shape` | sketch below | `shape` |
 | `segment` | [ops-segment.md](ops-segment.md) | `segment` |
-| `fallback` | sketch below | `fallback` |
+| `fallback` | [ops-fallback.md](ops-fallback.md) | `fallback` |
 
 A case that names an operation with no handler is a load error.
 
@@ -50,12 +50,3 @@ shaper's output order, its glyph id, cluster, x advance, and x and y offsets, in
 units per em with no scaling (a y advance only for vertical text), with clusters as code point indices
 at the reference's default cluster level. Expectations are recorded from a pinned reference version.
 Every glyph and every field is compared.
-
-### `fallback`
-
-Input: a text and a font set in order (`fonts`). Answer: the runs the fallback rule assigns, as
-`(start, end, font index)` triples of code point offsets that tile the text, each run one font chosen by
-the rule the family documents (the first font with a glyph for the cluster's first character; characters no
-font covers stay with the first; invisible characters stay with the preceding cluster). Expected coverage
-is computed from a reference shaper's nominal-glyph answers, never from the library under test. Every run
-is compared.

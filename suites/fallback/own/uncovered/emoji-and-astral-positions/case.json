@@ -1,0 +1,87 @@
+{
+ "id": "own:fallback/uncovered/emoji-and-astral-positions",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "uncovered",
+  "astral"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "characters no font covers (an emoji outside the Basic Multilingual Plane, a ZWJ family, a flag) take the first font; positions count code points, not UTF-16 units"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   128512,
+   98,
+   128104,
+   8205,
+   128105,
+   8205,
+   128103,
+   99,
+   127462,
+   127482,
+   100
+  ],
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    2,
+    0
+   ],
+   [
+    2,
+    3,
+    1
+   ],
+   [
+    3,
+    8,
+    0
+   ],
+   [
+    8,
+    9,
+    1
+   ],
+   [
+    9,
+    11,
+    0
+   ],
+   [
+    11,
+    12,
+    1
+   ]
+  ]
+ }
+}

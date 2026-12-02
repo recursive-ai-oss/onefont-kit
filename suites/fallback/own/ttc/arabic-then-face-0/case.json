@@ -1,0 +1,61 @@
+{
+ "id": "own:fallback/ttc/arabic-then-face-0",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "ttc"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "face 0 of a collection as the second font: Latin letters reach it, spaces stay with the first font"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   98,
+   32,
+   1605,
+   32,
+   99,
+   100
+  ],
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset.ttc",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    2,
+    1
+   ],
+   [
+    2,
+    5,
+    0
+   ],
+   [
+    5,
+    7,
+    1
+   ]
+  ]
+ }
+}

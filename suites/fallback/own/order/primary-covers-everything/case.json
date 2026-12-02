@@ -1,0 +1,55 @@
+{
+ "id": "own:fallback/order/primary-covers-everything",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "order"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "the first font covers Latin, Greek, Cyrillic and CJK, so one run of font 0 results and the second font is never chosen"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   72,
+   101,
+   108,
+   108,
+   111,
+   32,
+   26085,
+   26412,
+   35486,
+   32,
+   916
+  ],
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    11,
+    0
+   ]
+  ]
+ }
+}

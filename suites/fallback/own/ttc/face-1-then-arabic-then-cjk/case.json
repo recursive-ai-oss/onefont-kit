@@ -1,0 +1,77 @@
+{
+ "id": "own:fallback/ttc/face-1-then-arabic-then-cjk",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "ttc"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "face 1 of a collection leads the chain; the Arabic font and the CJK font follow"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   98,
+   32,
+   1605,
+   1585,
+   32,
+   26085,
+   32,
+   99
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset.ttc",
+    "face": 1
+   },
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    3,
+    0
+   ],
+   [
+    3,
+    5,
+    1
+   ],
+   [
+    5,
+    6,
+    0
+   ],
+   [
+    6,
+    7,
+    2
+   ],
+   [
+    7,
+    9,
+    0
+   ]
+  ]
+ }
+}

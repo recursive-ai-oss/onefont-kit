@@ -10,6 +10,10 @@ beside it with the URL, the release and the SHA-256 of every file; a kit self-te
   `WordBreakTest.txt`, `SentenceBreakTest.txt`.
 - `fonts/`: the shared font corpus, with its own `SOURCE.md` and licence texts (see `docs/case-format.md`).
 
+- `suites/fallback/own/`: not vendored but recorded. Coverage of the Noto subsets in `fonts/` comes from
+  HarfBuzz 15.0.0 (`uharfbuzz` 0.57.0, a prebuilt wheel) nominal-glyph lookups, applied by
+  `tools/record/fallback.py` to `suites/fallback/recipe.json` (`docs/ops-fallback.md`).
+
 ## Unicode data files
 
 Files from the Unicode Character Database (every `.txt` under `suites/*/unicode/`) are

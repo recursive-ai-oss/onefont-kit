@@ -1,0 +1,52 @@
+{
+ "id": "own:fallback/marks/mark-without-a-base",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "marks"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "a combining mark that starts the text is its own cluster; its first character decides, and only the second font has it"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   769,
+   97,
+   769
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    3,
+    0
+   ]
+  ]
+ }
+}

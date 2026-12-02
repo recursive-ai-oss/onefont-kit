@@ -1,0 +1,50 @@
+{
+ "id": "own:fallback/marks/combining-mark-the-base-font-lacks",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "marks"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "the base letter is in the first font, which has no combining acute: the cluster stays with the first font because only its first character is asked"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   101,
+   769,
+   120,
+   97,
+   776,
+   803
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    6,
+    0
+   ]
+  ]
+ }
+}

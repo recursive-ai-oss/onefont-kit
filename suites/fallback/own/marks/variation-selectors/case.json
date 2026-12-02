@@ -1,0 +1,82 @@
+{
+ "id": "own:fallback/marks/variation-selectors",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "marks"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "a variation selector joins the cluster of its base and does not change the font choice"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   65039,
+   26085,
+   65024,
+   1605,
+   2325,
+   65038
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    2,
+    0
+   ],
+   [
+    2,
+    4,
+    3
+   ],
+   [
+    4,
+    5,
+    1
+   ],
+   [
+    5,
+    7,
+    4
+   ]
+  ]
+ }
+}
