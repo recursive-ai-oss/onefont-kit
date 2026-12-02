@@ -8,6 +8,10 @@ advance and bearing of glyphs, and glyph outlines. Plus what it says about a fon
 `fonts`: one font, `{"path", "face", "base64"}` ([case-format.md](case-format.md)). `face` is the index in a
 TrueType Collection and 0 for a single font.
 
+`args.variations` (optional) selects an instance of a variable font: an object from axis tag to user-space
+value. Its meaning, including `avar` and clamping, is in [variations.md](variations.md). Without it the
+answers are the default instance's.
+
 `args.queries` is an object with any of these keys; the answer has the same keys:
 
 | Query | Value in the request | What is answered |
@@ -16,8 +20,10 @@ TrueType Collection and 0 for a single font.
 | `metrics` | list of metric names (below) | each named value |
 | `names` | list of roles: `family`, `subfamily`, `full`, `postscript` | the name string of each role, `null` when the font has none |
 | `cmap` | list of code points (integers 0 to 0x10FFFF) | the glyph id of each, 0 when the font maps none |
-| `glyphs` | list of glyph ids | each glyph's `advance` and `lsb` |
-| `outlines` | list of glyph ids | each glyph's outline commands |
+| `glyphs` | list of glyph ids | each glyph's `advance` and `lsb` (asked only of the default instance) |
+| `advances` | list of glyph ids | each glyph's advance width alone, at the requested instance |
+| `outlines` | list of glyph ids | each glyph's outline commands, at the requested instance |
+| `axes` | `true` | the font's variation axes and named instances, or empty lists for a font that has none |
 | `load` | `true` | nothing: the font is only loaded |
 
 A request asks only for what a case checks, so a library that lacks one query declines that case with
@@ -47,13 +53,19 @@ Every value is in font units and is the number the table field states; a library
 |---|---|
 | `units_per_em` | `head.unitsPerEm` |
 | `glyph_count` | `maxp.numGlyphs` |
-| `outline_format` | `"truetype"` when the font has a `glyf` table, `"cff"` when it has a `CFF ` table |
+| `outline_format` | `"truetype"` when the font has a `glyf` table, `"cff"` when it has a `CFF ` table, `"cff2"` when it has a `CFF2` table |
 | `ascender`, `descender`, `line_gap` | `hhea.ascender`, `hhea.descender` (negative below the baseline), `hhea.lineGap` |
 | `weight` | `OS/2.usWeightClass` |
 | `underline_position`, `underline_thickness` | `post.underlinePosition`, `post.underlineThickness` |
 | `strikeout_position`, `strikeout_size` | `OS/2.yStrikeoutPosition`, `OS/2.yStrikeoutSize` |
 | `x_height`, `cap_height` | `OS/2.sxHeight`, `OS/2.sCapHeight`; 0 when the `OS/2` version is below 2 |
 | `subscript_y_offset`, `superscript_y_offset` | `OS/2.ySubscriptYOffset`, `OS/2.ySuperscriptYOffset` |
+
+At an instance (`variations` present) the same names are answered, and the values are those of the instance:
+`MVAR` changes the ones it names (`x_height`, `cap_height`, `strikeout_*`, `underline_*`,
+`subscript_y_offset`, `superscript_y_offset`, and `ascender`, `descender`, `line_gap` through its `hasc`,
+`hdsc` and `hlgp` records); the rest are the default's. `weight` is the font's `usWeightClass` and does not
+follow the axis.
 
 ### `names`
 
@@ -75,6 +87,26 @@ the BMP-only map cannot hold, is 0. Variation sequences (format 14) are not part
 `advance` is the glyph's advance width from `hmtx`, `lsb` its left side bearing from `hmtx`, both unsigned
 and signed as the table stores them. A glyph at or after `hhea.numberOfHMetrics` has the last advance and
 the bearing from the trailing array. A case asks only for glyph ids below `glyph_count`.
+
+### `advances`
+
+`advance` as in `glyphs`, one integer per glyph, and the only per-glyph metric a variable instance is asked
+for (the side bearing of an instance depends on whether the font carries an `HVAR` mapping for it, which the
+specification leaves to the font). At an instance the advance is the `hmtx` value changed by `HVAR` (or by
+`gvar`'s phantom points) as [variations.md](variations.md) says.
+
+### `axes`
+
+The `fvar` table, in the font's order:
+
+```json
+{"axes": [{"tag": "wght", "name": "Weight", "min": 100, "default": 400, "max": 900, "hidden": false}],
+ "instances": [{"name": "Bold", "coordinates": {"wght": 700, "wdth": 100}}]}
+```
+
+`name` is the `name` string of the axis's name ID, and of an instance's subfamily name ID, chosen as for
+`names`. `min`, `default` and `max` are the user-space values (numbers, 62.5 stays 62.5). `hidden` is bit 0 of the
+axis flags. `coordinates` has every axis of the font. A font without `fvar` answers `{"axes": [], "instances": []}`.
 
 ### `outlines`
 
@@ -118,8 +150,12 @@ A font the library refuses answers `status: "error"` with `error.category` one o
 | Category | Meaning |
 |---|---|
 | `invalid-font` | the bytes are not a font the specification allows: truncated, a table outside the file, a field outside its range |
+| `unsupported-variations` | the request has `variations`, the font has an `fvar` table, and the library does not read variations ([variations.md](variations.md#unsupported)) |
 | `unsupported-format` | a valid font in a form the library does not read (WOFF, WOFF2, CFF2, a variable-font feature) |
 | `face-index-out-of-range` | `face` is not a face of the file |
+
+A case written for a font a library cannot read at all (a `CFF2` font for a library without `CFF2`) is
+answered with `invalid-font` or `unsupported-format`; the case fails and the library's deviations say why.
 
 An exception outside the library's own error types is `crash`, always a failure.
 
@@ -129,13 +165,19 @@ A case states what it expects in `expect`:
 
 - **Values** (`tables`, `metrics`, `names`, `cmap`, `glyphs`, `outlines`): every requested entry is compared
   in full; the answer must have exactly the requested keys.
+- **Variable instances.** When `variations` is present the case may carry `outline_tolerance` (always 1 font
+  unit in this suite): each outline coordinate may differ by up to that much, because the specifications leave
+  open whether a library rounds interpolated points to whole units or keeps fractions, and a TrueType contour's
+  implied on-curve points then differ by up to a unit. The tolerance applies to coordinates only: the commands,
+  their order, contour order, and every advance and metric are compared exactly. Contours are matched at any
+  start point. Without `outline_tolerance` outlines are exact (after canonical form).
 - **`{"error": "<category>"}`**: the font breaks a rule that no reader can look past (no table directory, a
   table outside the file, `unitsPerEm` outside 16 to 16384, a collection face that does not exist). The
   answer must be an error of that category, whether the library notices when loading or when it first reads
   the damaged table: the request asks for something from every table the font needs.
 - **`{"robust": true}`**: the damage leaves the specification open (corrupt glyph data, a font cut
   short, a WOFF wrapper a library may or may not read). Either an `ok` answer or an error of one of the
-  three categories passes. A crash, a hang past the timeout, or another error category fails. This is a named,
+  error categories passes. A crash, a hang past the timeout, or another error category fails. This is a named,
   narrower comparison: it checks that the library survives, not what it answers.
 
 ## Cases

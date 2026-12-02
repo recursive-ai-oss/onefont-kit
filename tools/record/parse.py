@@ -150,7 +150,7 @@ class Face:
         return {
             "units_per_em": int(val(self.tt, "head", "unitsPerEm")),
             "glyph_count": self.glyph_count,
-            "outline_format": "truetype" if "glyf" in self.tags else "cff",
+            "outline_format": "truetype" if "glyf" in self.tags else "cff2" if "CFF2" in self.tags else "cff",
             "ascender": int(val(self.tt, "hhea", "ascent")),
             "descender": int(val(self.tt, "hhea", "descent")),
             "line_gap": int(val(self.tt, "hhea", "lineGap")),

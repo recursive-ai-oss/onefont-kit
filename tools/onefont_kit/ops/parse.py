@@ -18,7 +18,7 @@ METRICS = (
     "underline_position", "underline_thickness", "strikeout_position", "strikeout_size", "x_height",
     "cap_height", "subscript_y_offset", "superscript_y_offset",
 )
-OUTLINE_FORMATS = ("truetype", "cff")
+OUTLINE_FORMATS = ("truetype", "cff", "cff2")
 # Coordinates are compared at this resolution: a font stores integers or halves (the implied on-curve point
 # between two TrueType off-curve points) and a library may hold them as 32-bit floats.
 SCALE = 1000

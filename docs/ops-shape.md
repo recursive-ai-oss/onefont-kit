@@ -16,6 +16,7 @@ bytes, see [case-format.md](case-format.md)). `input` is empty.
 | `direction` | `ltr` or `rtl`: the direction of the whole run. |
 | `script` | An ISO 15924 code in title case (`Latn`, `Arab`, `Hebr`, `Hani`, `Hira`, `Grek`, `Cyrl`). The script the reference shapes the run with. A library that works the script out from the text may ignore it; a case is never written so that the script cannot be told from its text, except where its note says so. |
 | `language` | A BCP 47 tag (`tr`, `zh-Hans`, `ur`) or `null` for none. |
+| `variations` | Optional. An object from axis tag to user-space value selecting an instance of a variable font (`{"wght": 700}`); see [variations.md](variations.md). The glyphs' advances, the positioning lookups' adjustments and the lookups `FeatureVariations` selects are those of the instance. Absent: the default instance. A library that does not read variations answers `error` with category `unsupported-variations` for a font with an `fvar` table. |
 | `features` | A list of feature settings, applied in order after the script's defaults, later ones replacing earlier ones. One setting is `tag` or `+tag` (value 1), `-tag` (value 0) or `tag=N` (value N, for example `salt=2`, `kern=0`), with a four-letter OpenType feature tag. Ranges (`tag[3:5]`) are not used. |
 
 Vertical text is not part of the operation.
@@ -65,7 +66,9 @@ An empty text gives an empty `glyphs` array.
 
 ### Errors
 
-`error` with a category is an answer only when a case expects it; no shaping case does today. A library
+`error` with a category is an answer only when a case expects it; no shaping case does today. A library that
+does not read variations answers `unsupported-variations` ([variations.md](variations.md#unsupported)); the
+case then fails, and the library's deviations record it. A library
 that cannot read the font answers `error`, which fails the case.
 
 ## Comparison
