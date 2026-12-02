@@ -9,4 +9,4 @@ text sits beside the font. Only fonts under the SIL Open Font License 1.1 or the
 accepted. A subset records the recipe that made it. A modified OFL font that has a Reserved Font Name is
 renamed as the licence requires; fonts without one are preferred.
 
-The corpus is empty until a suite needs a font.
+The `Noto*` files are subsets of Noto fonts (OFL 1.1), taken unchanged from onefont-csharp's test data; their recipes live in that repository's `tools/fonts/`.
