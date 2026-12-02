@@ -1,0 +1,42 @@
+{
+ "id": "harfbuzz:shape/myanmar/e-prebase",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/myanmar",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "reorder"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "vowel sign e is drawn before its consonant"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansMyanmar-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Mymr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 370, "cluster": 0, "ax": 618, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2, "cluster": 0, "ax": 1124, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

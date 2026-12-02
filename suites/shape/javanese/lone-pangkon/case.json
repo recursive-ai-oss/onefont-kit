@@ -1,0 +1,42 @@
+{
+ "id": "harfbuzz:shape/javanese/lone-pangkon",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "broken-cluster"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "broken cluster: pangkon alone"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansJavanese-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Java",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 6, "cluster": 0, "ax": 594, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 110, "cluster": 0, "ax": 391, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "font": {
+  "path": "NotoSansJavanese-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Java",
+ "language": null,
+ "features": [],
+ "tags": [
+  "javanese",
+  "use"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-a98f",
+   "text": "\ua98f",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9b6",
+   "text": "\ua98f\ua9b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9b7",
+   "text": "\ua98f\ua9b7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9b8",
+   "text": "\ua98f\ua9b8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9b9",
+   "text": "\ua98f\ua9b9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9ba",
+   "text": "\ua98f\ua9ba",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9bb",
+   "text": "\ua98f\ua9bb",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9bc",
+   "text": "\ua98f\ua9bc",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9bd",
+   "text": "\ua98f\ua9bd",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9be",
+   "text": "\ua98f\ua9be",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9bf",
+   "text": "\ua98f\ua9bf",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9c0-a98f",
+   "text": "\ua98f\ua9c0\ua98f",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9ba-a9b4",
+   "text": "\ua98f\ua9ba\ua9b4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a982",
+   "text": "\ua98f\ua982",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a981",
+   "text": "\ua98f\ua981",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a983",
+   "text": "\ua98f\ua983",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9b4",
+   "text": "\ua98f\ua9b4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a9ab-a9bc-a98f-a9bc-a9a4-a9c0",
+   "text": "\ua9ab\ua9bc\ua98f\ua9bc\ua9a4\ua9c0",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a9ab-a9c0-a98f",
+   "text": "\ua9ab\ua9c0\ua98f",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9c0",
+   "text": "\ua98f\ua9c0",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a9ba",
+   "text": "\ua9ba",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a9b6",
+   "text": "\ua9b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9be-a9b6",
+   "text": "\ua98f\ua9be\ua9b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9bf-a9ba",
+   "text": "\ua98f\ua9bf\ua9ba",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9bd-a9bc",
+   "text": "\ua98f\ua9bd\ua9bc",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a98f-a9b6-a982",
+   "text": "\ua98f\ua9b6\ua982",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a9ab-a9bc-a9a9-a9bc-a9a4-a9c0",
+   "text": "\ua9ab\ua9bc\ua9a9\ua9bc\ua9a4\ua9c0",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a9a5-a9ba-a9ab-a9b4",
+   "text": "\ua9a5\ua9ba\ua9ab\ua9b4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-a9b3-a9b6-a9a4-a9c0-a9a4-a9bc",
+   "text": "\ua9b3\ua9b6\ua9a4\ua9c0\ua9a4\ua9bc",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "lone-vowel",
+   "text": "\ua9b6",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a vowel sign alone",
+   "revision": null
+  },
+  {
+   "name": "lone-pangkon",
+   "text": "\ua9c0",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: pangkon alone",
+   "revision": null
+  },
+  {
+   "name": "lone-medial-ra",
+   "text": "\ua9bf",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a medial alone",
+   "revision": null
+  },
+  {
+   "name": "cakra-and-vowel",
+   "text": "\ua98f\ua9bf\ua9b6",
+   "tags": [
+    "medial"
+   ],
+   "note": "medial ra (cakra) then a vowel sign",
+   "revision": null
+  },
+  {
+   "name": "keret-and-pengkal",
+   "text": "\ua98f\ua9be\ua9bf",
+   "tags": [
+    "medial"
+   ],
+   "note": "two medials on one consonant",
+   "revision": null
+  },
+  {
+   "name": "pangkon-stack",
+   "text": "\ua9ab\ua9c0\ua98f",
+   "tags": [
+    "stack"
+   ],
+   "note": "consonant, pangkon, consonant: a stack",
+   "revision": null
+  },
+  {
+   "name": "pangkon-zwj",
+   "text": "\ua9ab\ua9c0\u200d\ua98f",
+   "tags": [
+    "joiner"
+   ],
+   "note": "ZWJ after the pangkon",
+   "revision": null
+  },
+  {
+   "name": "pangkon-zwnj",
+   "text": "\ua9ab\ua9c0\u200c\ua98f",
+   "tags": [
+    "joiner"
+   ],
+   "note": "ZWNJ after the pangkon",
+   "revision": null
+  },
+  {
+   "name": "word",
+   "text": "\ua9b3\ua9b6\ua9a4\ua9c0\ua9a4\ua9bc\ua9b1",
+   "tags": [
+    "words"
+   ],
+   "note": "a word with a stack and a medial",
+   "revision": null
+  },
+  {
+   "name": "two-words",
+   "text": "\ua98f\ua9b6 \ua9ab\ua9c0\ua98f\ua9b4",
+   "tags": [
+    "words"
+   ],
+   "note": "two words",
+   "revision": null
+  },
+  {
+   "name": "digits",
+   "text": "\ua9d0\ua9d1\ua9d2\ua9d9",
+   "tags": [
+    "digits"
+   ],
+   "note": "Javanese digits",
+   "revision": null
+  },
+  {
+   "name": "final-signs",
+   "text": "\ua98f\ua982\ua981\ua983",
+   "tags": [
+    "signs"
+   ],
+   "note": "final signs on a consonant",
+   "revision": null
+  },
+  {
+   "name": "taling-tarung",
+   "text": "\ua98f\ua9ba\ua9b4",
+   "tags": [
+    "vowel",
+    "split"
+   ],
+   "note": "taling and tarung",
+   "revision": null
+  }
+ ]
+}

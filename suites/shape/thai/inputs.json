@@ -1,0 +1,526 @@
+{
+ "font": {
+  "path": "NotoSansThai-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Thai",
+ "language": null,
+ "features": [],
+ "tags": [
+  "thai",
+  "thai"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-0e01-0e33",
+   "text": "\u0e01\u0e33",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e19-0e49-0e33",
+   "text": "\u0e19\u0e49\u0e33",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e19-0e33",
+   "text": "\u0e19\u0e33",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e34",
+   "text": "\u0e01\u0e34",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e35",
+   "text": "\u0e01\u0e35",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e36",
+   "text": "\u0e01\u0e36",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e37",
+   "text": "\u0e01\u0e37",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e38",
+   "text": "\u0e01\u0e38",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e39",
+   "text": "\u0e01\u0e39",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e40-0e01",
+   "text": "\u0e40\u0e01",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e41-0e01",
+   "text": "\u0e41\u0e01",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e42-0e01",
+   "text": "\u0e42\u0e01",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e43-0e01",
+   "text": "\u0e43\u0e01",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e44-0e01",
+   "text": "\u0e44\u0e01",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e48",
+   "text": "\u0e01\u0e48",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e49",
+   "text": "\u0e01\u0e49",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e4a",
+   "text": "\u0e01\u0e4a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e4b",
+   "text": "\u0e01\u0e4b",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e47",
+   "text": "\u0e01\u0e47",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e31",
+   "text": "\u0e01\u0e31",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e31-0e19",
+   "text": "\u0e01\u0e31\u0e19",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e17-0e35-0e48",
+   "text": "\u0e17\u0e35\u0e48",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e39-0e48",
+   "text": "\u0e1b\u0e39\u0e48",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e0d",
+   "text": "\u0e0d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e10",
+   "text": "\u0e10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e10-0e38",
+   "text": "\u0e10\u0e38",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e0d-0e39",
+   "text": "\u0e0d\u0e39",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e31-0e0d-0e0d-0e32",
+   "text": "\u0e1b\u0e31\u0e0d\u0e0d\u0e32",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e23-0e30-0e40-0e17-0e28-0e44-0e17-0e22",
+   "text": "\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e44\u0e17\u0e22",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e20-0e32-0e29-0e32-0e44-0e17-0e22",
+   "text": "\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e48-0e33",
+   "text": "\u0e01\u0e48\u0e33",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e48",
+   "text": "\u0e48",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e4d",
+   "text": "\u0e4d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e4d",
+   "text": "\u0e01\u0e4d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e01-0e4d-0e32",
+   "text": "\u0e01\u0e4d\u0e32",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e32",
+   "text": "\u0e32",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e48-0e32",
+   "text": "\u0e1b\u0e48\u0e32",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e35-0e48-0e40-0e01-0e48-0e32",
+   "text": "\u0e1b\u0e35\u0e48\u0e40\u0e01\u0e48\u0e32",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e02-0e49-0e33",
+   "text": "\u0e02\u0e49\u0e33",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e34-0e48",
+   "text": "\u0e1b\u0e34\u0e48",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e34-0e49-0e19",
+   "text": "\u0e1b\u0e34\u0e49\u0e19",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e31-0e48",
+   "text": "\u0e1b\u0e31\u0e48",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e37-0e49-0e19",
+   "text": "\u0e1b\u0e37\u0e49\u0e19",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e1b-0e47",
+   "text": "\u0e1b\u0e47",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e04-0e4d-0e32",
+   "text": "\u0e04\u0e4d\u0e32",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "sara-am-alone",
+   "text": "\u0e33",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: sara am alone",
+   "revision": null
+  },
+  {
+   "name": "sara-am-after-tone",
+   "text": "\u0e01\u0e48\u0e33",
+   "tags": [
+    "sara-am"
+   ],
+   "note": "tone mark before sara am",
+   "revision": null
+  },
+  {
+   "name": "sara-am-plain",
+   "text": "\u0e01\u0e33",
+   "tags": [
+    "sara-am"
+   ],
+   "note": "sara am is nikhahit + sara aa",
+   "revision": null
+  },
+  {
+   "name": "sara-am-high-consonant",
+   "text": "\u0e02\u0e49\u0e33",
+   "tags": [
+    "sara-am"
+   ],
+   "note": "sara am after a high consonant with a tone",
+   "revision": null
+  },
+  {
+   "name": "sara-am-two-tones",
+   "text": "\u0e01\u0e48\u0e49\u0e33",
+   "tags": [
+    "sara-am"
+   ],
+   "note": "two marks before sara am",
+   "revision": null
+  },
+  {
+   "name": "nikhahit-and-aa",
+   "text": "\u0e01\u0e4d\u0e32",
+   "tags": [
+    "sara-am"
+   ],
+   "note": "nikhahit and sara aa typed separately",
+   "revision": null
+  },
+  {
+   "name": "above-vowel-and-tone",
+   "text": "\u0e01\u0e34\u0e48",
+   "tags": [
+    "stacking"
+   ],
+   "note": "above vowel then tone mark",
+   "revision": null
+  },
+  {
+   "name": "mai-han-akat-and-tone",
+   "text": "\u0e1b\u0e31\u0e48",
+   "tags": [
+    "stacking"
+   ],
+   "note": "mai han-akat and a tone",
+   "revision": null
+  },
+  {
+   "name": "below-vowel-and-tone",
+   "text": "\u0e01\u0e38\u0e48",
+   "tags": [
+    "stacking"
+   ],
+   "note": "a below vowel and a tone mark",
+   "revision": null
+  },
+  {
+   "name": "yo-ying-below-vowel",
+   "text": "\u0e0d\u0e39",
+   "tags": [
+    "descender"
+   ],
+   "note": "yo ying with a below vowel: the descender is cut",
+   "revision": null
+  },
+  {
+   "name": "tho-than-below-vowel",
+   "text": "\u0e10\u0e38",
+   "tags": [
+    "descender"
+   ],
+   "note": "tho than with a below vowel",
+   "revision": null
+  },
+  {
+   "name": "tone-without-base",
+   "text": "\u0e48",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a tone mark alone",
+   "revision": null
+  },
+  {
+   "name": "maitaikhu",
+   "text": "\u0e01\u0e47",
+   "tags": [
+    "signs"
+   ],
+   "note": "maitaikhu",
+   "revision": null
+  },
+  {
+   "name": "prebase-vowels",
+   "text": "\u0e40\u0e01\u0e41\u0e01\u0e42\u0e01\u0e43\u0e01\u0e44\u0e01",
+   "tags": [
+    "prebase"
+   ],
+   "note": "the five leading vowels",
+   "revision": null
+  },
+  {
+   "name": "word-thai-language",
+   "text": "\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22",
+   "tags": [
+    "words"
+   ],
+   "note": "the word for the Thai language",
+   "revision": null
+  },
+  {
+   "name": "word-with-tones",
+   "text": "\u0e17\u0e35\u0e48\u0e40\u0e01\u0e48\u0e32",
+   "tags": [
+    "words"
+   ],
+   "note": "a phrase with several stacked marks",
+   "revision": null
+  },
+  {
+   "name": "words-and-spaces",
+   "text": "\u0e01\u0e34\u0e19 \u0e02\u0e49\u0e32\u0e27",
+   "tags": [
+    "words"
+   ],
+   "note": "two words and a space",
+   "revision": null
+  },
+  {
+   "name": "digits",
+   "text": "\u0e50\u0e51\u0e52\u0e59",
+   "tags": [
+    "digits"
+   ],
+   "note": "Thai digits",
+   "revision": null
+  },
+  {
+   "name": "baht-sign",
+   "text": "\u0e3f\u0e50",
+   "tags": [
+    "symbols"
+   ],
+   "note": "baht sign and digit",
+   "revision": null
+  },
+  {
+   "name": "latin-letter-between",
+   "text": "\u0e01A\u0e02",
+   "tags": [
+    "missing"
+   ],
+   "note": "a Latin letter the font may lack, between Thai letters",
+   "revision": null
+  },
+  {
+   "name": "three-marks",
+   "text": "\u0e1b\u0e31\u0e48\u0e4c",
+   "tags": [
+    "stacking"
+   ],
+   "note": "mai han-akat, tone and thanthakhat",
+   "revision": null
+  }
+ ]
+}

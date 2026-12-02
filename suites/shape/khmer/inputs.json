@@ -1,0 +1,610 @@
+{
+ "font": {
+  "path": "NotoSansKhmer-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Khmr",
+ "language": null,
+ "features": [],
+ "tags": [
+  "khmer",
+  "khmer"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/khmer",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-1780",
+   "text": "\u1780",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17b6",
+   "text": "\u1780\u17b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17b7",
+   "text": "\u1780\u17b7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17b8",
+   "text": "\u1780\u17b8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17bb",
+   "text": "\u1780\u17bb",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17bc",
+   "text": "\u1780\u17bc",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17bd",
+   "text": "\u1780\u17bd",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17be",
+   "text": "\u1780\u17be",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17bf",
+   "text": "\u1780\u17bf",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c0",
+   "text": "\u1780\u17c0",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c1",
+   "text": "\u1780\u17c1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c2",
+   "text": "\u1780\u17c2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c3",
+   "text": "\u1780\u17c3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c4",
+   "text": "\u1780\u17c4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c5",
+   "text": "\u1780\u17c5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c6",
+   "text": "\u1780\u17c6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c7",
+   "text": "\u1780\u17c7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c9",
+   "text": "\u1780\u17c9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17ca",
+   "text": "\u1780\u17ca",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17cb",
+   "text": "\u1780\u17cb",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17cd",
+   "text": "\u1780\u17cd",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-1780",
+   "text": "\u1780\u17d2\u1780",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-179a",
+   "text": "\u1780\u17d2\u179a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-1781",
+   "text": "\u1780\u17d2\u1781",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-179f-17d2-178f-17d2-179a",
+   "text": "\u179f\u17d2\u178f\u17d2\u179a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-179a-17b6",
+   "text": "\u1780\u17d2\u179a\u17b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-179a-17c1",
+   "text": "\u1780\u17d2\u179a\u17c1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-1780-17c1",
+   "text": "\u1780\u17d2\u1780\u17c1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-179a-17c4",
+   "text": "\u1780\u17d2\u179a\u17c4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17c9-17b6",
+   "text": "\u1780\u17c9\u17b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17bb-17c6",
+   "text": "\u1780\u17bb\u17c6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-1799",
+   "text": "\u1780\u17d2\u1799",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-179f-17d2-1793-17b6",
+   "text": "\u179f\u17d2\u1793\u17b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1794-17d2-179a-17d2-1799",
+   "text": "\u1794\u17d2\u179a\u17d2\u1799",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-179a-17bb-1798",
+   "text": "\u1780\u17d2\u179a\u17bb\u1798",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1797-17b6-179f-17b6-1781-17d2-1798-17c2-179a",
+   "text": "\u1797\u17b6\u179f\u17b6\u1781\u17d2\u1798\u17c2\u179a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-179f-17bd-179f-17d2-178f-17b8",
+   "text": "\u179f\u17bd\u179f\u17d2\u178f\u17b8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-1798-17d2-1796-17bb-1787-17b6",
+   "text": "\u1780\u1798\u17d2\u1796\u17bb\u1787\u17b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1794-17d2-179a-1791-17c1-179f",
+   "text": "\u1794\u17d2\u179a\u1791\u17c1\u179f",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-17d2",
+   "text": "\u17d2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-17d2-1780",
+   "text": "\u17d2\u1780",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-17b6",
+   "text": "\u17b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-17c6",
+   "text": "\u17c6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-17c9",
+   "text": "\u17c9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-200c-1781",
+   "text": "\u1780\u17d2\u200c\u1781",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-200d-1781",
+   "text": "\u1780\u17d2\u200d\u1781",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1785-17d2-179a-17b6-17c6",
+   "text": "\u1785\u17d2\u179a\u17b6\u17c6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-17a2-17b6",
+   "text": "\u17a2\u17b6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-1780-17d2-1780",
+   "text": "\u1780\u17d2\u1780\u17d2\u1780",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1782-17d2-179a-17b7",
+   "text": "\u1782\u17d2\u179a\u17b7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-179a-17d2-179a",
+   "text": "\u179a\u17d2\u179a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17cb-17c6",
+   "text": "\u1780\u17cb\u17c6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17d2-179f-17b6-17c6",
+   "text": "\u1780\u17d2\u179f\u17b6\u17c6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1780-17bb-17c7",
+   "text": "\u1780\u17bb\u17c7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "lone-coeng",
+   "text": "\u17d2",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: coeng alone",
+   "revision": null
+  },
+  {
+   "name": "lone-vowel",
+   "text": "\u17b6",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a dependent vowel alone",
+   "revision": null
+  },
+  {
+   "name": "lone-register-shifter",
+   "text": "\u17c9",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a register shifter alone",
+   "revision": null
+  },
+  {
+   "name": "coeng-ro",
+   "text": "\u1780\u17d2\u179a",
+   "tags": [
+    "coeng",
+    "reorder"
+   ],
+   "note": "coeng + ro: the subscript ro is drawn before the base",
+   "revision": null
+  },
+  {
+   "name": "coeng-ro-with-vowel",
+   "text": "\u1780\u17d2\u179a\u17b6",
+   "tags": [
+    "coeng",
+    "reorder"
+   ],
+   "note": "coeng ro followed by a vowel",
+   "revision": null
+  },
+  {
+   "name": "coeng-ro-prebase-vowel",
+   "text": "\u1780\u17d2\u179a\u17c1",
+   "tags": [
+    "coeng",
+    "prebase"
+   ],
+   "note": "a pre-base vowel with coeng ro on the base",
+   "revision": null
+  },
+  {
+   "name": "prebase-e",
+   "text": "\u1780\u17c1",
+   "tags": [
+    "prebase"
+   ],
+   "note": "pre-base vowel sign e",
+   "revision": null
+  },
+  {
+   "name": "prebase-ae",
+   "text": "\u1780\u17c2",
+   "tags": [
+    "prebase"
+   ],
+   "note": "pre-base vowel sign ae",
+   "revision": null
+  },
+  {
+   "name": "prebase-ai",
+   "text": "\u1780\u17c3",
+   "tags": [
+    "prebase"
+   ],
+   "note": "pre-base vowel sign ai",
+   "revision": null
+  },
+  {
+   "name": "split-oe-ya-ie",
+   "text": "\u1780\u17be\u1780\u17bf\u1780\u17c0",
+   "tags": [
+    "split"
+   ],
+   "note": "vowels that split into a pre-base part and another part",
+   "revision": null
+  },
+  {
+   "name": "split-oo-au",
+   "text": "\u1780\u17c4\u1780\u17c5",
+   "tags": [
+    "split"
+   ],
+   "note": "vowel signs oo and au",
+   "revision": null
+  },
+  {
+   "name": "subscript-stack-three",
+   "text": "\u1780\u17d2\u1780\u17d2\u1780",
+   "tags": [
+    "coeng"
+   ],
+   "note": "three consonants stacked with two coeng",
+   "revision": null
+  },
+  {
+   "name": "subscript-ta-ro",
+   "text": "\u179f\u17d2\u178f\u17d2\u179a",
+   "tags": [
+    "coeng"
+   ],
+   "note": "sa, subscript ta, subscript ro",
+   "revision": null
+  },
+  {
+   "name": "register-shifter-subscript",
+   "text": "\u1780\u17d2\u179a\u17c9\u17b6",
+   "tags": [
+    "register-shifter"
+   ],
+   "note": "register shifter on a base with a subscript",
+   "revision": null
+  },
+  {
+   "name": "register-shifter-after-vowel",
+   "text": "\u1780\u17bb\u17c9",
+   "tags": [
+    "register-shifter"
+   ],
+   "note": "vowel then register shifter",
+   "revision": null
+  },
+  {
+   "name": "robat",
+   "text": "\u1780\u17cc\u17b6",
+   "tags": [
+    "signs"
+   ],
+   "note": "robat above a base",
+   "revision": null
+  },
+  {
+   "name": "coeng-zwj",
+   "text": "\u1780\u17d2\u200d\u1781",
+   "tags": [
+    "joiner"
+   ],
+   "note": "ZWJ after coeng",
+   "revision": null
+  },
+  {
+   "name": "coeng-zwnj",
+   "text": "\u1780\u17d2\u200c\u1781",
+   "tags": [
+    "joiner"
+   ],
+   "note": "ZWNJ after coeng",
+   "revision": null
+  },
+  {
+   "name": "nikahit-reahmuk",
+   "text": "\u1780\u17c6\u1780\u17c7",
+   "tags": [
+    "signs"
+   ],
+   "note": "nikahit and reahmuk",
+   "revision": null
+  },
+  {
+   "name": "word-phasa-khmer",
+   "text": "\u1797\u17b6\u179f\u17b6\u1781\u17d2\u1798\u17c2\u179a",
+   "tags": [
+    "words"
+   ],
+   "note": "the word for the Khmer language",
+   "revision": null
+  },
+  {
+   "name": "digits",
+   "text": "\u17e0\u17e1\u17e2\u17e9",
+   "tags": [
+    "digits"
+   ],
+   "note": "Khmer digits",
+   "revision": null
+  },
+  {
+   "name": "punctuation",
+   "text": "\u17d4 \u1780\u17d5",
+   "tags": [
+    "punctuation"
+   ],
+   "note": "Khmer punctuation around a letter",
+   "revision": null
+  },
+  {
+   "name": "independent-vowels",
+   "text": "\u17a2\u17b6\u17a5\u17c6",
+   "tags": [
+    "independent"
+   ],
+   "note": "independent vowels with signs",
+   "revision": null
+  }
+ ]
+}

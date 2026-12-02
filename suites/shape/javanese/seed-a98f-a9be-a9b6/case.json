@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/javanese/seed-a98f-a9be-a9b6",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansJavanese-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Java",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 22, "cluster": 0, "ax": 1221, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 78, "cluster": 0, "ax": 0, "ay": 0, "dx": -42, "dy": 10},
+   {"gid": 98, "cluster": 0, "ax": 376, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

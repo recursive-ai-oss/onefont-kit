@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/lao/digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Lao digits"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansLao-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Laoo",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 118, "cluster": 0, "ax": 616, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 119, "cluster": 1, "ax": 586, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 120, "cluster": 2, "ax": 583, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 127, "cluster": 3, "ax": 749, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

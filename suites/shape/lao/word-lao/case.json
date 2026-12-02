@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/lao/word-lao",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "words"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "the word for the Lao language"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansLao-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Laoo",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 33, "cluster": 0, "ax": 732, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 58, "cluster": 1, "ax": 324, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 43, "cluster": 2, "ax": 635, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 58, "cluster": 3, "ax": 324, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 39, "cluster": 4, "ax": 626, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 58, "cluster": 5, "ax": 324, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 40, "cluster": 6, "ax": 586, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

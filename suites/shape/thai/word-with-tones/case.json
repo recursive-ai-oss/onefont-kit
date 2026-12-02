@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/thai/word-with-tones",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "words"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "a phrase with several stacked marks"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Thai",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 106, "cluster": 0, "ax": 609, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 83, "cluster": 0, "ax": 0, "ay": 0, "dx": -3, "dy": 0},
+   {"gid": 41, "cluster": 0, "ax": 0, "ay": 0, "dx": -3, "dy": 0},
+   {"gid": 80, "cluster": 3, "ax": 295, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 26, "cluster": 4, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 39, "cluster": 4, "ax": 0, "ay": 0, "dx": -2, "dy": 0},
+   {"gid": 75, "cluster": 6, "ax": 406, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "harfbuzz:shape/balinese/independent-vowels",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "letters"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "independent vowels"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansBalinese-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Bali",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 8, "cluster": 0, "ax": 1110, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 9, "cluster": 1, "ax": 1352, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 2, "ax": 943, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 12, "cluster": 3, "ax": 770, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 14, "cluster": 4, "ax": 845, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 16, "cluster": 5, "ax": 938, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 18, "cluster": 6, "ax": 768, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 19, "cluster": 7, "ax": 1212, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 20, "cluster": 8, "ax": 966, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 21, "cluster": 9, "ax": 1513, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

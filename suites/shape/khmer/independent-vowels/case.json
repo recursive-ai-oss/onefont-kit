@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/khmer/independent-vowels",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/khmer",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "independent"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "independent vowels with signs"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKhmer-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Khmr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 264, "cluster": 0, "ax": 933, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 45, "cluster": 2, "ax": 635, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 93, "cluster": 2, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

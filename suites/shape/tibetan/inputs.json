@@ -1,0 +1,423 @@
+{
+ "font": {
+  "path": "NotoSerifTibetan-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Tibt",
+ "language": null,
+ "features": [],
+ "tags": [
+  "tibetan",
+  "tibetan"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/tibetan",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-0f40",
+   "text": "\u0f40",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f72",
+   "text": "\u0f40\u0f72",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f74",
+   "text": "\u0f40\u0f74",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f7a",
+   "text": "\u0f40\u0f7a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f7c",
+   "text": "\u0f40\u0f7c",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f90",
+   "text": "\u0f40\u0f90",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f66-0f90",
+   "text": "\u0f66\u0f90",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f62-0f92-0fb1",
+   "text": "\u0f62\u0f92\u0fb1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f56-0f66-0f92-0fb2-0f74-0f66",
+   "text": "\u0f56\u0f66\u0f92\u0fb2\u0f74\u0f66",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f67-0fb2-0f71-0f72",
+   "text": "\u0f67\u0fb2\u0f71\u0f72",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0fb5",
+   "text": "\u0f40\u0fb5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f00",
+   "text": "\u0f00",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f68-0f71",
+   "text": "\u0f68\u0f71",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f73",
+   "text": "\u0f40\u0f73",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f75",
+   "text": "\u0f40\u0f75",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f81",
+   "text": "\u0f40\u0f81",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f7e",
+   "text": "\u0f40\u0f7e",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f83",
+   "text": "\u0f40\u0f83",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f58-0f44",
+   "text": "\u0f58\u0f44",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f42-0f7c-0f51",
+   "text": "\u0f42\u0f7c\u0f51",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f72",
+   "text": "\u0f72",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f90",
+   "text": "\u0f90",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f90-0f74",
+   "text": "\u0f40\u0f90\u0f74",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f66-0f9f-0f72",
+   "text": "\u0f66\u0f9f\u0f72",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f62-0f90-0f7e",
+   "text": "\u0f62\u0f90\u0f7e",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f71-0f72",
+   "text": "\u0f40\u0f71\u0f72",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f40-0f74-0f7e",
+   "text": "\u0f40\u0f74\u0f7e",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f5f-0f72",
+   "text": "\u0f5f\u0f72",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f66-0f94-0fb1",
+   "text": "\u0f66\u0f94\u0fb1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f66-0f90-0fb1-0f72",
+   "text": "\u0f66\u0f90\u0fb1\u0f72",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0f4f-0f7c-0f0b-0f4f-0f7c-0f0b",
+   "text": "\u0f4f\u0f7c\u0f0b\u0f4f\u0f7c\u0f0b",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "lone-subjoined",
+   "text": "\u0f90",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a subjoined letter alone",
+   "revision": null
+  },
+  {
+   "name": "lone-vowel",
+   "text": "\u0f72",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a vowel sign alone",
+   "revision": null
+  },
+  {
+   "name": "subjoined",
+   "text": "\u0f40\u0f90",
+   "tags": [
+    "stack"
+   ],
+   "note": "ka with subjoined ka",
+   "revision": null
+  },
+  {
+   "name": "subjoined-ya",
+   "text": "\u0f62\u0f92\u0fb1",
+   "tags": [
+    "stack"
+   ],
+   "note": "ra, ga with subjoined ya",
+   "revision": null
+  },
+  {
+   "name": "stack-long",
+   "text": "\u0f56\u0f66\u0f92\u0fb2\u0f74\u0f66",
+   "tags": [
+    "stack"
+   ],
+   "note": "a long stack with vowel and suffix",
+   "revision": null
+  },
+  {
+   "name": "stack-three-subjoined",
+   "text": "\u0f66\u0f90\u0fb1\u0f72",
+   "tags": [
+    "stack"
+   ],
+   "note": "sa, subjoined ka, subjoined ya, vowel i",
+   "revision": null
+  },
+  {
+   "name": "vowel-i",
+   "text": "\u0f40\u0f72",
+   "tags": [
+    "vowel"
+   ],
+   "note": "vowel i (above)",
+   "revision": null
+  },
+  {
+   "name": "vowel-u",
+   "text": "\u0f40\u0f74",
+   "tags": [
+    "vowel"
+   ],
+   "note": "vowel u (below)",
+   "revision": null
+  },
+  {
+   "name": "vowels-e-o",
+   "text": "\u0f40\u0f7a\u0f40\u0f7c",
+   "tags": [
+    "vowel"
+   ],
+   "note": "vowels e and o",
+   "revision": null
+  },
+  {
+   "name": "two-vowels",
+   "text": "\u0f40\u0f71\u0f72",
+   "tags": [
+    "vowel",
+    "canonical-order"
+   ],
+   "note": "aa then i",
+   "revision": null
+  },
+  {
+   "name": "vowel-and-anusvara",
+   "text": "\u0f40\u0f74\u0f7e",
+   "tags": [
+    "vowel",
+    "signs"
+   ],
+   "note": "vowel u and anusvara",
+   "revision": null
+  },
+  {
+   "name": "subjoined-wa",
+   "text": "\u0f40\u0fad",
+   "tags": [
+    "stack"
+   ],
+   "note": "subjoined wa",
+   "revision": null
+  },
+  {
+   "name": "subjoined-then-vowel",
+   "text": "\u0f40\u0f90\u0f74",
+   "tags": [
+    "stack",
+    "vowel"
+   ],
+   "note": "subjoined letter then vowel",
+   "revision": null
+  },
+  {
+   "name": "om",
+   "text": "\u0f00",
+   "tags": [
+    "symbols"
+   ],
+   "note": "the precomposed om sign",
+   "revision": null
+  },
+  {
+   "name": "tsheg-syllables",
+   "text": "\u0f4f\u0f7c\u0f0b\u0f4f\u0f7c\u0f0b",
+   "tags": [
+    "words"
+   ],
+   "note": "syllables with tsheg",
+   "revision": null
+  },
+  {
+   "name": "word-bod-skad",
+   "text": "\u0f56\u0f7c\u0f51\u0f0b\u0f66\u0f90\u0f51\u0f0b",
+   "tags": [
+    "words"
+   ],
+   "note": "the Tibetan language",
+   "revision": null
+  },
+  {
+   "name": "digits",
+   "text": "\u0f20\u0f21\u0f22\u0f29",
+   "tags": [
+    "digits"
+   ],
+   "note": "Tibetan digits",
+   "revision": null
+  },
+  {
+   "name": "precomposed-aa-i",
+   "text": "\u0f40\u0f73",
+   "tags": [
+    "decompose"
+   ],
+   "note": "precomposed vowel 0F73",
+   "revision": null
+  },
+  {
+   "name": "precomposed-aa-reversed-i",
+   "text": "\u0f40\u0f81",
+   "tags": [
+    "decompose"
+   ],
+   "note": "precomposed vowel 0F81",
+   "revision": null
+  },
+  {
+   "name": "stack-ra-aa-i",
+   "text": "\u0f67\u0fb2\u0f71\u0f72",
+   "tags": [
+    "stack",
+    "vowel"
+   ],
+   "note": "ha with subjoined ra, aa and i",
+   "revision": null
+  }
+ ]
+}

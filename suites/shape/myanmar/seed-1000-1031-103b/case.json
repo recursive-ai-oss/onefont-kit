@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/myanmar/seed-1000-1031-103b",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/myanmar",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansMyanmar-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Mymr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 370, "cluster": 0, "ax": 618, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2, "cluster": 0, "ax": 1124, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 386, "cluster": 0, "ax": 594, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 380, "cluster": 0, "ax": 257, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

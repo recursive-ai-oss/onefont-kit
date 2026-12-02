@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/javanese/pangkon-zwj",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "joiner"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "ZWJ after the pangkon"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansJavanese-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Java",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 52, "cluster": 0, "ax": 915, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 110, "cluster": 0, "ax": 391, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 22, "cluster": 3, "ax": 1221, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

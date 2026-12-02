@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/thai/below-vowel-and-tone",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "stacking"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "a below vowel and a tone mark"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Thai",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 26, "cluster": 0, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 86, "cluster": 0, "ax": 0, "ay": 0, "dx": 9, "dy": 0},
+   {"gid": 39, "cluster": 0, "ax": 0, "ay": 0, "dx": -2, "dy": 0}
+  ]
+ }
+}
