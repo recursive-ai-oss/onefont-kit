@@ -1,0 +1,32 @@
+{
+ "id": "own:segment/line/mandatory/end-plain",
+ "suite": "segment",
+ "origin": "spec",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB3"
+ ],
+ "tags": [
+  "mandatory"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "written from UAX #14 17.0.0: LB3: the end of a text without a hard break is an allowed break"
+ },
+ "operation": {
+  "type": "segment",
+  "codepoints": [
+   97,
+   98
+  ],
+  "args": {
+   "kind": "line",
+   "mandatory": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   2
+  ],
+  "mandatory": []
+ }
+}

@@ -2,7 +2,8 @@
 
 The answer lists every break position in increasing order. The whole list is compared. A case that also
 states `mandatory` (line breaks only) compares the answer's `mandatory` list, which names the break
-positions where the line must end; an answer to a case that does not state it may leave it out.
+positions where the line must end; an answer to a case that does not state it may leave it out. A request with
+`args.after` asks for the first break after an index instead, and the answer's `next` is compared.
 """
 
 from . import is_int, not_ok
@@ -24,10 +25,21 @@ def _diff(name: str, want: list, got: list) -> str:
     return f"{name}: expected {want}, got {got} (missing {missing}, unexpected {extra})"
 
 
+def _judge_after(case, response, args):
+    got, want = response.get("next", "missing"), case.expect["next"][str(args["after"])]
+    if not is_int(got):
+        return f"next is not an integer: {got!r}"
+    if got != want:
+        return f"next after {args['after']}: expected {want}, got {got}"
+    return None
+
+
 def judge(case, response, args):
     bad = not_ok(response)
     if bad:
         return bad
+    if "after" in args:
+        return _judge_after(case, response, args)
     n = len(case.text)
     for name in ("breaks", "mandatory"):
         if name in response or name == "breaks":
