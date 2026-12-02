@@ -1,0 +1,41 @@
+{
+ "id": "own:shape/robust/gpos-directory-offset-past-end",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout",
+  "damaged"
+ ],
+ "provenance": {
+  "font": "robust/gpos-directory-offset-past-end.ttf",
+  "face": 0,
+  "font_sha256": "1906aeb69e51717663ed345180e41e8c40bbe10482b724e17ad772490f061070",
+  "note": "the GPOS directory entry's offset is past the end of the file",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHA\u0301\u0302",
+  "fonts": [
+   {
+    "path": "robust/gpos-directory-offset-past-end.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

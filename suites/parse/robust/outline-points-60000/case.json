@@ -1,0 +1,49 @@
+{
+ "id": "own:parse/robust/outline-points-60000",
+ "suite": "parse",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/glyf",
+  "https://learn.microsoft.com/typography/opentype/spec/cff",
+  "https://adobe-type-tools.github.io/font-tech-notes/pdfs/5177.Type2.pdf"
+ ],
+ "tags": [
+  "robust",
+  "outline",
+  "limit"
+ ],
+ "provenance": {
+  "font": "robust/glyf-limits.ttf",
+  "face": 0,
+  "font_sha256": "02ecc7506953f7debbbede54a1ae6b79b2567d14b102cc77b6bdb2bdbfba16ad",
+  "note": "glyph 2 of the synthetic TrueType font: points 60000; the outline is asked for",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [
+   {
+    "path": "robust/glyf-limits.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "queries": {
+    "metrics": [
+     "units_per_em",
+     "glyph_count",
+     "outline_format"
+    ],
+    "advances": [
+     2
+    ],
+    "outlines": [
+     2
+    ]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

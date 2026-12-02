@@ -1,0 +1,49 @@
+{
+ "id": "harfbuzz:shape/lookups/gpos-mark-base-a-m1-b-m2",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gpos",
+  "mark-base"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-liga"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1, "cluster": 0, "ax": 500, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 9, "cluster": 0, "ax": 0, "ay": 0, "dx": -250, "dy": 600},
+   {"gid": 2, "cluster": 2, "ax": 510, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 2, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

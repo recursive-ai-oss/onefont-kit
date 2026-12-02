@@ -1,0 +1,77 @@
+{
+ "id": "own:parse/robust/variable-avar-30000-pairs-per-axis-wght-700",
+ "suite": "parse",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-avar-30000-pairs-per-axis.ttf",
+  "face": 0,
+  "font_sha256": "635b2b77c032c70a1cefae95546e75bb9adccb438ac56819c9b2b1198c00d8a8",
+  "note": "avar with 30000 map pairs for each axis, random outputs, at wght 700",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [
+   {
+    "path": "robust/variable-avar-30000-pairs-per-axis.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "queries": {
+    "metrics": [
+     "units_per_em",
+     "glyph_count",
+     "outline_format"
+    ],
+    "cmap": [
+     65
+    ],
+    "axes": true,
+    "advances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "outlines": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "variations": {
+    "wght": 700
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

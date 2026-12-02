@@ -1,0 +1,51 @@
+{
+ "id": "harfbuzz:shape/lookups/gpos-mark-filtering-set-a-m2-m1",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gpos",
+  "mark-base",
+  "flags"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "UseMarkFilteringSet with set 0 = {m2} on mark-to-base: only m2 is placed."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-mark",
+    "-liga",
+    "ss05"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 1, "cluster": 0, "ax": 500, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 10, "cluster": 0, "ax": 0, "ay": 0, "dx": -250, "dy": -50},
+   {"gid": 9, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "own:shape/robust/gsub-cut-to-141-bytes",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout",
+  "damaged"
+ ],
+ "provenance": {
+  "font": "robust/gsub-cut-to-141-bytes.ttf",
+  "face": 0,
+  "font_sha256": "74f41312aaa77ae65cc388cd46afedd35a17dd8983d2ed34fcdc394248f85b86",
+  "note": "the GSUB table is only its first 141 of 424 bytes",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHA\u0301\u0302",
+  "fonts": [
+   {
+    "path": "robust/gsub-cut-to-141-bytes.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

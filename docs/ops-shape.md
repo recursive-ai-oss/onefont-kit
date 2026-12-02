@@ -120,10 +120,19 @@ An empty text gives an empty `glyphs` array.
 
 ### Errors
 
-`error` with a category is an answer only when a case expects it; no shaping case does today. A library that
-does not read variations answers `unsupported-variations` ([variations.md](variations.md#unsupported)); the
-case then fails, and the library's deviations record it. A library
-that cannot read the font answers `error`, which fails the case.
+`error` with a category is an answer only when a case expects it, and only `robust` cases (below) do. The
+categories:
+
+| Category | Meaning |
+|---|---|
+| `invalid-font` | the bytes are not a font the specification allows, or a table the shaper needs cannot be read |
+| `limit` | the run or the work it asks for is over a limit of the library (a run longer than its maximum length, a budget spent) |
+| `unsupported-format` | a valid font in a form the library does not read |
+| `unsupported-variations` | the request has `variations`, the font has an `fvar` table, and the library does not read variations ([variations.md](variations.md#unsupported)) |
+
+A library that does not read variations answers `unsupported-variations`; a case that expects glyphs then fails,
+and the library's deviations record it. A library that cannot read a font a case expects glyphs from answers
+`error`, which fails the case.
 
 ## Comparison
 
@@ -132,6 +141,21 @@ with `origins`),
 exactly. A failure reports the first differing glyph and prints both runs in `hb-shape`'s glyph-string form
 (`[gid=cluster@dx,dy+ax|...]`, offsets only when not both zero, a y advance only when not zero). With `runs`
 the number of runs, each run's `script` and each run's glyphs are compared.
+
+### Robust mode
+
+A case with `"expect": {"robust": true}` carries no glyphs. The font or the run is hostile or beyond any sensible
+size: a lookup that applies itself, lookups that multiply the glyph count, a chain of extension subtables a
+thousand deep, a coverage table of tens of thousands of glyphs, marks attached in a cycle, a table cut short or
+damaged byte by byte, a variable font whose `fvar`, `avar`, `gvar`, `HVAR` or `MVAR` lies about its counts, a run
+of 100,000 characters. An answer passes when it is `ok` (with well-formed glyphs, whatever they are) or an `error`
+in the categories above. A `crash`, an `unsupported`, an error of another category, an answer that is not
+well-formed, or no answer within the adapter's time limit fails. This is a named, narrower comparison: it checks
+that a library survives, not what it answers, and it does not judge where a library draws its limits. The time limit
+is the judge of hangs, so a case is built to finish at once in a library that bounds its work.
+
+The robust cases are `suites/shape/robust/`, ids `own:shape/robust/<name>`; the same fonts and the damaged variable
+fonts also feed `parse` and `fallback` robust cases ([ops-parse.md](ops-parse.md), [ops-fallback.md](ops-fallback.md)).
 
 ## Cases
 
@@ -150,6 +174,7 @@ versions, and for an input taken from a library's own tests the revision it came
 | `variable` | `NotoSans-Variable-Subset.ttf` | the TrueType variable font at the default instance and at `variations` (axis ends, a named instance, an `avar`-moved value, two axes, a clamped value, an axis the font lacks), with kerning, ligatures and composites at an instance |
 | `variable-cff2` | `NotoSansCJK-Variable-Subset.otf` | the `CFF2` variable font at the default instance and at `wght` values (CJK advances from `HVAR`, `palt` at an instance) |
 | `control` | `NotoSansArabic-Subset-Regular.ttf`, `NotoSans-Bidi-Subset.ttf`, the Devanagari, Thai, Bengali, Hebrew, Latin and CJK subsets | `script_mode` forced and inferred, `runs` with a carried script, and `origins` (ligatures, reordered and split vowel signs, reph, marks, missing glyphs) |
+| `lookups` | `lookups/*.ttf`, eight synthetic fonts ([recording.md](recording.md#the-lookup-fonts)) | one case per lookup type, subtable format and lookup flag, with the texts that exercise them (extension and nested lookups, reverse chaining, ligature components with marks, cursive chains, GDEF edge cases); right-to-left runs are written in Hebrew letters the fonts map to the same glyphs |
 | `mixed` | `NotoSans-Bidi-Subset.ttf` | texts of several scripts shaped as one run of one direction, with the script the case names |
 | `devanagari`, `bengali`, `gurmukhi`, `gujarati`, `oriya`, `tamil`, `telugu`, `kannada`, `malayalam`, `sinhala` | the script's `NotoSans<Script>-Subset-Regular.ttf` | words and sequences from a library's test texts, plus sequences the Microsoft script documents call out: reph, pre-base and split vowel signs, half forms, below- and post-base forms, nukta, ZWJ and ZWNJ, broken clusters with a dotted circle, switching features off |
 | `balinese`, `javanese` | `NotoSansBalinese-Subset-Regular.ttf`, `NotoSansJavanese-Subset-Regular.ttf` | Universal Shaping Engine scripts: stacks and virama, ZWJ and ZWNJ, vowel signs, final signs, medials, broken clusters (a dotted circle) |

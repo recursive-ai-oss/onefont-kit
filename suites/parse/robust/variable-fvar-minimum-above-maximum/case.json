@@ -1,0 +1,74 @@
+{
+ "id": "own:parse/robust/variable-fvar-minimum-above-maximum",
+ "suite": "parse",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-fvar-minimum-above-maximum.ttf",
+  "face": 0,
+  "font_sha256": "e191dc0f446e9b719ce3c357b0b138678d84ad94a17e9abadd9f266fe52bc6a8",
+  "note": "the first axis has minimum 900, default 400, maximum 100",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [
+   {
+    "path": "robust/variable-fvar-minimum-above-maximum.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "queries": {
+    "metrics": [
+     "units_per_em",
+     "glyph_count",
+     "outline_format"
+    ],
+    "cmap": [
+     65
+    ],
+    "axes": true,
+    "advances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "outlines": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

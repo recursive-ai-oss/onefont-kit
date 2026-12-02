@@ -56,6 +56,8 @@ class SuiteTests(unittest.TestCase):
         cs = cases.load_suite("fallback")
         self.assertGreaterEqual(len(cs), 20)
         for c in cs:
+            if "robust" in c.expect:
+                continue
             full = dict(answer(c.expect["runs"]))
             if "run_glyphs" in c.expect:
                 full["run_glyphs"] = c.expect["run_glyphs"]

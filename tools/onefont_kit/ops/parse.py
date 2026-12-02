@@ -10,7 +10,7 @@ from . import is_int, not_ok
 
 NAME = "parse"
 
-ERROR_CLASSES = ("invalid-font", "unsupported-format", "unsupported-variations", "face-index-out-of-range")
+ERROR_CLASSES = ("invalid-font", "unsupported-format", "unsupported-variations", "face-index-out-of-range", "limit")
 TABLE_TAG_LEN = 4
 ROLES = ("family", "subfamily", "full", "postscript")
 METRICS = (

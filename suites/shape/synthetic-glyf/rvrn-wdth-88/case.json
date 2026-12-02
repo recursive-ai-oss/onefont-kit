@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/synthetic-glyf/rvrn-wdth-88",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2#featurevariations-table",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar"
+ ],
+ "tags": [
+  "variations"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "witness": "fontTools 4.69.1 instancer",
+  "note": "wdth 88 is above -0.5: B stays"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "synthetic/OneFontKit-Glyf.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wdth": 88
+   }
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 4, "cluster": 0, "ax": 528, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 2, "cluster": 1, "ax": 563, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

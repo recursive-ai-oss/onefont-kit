@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/variable-mvar-record-size-zero",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-mvar-record-size-zero.ttf",
+  "face": 0,
+  "font_sha256": "8ae608e0d25939ed9bfab5c6e80a747e878ea149abe9a74a771dacbb88a1ee5f",
+  "note": "MVAR's value record size is 0",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "robust/variable-mvar-record-size-zero.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

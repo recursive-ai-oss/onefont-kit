@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/lookups/gsub-alternate-1",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gsub",
+  "alternate"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "Alternate substitution: value N picks alternate N; a value past the set leaves the glyph."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-liga",
+    "ss04"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 15, "cluster": 0, "ax": 801, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 18, "cluster": 1, "ax": 811, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

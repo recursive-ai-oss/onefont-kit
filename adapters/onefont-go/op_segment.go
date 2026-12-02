@@ -9,6 +9,7 @@ func opSegment(req *request) ([]byte, error) {
 	var args struct {
 		Kind      string `json:"kind"`
 		Mandatory bool   `json:"mandatory"`
+		After     *int   `json:"after"`
 	}
 	if err := req.decodeArgs(&args); err != nil {
 		return nil, err
@@ -22,6 +23,7 @@ func opSegment(req *request) ([]byte, error) {
 	var runeText []rune
 	var text string
 	var toCP func(int) int
+	var byteOff []int
 	if surrogates {
 		runeText = make([]rune, len(cps))
 		for i, c := range cps {
@@ -29,10 +31,41 @@ func opSegment(req *request) ([]byte, error) {
 		}
 		toCP = func(p int) int { return p }
 	} else {
-		b, offsets := utf8Text(cps)
+		var b []byte
+		b, byteOff = utf8Text(cps)
 		text = string(b)
-		m := byteToCodePoint(offsets)
+		m := byteToCodePoint(byteOff)
 		toCP = func(p int) int { return m[p] }
+	}
+
+	if args.After != nil {
+		if args.Kind != "word" && args.Kind != "sentence" {
+			return nil, unsupported("after for kind " + args.Kind)
+		}
+		n := len(cps)
+		after := *args.After
+		var next int
+		switch {
+		case after >= n:
+			next = n
+		case surrogates && args.Kind == "word":
+			next = s.NextWordBreakRunes(runeText, after)
+		case surrogates:
+			next = s.NextSentenceBreakRunes(runeText, after)
+		default:
+			// The library walks in bytes; the case's positions are code points.
+			var b int
+			if args.Kind == "word" {
+				b = s.NextWordBreak(text, byteOff[after])
+			} else {
+				b = s.NextSentenceBreak(text, byteOff[after])
+			}
+			next = toCP(b)
+		}
+		var w jw
+		w.key("next")
+		w.int(next)
+		return w.b, nil
 	}
 
 	var breaks []int

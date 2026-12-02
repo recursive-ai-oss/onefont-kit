@@ -1,0 +1,9 @@
+The fonts in this directory that say "our own synthetic design" in ../SOURCE.md were made for this kit by
+tools/record/robust.py from byte arithmetic alone. Their author, Recursive AI, LLC, dedicates them to the public
+domain under the Creative Commons CC0 1.0 Universal Public Domain Dedication:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+To the extent possible under law, the author has waived all copyright and related or neighbouring rights to them.
+
+The variable-* fonts in this directory are byte edits of NotoSans-Variable-Subset.ttf and keep its licence, the
+SIL Open Font License 1.1 (../OFL.txt).

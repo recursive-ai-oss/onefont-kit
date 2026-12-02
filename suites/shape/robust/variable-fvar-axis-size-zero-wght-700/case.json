@@ -1,0 +1,43 @@
+{
+ "id": "own:shape/robust/variable-fvar-axis-size-zero-wght-700",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "hostile/variable-fvar-axis-size-zero.ttf",
+  "face": 0,
+  "font_sha256": "aed2691cc1a7f2403ffc1f32f6f62c44e311135eb5e2ca425eef867b3958b5bf",
+  "note": "variable-fvar-axis-size-zero.ttf from the hostile corpus, shaped at wght 700",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "hostile/variable-fvar-axis-size-zero.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 700
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

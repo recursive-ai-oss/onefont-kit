@@ -34,3 +34,11 @@ def not_ok(response: dict) -> str | None:
 
 def is_int(v) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
+
+
+def refusal_failure(response: dict, categories) -> str | None:
+    """For a `robust` case and a response that is not `ok`: None when it is a clean refusal (an `error` in one of
+    the operation's categories), else why it is not."""
+    if response.get("status") == "error" and (response.get("error") or {}).get("category") in categories:
+        return None
+    return not_ok(response) or f"error outside {', '.join(categories)}"

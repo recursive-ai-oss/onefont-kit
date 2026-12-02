@@ -1,0 +1,51 @@
+{
+ "id": "harfbuzz:shape/synthetic-glyf/mark-anchors-wdth-125-wght-300",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2#featurevariations-table",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar"
+ ],
+ "tags": [
+  "variations"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "witness": "fontTools 4.69.1 instancer",
+  "note": "both axes move the anchors"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "synthetic/OneFontKit-Glyf.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wdth": 125,
+    "wght": 300
+   }
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 4, "cluster": 0, "ax": 720, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 11, "cluster": 0, "ax": 0, "ay": 0, "dx": -210, "dy": -26},
+   {"gid": 3, "cluster": 2, "ax": 364, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 11, "cluster": 2, "ax": 0, "ay": 0, "dx": 146, "dy": -26}
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "own:parse/onefontkit-cff2/outlines",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/glyf", "https://learn.microsoft.com/typography/opentype/spec/cff"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2.otf",
+  "face": 0,
+  "font_sha256": "b33a84a3c43b948a76eb9732464e7b6fdba5d039134d9c51e9cfaec7f8afcb10",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "outlines": [0, 1, 2, 3, 4, 5]
+   }
+  }
+ },
+ "expect": {
+  "outlines": {
+   "0": [["M", 50, 0], ["L", 450, 0], ["L", 450, 700], ["L", 50, 700], ["Z"]],
+   "1": [["M", 0, 0], ["L", 300, 0], ["L", 300, 700], ["L", 0, 700], ["Z"]],
+   "2": [["M", 0, 0], ["L", 300, 0], ["L", 300, 700], ["L", 0, 700], ["Z"]],
+   "3": [["M", 0, 0], ["L", 300, 0], ["L", 340, 700], ["L", 0, 700], ["Z"]],
+   "4": [["M", 50, 0], ["L", 250, 0], ["L", 250, 500], ["L", 50, 500], ["Z"]],
+   "5": [["M", 0, 0], ["L", 280, 0], ["L", 280, 600], ["L", 0, 600], ["Z"]]
+  }
+ }
+}

@@ -1,0 +1,6798 @@
+{
+ "font": {
+  "path": "lookups/gsub-types.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "tags": [
+  "lookups"
+ ],
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "cases": [
+  {
+   "name": "gsub-types-control-no-features",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "control"
+   ],
+   "note": "No feature on: none of the font's lookups runs, so the glyphs are the nominal ones."
+  },
+  {
+   "name": "gsub-single-format1-abcd",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [
+    "-liga",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "single",
+    "format1"
+   ],
+   "note": "Single substitution format 1: every output is its input plus one delta."
+  },
+  {
+   "name": "gsub-single-format1-c",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "c",
+   "features": [
+    "-liga",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "single",
+    "format1"
+   ],
+   "note": "Single substitution format 1: every output is its input plus one delta."
+  },
+  {
+   "name": "gsub-single-format2-abc",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-liga",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "single",
+    "format2"
+   ],
+   "note": "Single substitution format 2: an explicit output glyph per input."
+  },
+  {
+   "name": "gsub-single-format2-aad",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "aad",
+   "features": [
+    "-liga",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "single",
+    "format2"
+   ],
+   "note": "Single substitution format 2: an explicit output glyph per input."
+  },
+  {
+   "name": "gsub-single-two-subtables-abcd",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [
+    "-liga",
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "single",
+    "subtables"
+   ],
+   "note": "One lookup with two subtables: the first that covers the glyph decides; a is in both and the first wins, b only in the second."
+  },
+  {
+   "name": "gsub-multiple-abcd",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [
+    "-liga",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "multiple"
+   ],
+   "note": "Multiple substitution: one glyph into two, three and one."
+  },
+  {
+   "name": "gsub-multiple-c",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "c",
+   "features": [
+    "-liga",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "multiple"
+   ],
+   "note": "Multiple substitution: one glyph into two, three and one."
+  },
+  {
+   "name": "gsub-multiple-b",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "b",
+   "features": [
+    "-liga",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "multiple"
+   ],
+   "note": "Multiple substitution: one glyph into two, three and one."
+  },
+  {
+   "name": "gsub-alternate-1",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "alternate"
+   ],
+   "note": "Alternate substitution: value N picks alternate N; a value past the set leaves the glyph."
+  },
+  {
+   "name": "gsub-alternate-2",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "ss04=2"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "alternate"
+   ],
+   "note": "Alternate substitution: value N picks alternate N; a value past the set leaves the glyph."
+  },
+  {
+   "name": "gsub-alternate-3",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "ss04=3"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "alternate"
+   ],
+   "note": "Alternate substitution: value N picks alternate N; a value past the set leaves the glyph."
+  },
+  {
+   "name": "gsub-alternate-4",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "ss04=4"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "alternate"
+   ],
+   "note": "Alternate substitution: value N picks alternate N; a value past the set leaves the glyph."
+  },
+  {
+   "name": "gsub-alternate-only-one",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "b",
+   "features": [
+    "-liga",
+    "ss04=2"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "alternate"
+   ],
+   "note": "b has a single alternate: value 2 is out of range."
+  },
+  {
+   "name": "gsub-alternate-salt",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "salt=2"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "alternate"
+   ],
+   "note": "The same lookup reached through salt."
+  },
+  {
+   "name": "gsub-alternate-off",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "ss04=0"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "alternate"
+   ],
+   "note": "Value 0 is off."
+  },
+  {
+   "name": "gsub-ligature-liga-abc",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "Ligature substitution, longest ligature listed first; liga is on by default."
+  },
+  {
+   "name": "gsub-ligature-liga-ab",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "Ligature substitution, longest ligature listed first; liga is on by default."
+  },
+  {
+   "name": "gsub-ligature-liga-ac",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ac",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "Ligature substitution, longest ligature listed first; liga is on by default."
+  },
+  {
+   "name": "gsub-ligature-liga-abd",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abd",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "Ligature substitution, longest ligature listed first; liga is on by default."
+  },
+  {
+   "name": "gsub-ligature-liga-acb",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "acb",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "Ligature substitution, longest ligature listed first; liga is on by default."
+  },
+  {
+   "name": "gsub-ligature-liga-a",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "Ligature substitution, longest ligature listed first; liga is on by default."
+  },
+  {
+   "name": "gsub-ligature-liga-abcabc",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abcabc",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "Ligature substitution, longest ligature listed first; liga is on by default."
+  },
+  {
+   "name": "gsub-ligature-liga-off",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "liga off."
+  },
+  {
+   "name": "gsub-ligature-rtl",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "\u05d0\u05d1\u05d2",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Ligatures match in logical order in a right-to-left run."
+  },
+  {
+   "name": "gsub-ligature-short-first-abc",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-liga",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "The first ligature of the set that matches wins, so ab is taken before abc; a ligature of one component (d) is a single substitution."
+  },
+  {
+   "name": "gsub-ligature-short-first-ab",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "The first ligature of the set that matches wins, so ab is taken before abc; a ligature of one component (d) is a single substitution."
+  },
+  {
+   "name": "gsub-ligature-short-first-d",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "d",
+   "features": [
+    "-liga",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "The first ligature of the set that matches wins, so ab is taken before abc; a ligature of one component (d) is a single substitution."
+  },
+  {
+   "name": "gsub-ligature-short-first-dab",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "dab",
+   "features": [
+    "-liga",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "ligature"
+   ],
+   "note": "The first ligature of the set that matches wins, so ab is taken before abc; a ligature of one component (d) is a single substitution."
+  },
+  {
+   "name": "gsub-extension-single-abcd",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [
+    "-liga",
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "extension"
+   ],
+   "note": "Extension lookup (type 7) wrapping two single substitution subtables."
+  },
+  {
+   "name": "gsub-extension-single-ab",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "extension"
+   ],
+   "note": "Extension lookup (type 7) wrapping two single substitution subtables."
+  },
+  {
+   "name": "gsub-extension-multiple",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping multiple substitution."
+  },
+  {
+   "name": "gsub-extension-alternate-1",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [
+    "-liga",
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping alternate substitution."
+  },
+  {
+   "name": "gsub-extension-alternate-3",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [
+    "-liga",
+    "ss10=3"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping alternate substitution, third alternate."
+  },
+  {
+   "name": "gsub-extension-ligature",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss11",
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping ligature substitution."
+  },
+  {
+   "name": "gsub-extension-reverse",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "aad",
+   "features": [
+    "-liga",
+    "ss16"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "extension",
+    "reverse"
+   ],
+   "note": "Extension lookup wrapping reverse chaining substitution."
+  },
+  {
+   "name": "gsub-reverse-cascade-aaac",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "aaac",
+   "features": [
+    "-liga",
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining single substitution (type 8) runs from the end of the run, so each a sees its neighbour's new form; run forward only the last a before c would change."
+  },
+  {
+   "name": "gsub-reverse-cascade-aac",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "aac",
+   "features": [
+    "-liga",
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining single substitution (type 8) runs from the end of the run, so each a sees its neighbour's new form; run forward only the last a before c would change."
+  },
+  {
+   "name": "gsub-reverse-cascade-ac",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ac",
+   "features": [
+    "-liga",
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining single substitution (type 8) runs from the end of the run, so each a sees its neighbour's new form; run forward only the last a before c would change."
+  },
+  {
+   "name": "gsub-reverse-cascade-aaa",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "aaa",
+   "features": [
+    "-liga",
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining single substitution (type 8) runs from the end of the run, so each a sees its neighbour's new form; run forward only the last a before c would change."
+  },
+  {
+   "name": "gsub-reverse-cascade-caa",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "caa",
+   "features": [
+    "-liga",
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining single substitution (type 8) runs from the end of the run, so each a sees its neighbour's new form; run forward only the last a before c would change."
+  },
+  {
+   "name": "gsub-reverse-context-abc",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-liga",
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining with backtrack and lookahead coverage."
+  },
+  {
+   "name": "gsub-reverse-context-abbc",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abbc",
+   "features": [
+    "-liga",
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining with backtrack and lookahead coverage."
+  },
+  {
+   "name": "gsub-reverse-context-dbc",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "dbc",
+   "features": [
+    "-liga",
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining with backtrack and lookahead coverage."
+  },
+  {
+   "name": "gsub-reverse-context-ab",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-liga",
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining with backtrack and lookahead coverage."
+  },
+  {
+   "name": "gsub-reverse-context-bc",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "bc",
+   "features": [
+    "-liga",
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining with backtrack and lookahead coverage."
+  },
+  {
+   "name": "gsub-reverse-context-abcabc",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abcabc",
+   "features": [
+    "-liga",
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "reverse"
+   ],
+   "note": "Reverse chaining with backtrack and lookahead coverage."
+  },
+  {
+   "name": "gsub-order-lookup-list",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [
+    "-liga",
+    "ss01",
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "order"
+   ],
+   "note": "Lookups run in lookup-list order: single1 (index 1) makes a.alt, then late (index 16) makes x2."
+  },
+  {
+   "name": "gsub-order-lookup-list-features-swapped",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [
+    "-liga",
+    "ss14",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "order"
+   ],
+   "note": "The order the features are named in changes nothing."
+  },
+  {
+   "name": "gsub-order-earlier-lookup",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [
+    "-liga",
+    "ss01",
+    "ss15"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "order"
+   ],
+   "note": "pre (index 0) runs before single1 and finds no a.alt to change."
+  },
+  {
+   "name": "gsub-order-earlier-lookup-features-swapped",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [
+    "-liga",
+    "ss15",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "order"
+   ],
+   "note": "As above, features named the other way round."
+  },
+  {
+   "name": "gsub-order-feature-lists-lookups-reversed",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [
+    "-liga",
+    "ss17"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "order"
+   ],
+   "note": "A feature that names its lookups out of list order still runs them in list order."
+  },
+  {
+   "name": "gsub-order-late-alone",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [
+    "-liga",
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "order"
+   ],
+   "note": "late alone finds no a.alt."
+  },
+  {
+   "name": "gsub-order-two-features-lookup-order",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-liga",
+    "ss03",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "order"
+   ],
+   "note": "single1 (index 1) runs before multiple (index 3): the multiple lookup then finds nothing it covers."
+  },
+  {
+   "name": "gsub-order-two-features-lookup-order-2",
+   "font": {
+    "path": "lookups/gsub-types.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-liga",
+    "ss01",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "order"
+   ],
+   "note": "Same, features named the other way round."
+  },
+  {
+   "name": "gsub-context-control",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abcde",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "control"
+   ],
+   "note": "No feature on."
+  },
+  {
+   "name": "gsub-context1-abc",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format1"
+   ],
+   "note": "Context substitution format 1 (glyph sequences): the first rule of the set that matches wins; nested lookups at sequence indices."
+  },
+  {
+   "name": "gsub-context1-abe",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abe",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format1"
+   ],
+   "note": "Context substitution format 1 (glyph sequences): the first rule of the set that matches wins; nested lookups at sequence indices."
+  },
+  {
+   "name": "gsub-context1-cd",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "cd",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format1"
+   ],
+   "note": "Context substitution format 1 (glyph sequences): the first rule of the set that matches wins; nested lookups at sequence indices."
+  },
+  {
+   "name": "gsub-context1-abcd",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format1"
+   ],
+   "note": "Context substitution format 1 (glyph sequences): the first rule of the set that matches wins; nested lookups at sequence indices."
+  },
+  {
+   "name": "gsub-context1-ce",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ce",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format1"
+   ],
+   "note": "Context substitution format 1 (glyph sequences): the first rule of the set that matches wins; nested lookups at sequence indices."
+  },
+  {
+   "name": "gsub-context1-aab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "aab",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format1"
+   ],
+   "note": "Context substitution format 1 (glyph sequences): the first rule of the set that matches wins; nested lookups at sequence indices."
+  },
+  {
+   "name": "gsub-context2-acd",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "acd",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format2"
+   ],
+   "note": "Context substitution format 2 (class sequences, class 0 for glyphs the class definition omits)."
+  },
+  {
+   "name": "gsub-context2-bcd",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "bcd",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format2"
+   ],
+   "note": "Context substitution format 2 (class sequences, class 0 for glyphs the class definition omits)."
+  },
+  {
+   "name": "gsub-context2-bc",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "bc",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format2"
+   ],
+   "note": "Context substitution format 2 (class sequences, class 0 for glyphs the class definition omits)."
+  },
+  {
+   "name": "gsub-context2-ac",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ac",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format2"
+   ],
+   "note": "Context substitution format 2 (class sequences, class 0 for glyphs the class definition omits)."
+  },
+  {
+   "name": "gsub-context2-abb",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abb",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format2"
+   ],
+   "note": "Context substitution format 2 (class sequences, class 0 for glyphs the class definition omits)."
+  },
+  {
+   "name": "gsub-context2-ce",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ce",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format2"
+   ],
+   "note": "Context substitution format 2 (class sequences, class 0 for glyphs the class definition omits)."
+  },
+  {
+   "name": "gsub-context2-de",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "de",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format2"
+   ],
+   "note": "Context substitution format 2 (class sequences, class 0 for glyphs the class definition omits)."
+  },
+  {
+   "name": "gsub-context2-ae",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ae",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format2"
+   ],
+   "note": "Context substitution format 2 (class sequences, class 0 for glyphs the class definition omits)."
+  },
+  {
+   "name": "gsub-context2-ee",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ee",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format2"
+   ],
+   "note": "Context substitution format 2 (class sequences, class 0 for glyphs the class definition omits)."
+  },
+  {
+   "name": "gsub-context3-abd",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abd",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format3"
+   ],
+   "note": "Context substitution format 3 (one coverage table per input position)."
+  },
+  {
+   "name": "gsub-context3-acd",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "acd",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format3"
+   ],
+   "note": "Context substitution format 3 (one coverage table per input position)."
+  },
+  {
+   "name": "gsub-context3-aad",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "aad",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format3"
+   ],
+   "note": "Context substitution format 3 (one coverage table per input position)."
+  },
+  {
+   "name": "gsub-context3-ab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "format3"
+   ],
+   "note": "Context substitution format 3 (one coverage table per input position)."
+  },
+  {
+   "name": "gsub-context-nested-grow-then-index",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "A nested lookup that grows the run (a becomes aa), then a second record at index 1; the index counts in the run as it now is."
+  },
+  {
+   "name": "gsub-context-nested-index-then-grow",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "The same records in the other order: b is changed at index 1 first, then a grows."
+  },
+  {
+   "name": "gsub-chain1-cdae",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "cdae",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained context format 1: the backtrack sequence is given nearest glyph first."
+  },
+  {
+   "name": "gsub-chain1-dcae",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "dcae",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained context format 1: the backtrack sequence is given nearest glyph first."
+  },
+  {
+   "name": "gsub-chain1-cdab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "cdab",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained context format 1: the backtrack sequence is given nearest glyph first."
+  },
+  {
+   "name": "gsub-chain1-bb",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "bb",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained context format 1: the backtrack sequence is given nearest glyph first."
+  },
+  {
+   "name": "gsub-chain1-dae",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "dae",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained context format 1: the backtrack sequence is given nearest glyph first."
+  },
+  {
+   "name": "gsub-chain1-cdaa",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "cdaa",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained context format 1: the backtrack sequence is given nearest glyph first."
+  },
+  {
+   "name": "gsub-chain2-ace",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ace",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained context format 2: three class definitions (backtrack, input, lookahead)."
+  },
+  {
+   "name": "gsub-chain2-bde",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "bde",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained context format 2: three class definitions (backtrack, input, lookahead)."
+  },
+  {
+   "name": "gsub-chain2-ade",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ade",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained context format 2: three class definitions (backtrack, input, lookahead)."
+  },
+  {
+   "name": "gsub-chain2-cde",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "cde",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained context format 2: three class definitions (backtrack, input, lookahead)."
+  },
+  {
+   "name": "gsub-chain2-ac",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ac",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained context format 2: three class definitions (backtrack, input, lookahead)."
+  },
+  {
+   "name": "gsub-chain2-acee",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "acee",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained context format 2: three class definitions (backtrack, input, lookahead)."
+  },
+  {
+   "name": "gsub-chain3-cadea",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "cadea",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format3"
+   ],
+   "note": "Chained context format 3: a coverage table per position; backtrack coverages nearest first."
+  },
+  {
+   "name": "gsub-chain3-cbdea",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "cbdea",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format3"
+   ],
+   "note": "Chained context format 3: a coverage table per position; backtrack coverages nearest first."
+  },
+  {
+   "name": "gsub-chain3-adea",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "adea",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format3"
+   ],
+   "note": "Chained context format 3: a coverage table per position; backtrack coverages nearest first."
+  },
+  {
+   "name": "gsub-chain3-cadee",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "cadee",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format3"
+   ],
+   "note": "Chained context format 3: a coverage table per position; backtrack coverages nearest first."
+  },
+  {
+   "name": "gsub-chain3-cadeacadea",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "cadeacadea",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "format3"
+   ],
+   "note": "Chained context format 3: a coverage table per position; backtrack coverages nearest first."
+  },
+  {
+   "name": "gsub-context-nested-depth2-ab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "A context lookup whose nested lookup is itself a context lookup."
+  },
+  {
+   "name": "gsub-context-nested-depth2-aab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "aab",
+   "features": [
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "A context lookup whose nested lookup is itself a context lookup."
+  },
+  {
+   "name": "gsub-context-nested-depth2-ba",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ba",
+   "features": [
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "A context lookup whose nested lookup is itself a context lookup."
+  },
+  {
+   "name": "gsub-context-mixed-formats-abc",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "subtables"
+   ],
+   "note": "One lookup of three context subtables (formats 1, 2, 3): a subtable that covers the first glyph but matches no rule falls through to the next."
+  },
+  {
+   "name": "gsub-context-mixed-formats-ad",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ad",
+   "features": [
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "subtables"
+   ],
+   "note": "One lookup of three context subtables (formats 1, 2, 3): a subtable that covers the first glyph but matches no rule falls through to the next."
+  },
+  {
+   "name": "gsub-context-mixed-formats-abe",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abe",
+   "features": [
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "subtables"
+   ],
+   "note": "One lookup of three context subtables (formats 1, 2, 3): a subtable that covers the first glyph but matches no rule falls through to the next."
+  },
+  {
+   "name": "gsub-context-mixed-formats-abd",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abd",
+   "features": [
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "subtables"
+   ],
+   "note": "One lookup of three context subtables (formats 1, 2, 3): a subtable that covers the first glyph but matches no rule falls through to the next."
+  },
+  {
+   "name": "gsub-context-two-records-at-one-index",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss11"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "Two records at index 0: a becomes a.1, then a.1 becomes e.1."
+  },
+  {
+   "name": "gsub-context-extension-format3",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping context format 3."
+  },
+  {
+   "name": "gsub-chain-extension-format1-abc",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping chained context format 1."
+  },
+  {
+   "name": "gsub-chain-extension-format1-ab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "chain",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping chained context format 1."
+  },
+  {
+   "name": "gsub-context-nested-ligature-ab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "A nested ligature lookup."
+  },
+  {
+   "name": "gsub-context-nested-ligature-aab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "aab",
+   "features": [
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "A nested ligature lookup."
+  },
+  {
+   "name": "gsub-context-nested-ligature-abab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abab",
+   "features": [
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "A nested ligature lookup."
+  },
+  {
+   "name": "gsub-context-index-past-input-ab",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss15"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "A record whose sequence index lies past the matched input does nothing."
+  },
+  {
+   "name": "gsub-context-index-past-input-abc",
+   "font": {
+    "path": "lookups/gsub-context.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "ss15"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "context",
+    "nested"
+   ],
+   "note": "A record whose sequence index lies past the matched input does nothing."
+  },
+  {
+   "name": "gsub-flag-ss01-ab",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "none"
+   ],
+   "note": "Ligature a+b, no flags: nothing may stand between the components."
+  },
+  {
+   "name": "gsub-flag-ss01-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "none"
+   ],
+   "note": "Ligature a+b, no flags: nothing may stand between the components."
+  },
+  {
+   "name": "gsub-flag-ss02-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class."
+  },
+  {
+   "name": "gsub-flag-ss02-two-marks",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class."
+  },
+  {
+   "name": "gsub-flag-ss02-m4-is-a-base",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0303b",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class."
+  },
+  {
+   "name": "gsub-flag-ss02-d-has-no-class",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "adb",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class."
+  },
+  {
+   "name": "gsub-flag-ss02-mark-after",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "ab\u0300",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class."
+  },
+  {
+   "name": "gsub-flag-ss03-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2."
+  },
+  {
+   "name": "gsub-flag-ss03-m2",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0301b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2."
+  },
+  {
+   "name": "gsub-flag-ss03-m3",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0302b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2."
+  },
+  {
+   "name": "gsub-flag-ss03-m1-m2",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2."
+  },
+  {
+   "name": "gsub-flag-ss03-m2-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0301\u0300b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2."
+  },
+  {
+   "name": "gsub-flag-ss04-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped."
+  },
+  {
+   "name": "gsub-flag-ss04-m2",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0301b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped."
+  },
+  {
+   "name": "gsub-flag-ss04-m2-m3",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0301\u0302b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped."
+  },
+  {
+   "name": "gsub-flag-ss04-m1-m2",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped."
+  },
+  {
+   "name": "gsub-flag-ss05-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set-beats-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1 and UseMarkFilteringSet with set 1 = {m2}: the set decides and the attachment type is ignored, so m2 (class 2) blocks and m1 (class 1) is skipped."
+  },
+  {
+   "name": "gsub-flag-ss05-m2",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0301b",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set-beats-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1 and UseMarkFilteringSet with set 1 = {m2}: the set decides and the attachment type is ignored, so m2 (class 2) blocks and m1 (class 1) is skipped."
+  },
+  {
+   "name": "gsub-flag-ss05-m1-m2",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set-beats-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1 and UseMarkFilteringSet with set 1 = {m2}: the set decides and the attachment type is ignored, so m2 (class 2) blocks and m1 (class 1) is skipped."
+  },
+  {
+   "name": "gsub-flag-ss05-m3",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0302b",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set-beats-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1 and UseMarkFilteringSet with set 1 = {m2}: the set decides and the attachment type is ignored, so m2 (class 2) blocks and m1 (class 1) is skipped."
+  },
+  {
+   "name": "gsub-flag-ss06-plain",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF."
+  },
+  {
+   "name": "gsub-flag-ss06-a-between",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300a\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF."
+  },
+  {
+   "name": "gsub-flag-ss06-d-between",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300d\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF."
+  },
+  {
+   "name": "gsub-flag-ss06-m4-between",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0303\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF."
+  },
+  {
+   "name": "gsub-flag-ss06-two-bases",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300ab\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF."
+  },
+  {
+   "name": "gsub-flag-ss07-plain",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0301",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "none"
+   ],
+   "note": "The same mark ligature with no flags."
+  },
+  {
+   "name": "gsub-flag-ss07-a-between",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300a\u0301",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "none"
+   ],
+   "note": "The same mark ligature with no flags."
+  },
+  {
+   "name": "gsub-flag-ss08-aabc",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "aabc",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-ligatures"
+   ],
+   "note": "IgnoreLigatures: the first lookup makes the ligature lig_ab, the second ligates a and c across it."
+  },
+  {
+   "name": "gsub-flag-ss08-abc",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-ligatures"
+   ],
+   "note": "IgnoreLigatures: the first lookup makes the ligature lig_ab, the second ligates a and c across it."
+  },
+  {
+   "name": "gsub-flag-ss08-aac",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "aac",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-ligatures"
+   ],
+   "note": "IgnoreLigatures: the first lookup makes the ligature lig_ab, the second ligates a and c across it."
+  },
+  {
+   "name": "gsub-flag-ss09-marks",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0301\u0302",
+   "features": [
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-attachment-type-single"
+   ],
+   "note": "MarkAttachmentType 1 on a single substitution: the flag decides which glyphs the lookup looks at, not only what lies between."
+  },
+  {
+   "name": "gsub-flag-ss09-m2",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0301",
+   "features": [
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-attachment-type-single"
+   ],
+   "note": "MarkAttachmentType 1 on a single substitution: the flag decides which glyphs the lookup looks at, not only what lies between."
+  },
+  {
+   "name": "gsub-flag-ss10-marks",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0301\u0302",
+   "features": [
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set-single"
+   ],
+   "note": "UseMarkFilteringSet on a single substitution: only m1 is in the set."
+  },
+  {
+   "name": "gsub-flag-ss10-m1-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0300",
+   "features": [
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "mark-filtering-set-single"
+   ],
+   "note": "UseMarkFilteringSet on a single substitution: only m1 is in the set."
+  },
+  {
+   "name": "gsub-flag-ss11-a-mark",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300",
+   "features": [
+    "ss11"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-marks-single"
+   ],
+   "note": "IgnoreMarks on a single substitution that lists a mark: the mark is never touched."
+  },
+  {
+   "name": "gsub-flag-ss11-mark",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0300",
+   "features": [
+    "ss11"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-marks-single"
+   ],
+   "note": "IgnoreMarks on a single substitution that lists a mark: the mark is never touched."
+  },
+  {
+   "name": "gsub-flag-ss11-m4",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "\u0303",
+   "features": [
+    "ss11"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "ignore-marks-single"
+   ],
+   "note": "IgnoreMarks on a single substitution that lists a mark: the mark is never touched."
+  },
+  {
+   "name": "gsub-flag-ss12-ab",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "right-to-left-flag"
+   ],
+   "note": "RightToLeft is meant for cursive attachment and means nothing in GSUB: the ligature behaves as with no flags."
+  },
+  {
+   "name": "gsub-flag-ss12-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "right-to-left-flag"
+   ],
+   "note": "RightToLeft is meant for cursive attachment and means nothing in GSUB: the ligature behaves as with no flags."
+  },
+  {
+   "name": "gsub-flag-ss13-ab",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "context-ignore-marks"
+   ],
+   "note": "A context lookup with IgnoreMarks matches across marks; its nested lookup at index 0 runs with its own flags (none)."
+  },
+  {
+   "name": "gsub-flag-ss13-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "context-ignore-marks"
+   ],
+   "note": "A context lookup with IgnoreMarks matches across marks; its nested lookup at index 0 runs with its own flags (none)."
+  },
+  {
+   "name": "gsub-flag-ss13-m4",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0303b",
+   "features": [
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "context-ignore-marks"
+   ],
+   "note": "A context lookup with IgnoreMarks matches across marks; its nested lookup at index 0 runs with its own flags (none)."
+  },
+  {
+   "name": "gsub-flag-ss14-plain",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "cba",
+   "features": [
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "chain-ignore-marks"
+   ],
+   "note": "A chained context lookup with IgnoreMarks: backtrack c, input b, lookahead a, marks between all of them."
+  },
+  {
+   "name": "gsub-flag-ss14-marks",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "c\u0300b\u0301a",
+   "features": [
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "chain-ignore-marks"
+   ],
+   "note": "A chained context lookup with IgnoreMarks: backtrack c, input b, lookahead a, marks between all of them."
+  },
+  {
+   "name": "gsub-flag-ss14-m4",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "c\u0303ba",
+   "features": [
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "chain-ignore-marks"
+   ],
+   "note": "A chained context lookup with IgnoreMarks: backtrack c, input b, lookahead a, marks between all of them."
+  },
+  {
+   "name": "gsub-flag-ss15-plain",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss15"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "reverse-ignore-marks"
+   ],
+   "note": "Reverse chaining with IgnoreMarks: a followed by b across a mark."
+  },
+  {
+   "name": "gsub-flag-ss15-m1",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss15"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "reverse-ignore-marks"
+   ],
+   "note": "Reverse chaining with IgnoreMarks: a followed by b across a mark."
+  },
+  {
+   "name": "gsub-flag-ss15-m4",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0303b",
+   "features": [
+    "ss15"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "reverse-ignore-marks"
+   ],
+   "note": "Reverse chaining with IgnoreMarks: a followed by b across a mark."
+  },
+  {
+   "name": "gsub-flags-control",
+   "font": {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gsub",
+    "control"
+   ],
+   "note": "No feature on."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss02-m1",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss02-two-marks",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss02-m4-is-a-base",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0303b",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss02-d-has-no-class",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "adb",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss02-mark-after",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "ab\u0300",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss03-m1",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss03-m2",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0301b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss03-m3",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0302b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss03-m1-m2",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss03-m2-m1",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0301\u0300b",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1: marks of attachment class 1 are processed, all other marks skipped. m1 and m3 are class 1, m2 class 2. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss04-m1",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss04-m2",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0301b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss04-m2-m3",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0301\u0302b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss04-m1-m2",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss05-m1",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set-beats-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1 and UseMarkFilteringSet with set 1 = {m2}: the set decides and the attachment type is ignored, so m2 (class 2) blocks and m1 (class 1) is skipped. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss05-m2",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0301b",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set-beats-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1 and UseMarkFilteringSet with set 1 = {m2}: the set decides and the attachment type is ignored, so m2 (class 2) blocks and m1 (class 1) is skipped. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss05-m1-m2",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set-beats-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1 and UseMarkFilteringSet with set 1 = {m2}: the set decides and the attachment type is ignored, so m2 (class 2) blocks and m1 (class 1) is skipped. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss05-m3",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "a\u0302b",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set-beats-attachment-type"
+   ],
+   "note": "MarkAttachmentType 1 and UseMarkFilteringSet with set 1 = {m2}: the set decides and the attachment type is ignored, so m2 (class 2) blocks and m1 (class 1) is skipped. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss06-plain",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss06-a-between",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "\u0300a\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss06-d-between",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "\u0300d\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss06-m4-between",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0303\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss06-two-bases",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "\u0300ab\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss09-marks",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0301\u0302",
+   "features": [
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-attachment-type-single"
+   ],
+   "note": "MarkAttachmentType 1 on a single substitution: the flag decides which glyphs the lookup looks at, not only what lies between. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-nogdef-ss09-m2",
+   "font": {
+    "path": "lookups/gsub-flags-nogdef.ttf",
+    "face": 0
+   },
+   "text": "\u0301",
+   "features": [
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-attachment-type-single"
+   ],
+   "note": "MarkAttachmentType 1 on a single substitution: the flag decides which glyphs the lookup looks at, not only what lies between. Here: a font with no GDEF table: glyph classes come from the characters' Unicode categories and there are no attachment classes or sets."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss02-m1",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss02-two-marks",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss02-m4-is-a-base",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "a\u0303b",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss02-d-has-no-class",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "adb",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss02-mark-after",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "ab\u0300",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-marks"
+   ],
+   "note": "IgnoreMarks: marks (as GDEF classes them) between components are skipped. m4 is a mark character whose glyph GDEF calls a base, d has no class. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss04-m1",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss04-m2",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "a\u0301b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss04-m2-m3",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "a\u0301\u0302b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss04-m1-m2",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "mark-filtering-set"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: only marks in the set are processed, all other marks skipped. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss06-plain",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss06-a-between",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "\u0300a\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss06-d-between",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "\u0300d\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss06-m4-between",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "\u0300\u0303\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gsub-flags-noclasses-ss06-two-bases",
+   "font": {
+    "path": "lookups/gsub-flags-noclasses.ttf",
+    "face": 0
+   },
+   "text": "\u0300ab\u0301",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gsub",
+    "flags",
+    "gdef",
+    "ignore-base-glyphs"
+   ],
+   "note": "IgnoreBaseGlyphs on a ligature of two marks: bases between them are skipped; d has no class and m4 is a base by GDEF. Here: a GDEF with attachment classes and mark sets but no glyph class definition."
+  },
+  {
+   "name": "gpos-adjust-control",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-kern"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "control"
+   ],
+   "note": "No feature on."
+  },
+  {
+   "name": "gpos-single1-abc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-kern",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "single",
+    "format1"
+   ],
+   "note": "Single adjustment format 1: one value record for every covered glyph (x and y placement, x advance)."
+  },
+  {
+   "name": "gpos-single1-a",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "a",
+   "features": [
+    "-kern",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "single",
+    "format1"
+   ],
+   "note": "Single adjustment format 1: one value record for every covered glyph (x and y placement, x advance)."
+  },
+  {
+   "name": "gpos-single1-rtl",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "\u05d0\u05d1\u05d2",
+   "features": [
+    "-kern",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "single",
+    "format1"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Single adjustment format 1 in a right-to-left run."
+  },
+  {
+   "name": "gpos-single2-abc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-kern",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "single",
+    "format2"
+   ],
+   "note": "Single adjustment format 2: a value record per glyph; b carries a y advance, which horizontal text ignores."
+  },
+  {
+   "name": "gpos-single2-abcd",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [
+    "-kern",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "single",
+    "format2"
+   ],
+   "note": "Single adjustment format 2: a value record per glyph; b carries a y advance, which horizontal text ignores."
+  },
+  {
+   "name": "gpos-single2-b",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "b",
+   "features": [
+    "-kern",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "single",
+    "format2"
+   ],
+   "note": "Single adjustment format 2: a value record per glyph; b carries a y advance, which horizontal text ignores."
+  },
+  {
+   "name": "gpos-single2-rtl",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "\u05d0\u05d1\u05d2",
+   "features": [
+    "-kern",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "single",
+    "format2"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Single adjustment format 2 in a right-to-left run."
+  },
+  {
+   "name": "gpos-pair1-abc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-kern",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "Pair adjustment format 1: pair records with x placement and x advance for the first glyph."
+  },
+  {
+   "name": "gpos-pair1-ca",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ca",
+   "features": [
+    "-kern",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "Pair adjustment format 1: pair records with x placement and x advance for the first glyph."
+  },
+  {
+   "name": "gpos-pair1-ac",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ac",
+   "features": [
+    "-kern",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "Pair adjustment format 1: pair records with x placement and x advance for the first glyph."
+  },
+  {
+   "name": "gpos-pair1-aca",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "aca",
+   "features": [
+    "-kern",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "Pair adjustment format 1: pair records with x placement and x advance for the first glyph."
+  },
+  {
+   "name": "gpos-pair1-ab",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-kern",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "Pair adjustment format 1: pair records with x placement and x advance for the first glyph."
+  },
+  {
+   "name": "gpos-pair1-bc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "bc",
+   "features": [
+    "-kern",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "Pair adjustment format 1: pair records with x placement and x advance for the first glyph."
+  },
+  {
+   "name": "gpos-pair1-second-value-abc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-kern",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "A pair that adjusts its second glyph consumes it: in abc the pair (b, c) is not looked at."
+  },
+  {
+   "name": "gpos-pair1-second-value-ab",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-kern",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "A pair that adjusts its second glyph consumes it: in abc the pair (b, c) is not looked at."
+  },
+  {
+   "name": "gpos-pair1-second-value-bc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "bc",
+   "features": [
+    "-kern",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "A pair that adjusts its second glyph consumes it: in abc the pair (b, c) is not looked at."
+  },
+  {
+   "name": "gpos-pair1-second-value-abbc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abbc",
+   "features": [
+    "-kern",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format1"
+   ],
+   "note": "A pair that adjusts its second glyph consumes it: in abc the pair (b, c) is not looked at."
+  },
+  {
+   "name": "gpos-pair2-ac",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ac",
+   "features": [
+    "-kern",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 (classes): the first glyph's class from ClassDef1 (b is class 0), the second's from ClassDef2 (a and e are class 0)."
+  },
+  {
+   "name": "gpos-pair2-ad",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ad",
+   "features": [
+    "-kern",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 (classes): the first glyph's class from ClassDef1 (b is class 0), the second's from ClassDef2 (a and e are class 0)."
+  },
+  {
+   "name": "gpos-pair2-ae",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ae",
+   "features": [
+    "-kern",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 (classes): the first glyph's class from ClassDef1 (b is class 0), the second's from ClassDef2 (a and e are class 0)."
+  },
+  {
+   "name": "gpos-pair2-bc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "bc",
+   "features": [
+    "-kern",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 (classes): the first glyph's class from ClassDef1 (b is class 0), the second's from ClassDef2 (a and e are class 0)."
+  },
+  {
+   "name": "gpos-pair2-bd",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "bd",
+   "features": [
+    "-kern",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 (classes): the first glyph's class from ClassDef1 (b is class 0), the second's from ClassDef2 (a and e are class 0)."
+  },
+  {
+   "name": "gpos-pair2-ba",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ba",
+   "features": [
+    "-kern",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 (classes): the first glyph's class from ClassDef1 (b is class 0), the second's from ClassDef2 (a and e are class 0)."
+  },
+  {
+   "name": "gpos-pair2-abc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-kern",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 (classes): the first glyph's class from ClassDef1 (b is class 0), the second's from ClassDef2 (a and e are class 0)."
+  },
+  {
+   "name": "gpos-pair2-aa",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "aa",
+   "features": [
+    "-kern",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 (classes): the first glyph's class from ClassDef1 (b is class 0), the second's from ClassDef2 (a and e are class 0)."
+  },
+  {
+   "name": "gpos-pair2-both-values-ab",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-kern",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 with a value for the first glyph (x placement) and one for the second (x advance)."
+  },
+  {
+   "name": "gpos-pair2-both-values-ad",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ad",
+   "features": [
+    "-kern",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 with a value for the first glyph (x placement) and one for the second (x advance)."
+  },
+  {
+   "name": "gpos-pair2-both-values-cb",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "cb",
+   "features": [
+    "-kern",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 with a value for the first glyph (x placement) and one for the second (x advance)."
+  },
+  {
+   "name": "gpos-pair2-both-values-cd",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "cd",
+   "features": [
+    "-kern",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 with a value for the first glyph (x placement) and one for the second (x advance)."
+  },
+  {
+   "name": "gpos-pair2-both-values-ca",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ca",
+   "features": [
+    "-kern",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 with a value for the first glyph (x placement) and one for the second (x advance)."
+  },
+  {
+   "name": "gpos-pair2-both-values-aa",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "aa",
+   "features": [
+    "-kern",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 with a value for the first glyph (x placement) and one for the second (x advance)."
+  },
+  {
+   "name": "gpos-pair2-both-values-abc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "-kern",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "format2"
+   ],
+   "note": "Pair adjustment format 2 with a value for the first glyph (x placement) and one for the second (x advance)."
+  },
+  {
+   "name": "gpos-pair-two-subtables-ab",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-kern",
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "subtables"
+   ],
+   "note": "One lookup of a format 1 and a format 2 subtable: a pair the first covers glyph-wise but lacks falls through to the second."
+  },
+  {
+   "name": "gpos-pair-two-subtables-ac",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ac",
+   "features": [
+    "-kern",
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "subtables"
+   ],
+   "note": "One lookup of a format 1 and a format 2 subtable: a pair the first covers glyph-wise but lacks falls through to the second."
+  },
+  {
+   "name": "gpos-pair-two-subtables-ad",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ad",
+   "features": [
+    "-kern",
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "subtables"
+   ],
+   "note": "One lookup of a format 1 and a format 2 subtable: a pair the first covers glyph-wise but lacks falls through to the second."
+  },
+  {
+   "name": "gpos-pair-two-subtables-cd",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "cd",
+   "features": [
+    "-kern",
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "subtables"
+   ],
+   "note": "One lookup of a format 1 and a format 2 subtable: a pair the first covers glyph-wise but lacks falls through to the second."
+  },
+  {
+   "name": "gpos-pair-two-subtables-cc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "cc",
+   "features": [
+    "-kern",
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "pair",
+    "subtables"
+   ],
+   "note": "One lookup of a format 1 and a format 2 subtable: a pair the first covers glyph-wise but lacks falls through to the second."
+  },
+  {
+   "name": "gpos-extension-single-ad",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ad",
+   "features": [
+    "-kern",
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "extension"
+   ],
+   "note": "Extension lookup (type 9) wrapping single adjustment."
+  },
+  {
+   "name": "gpos-extension-single-ab",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-kern",
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "extension"
+   ],
+   "note": "Extension lookup (type 9) wrapping single adjustment."
+  },
+  {
+   "name": "gpos-extension-pair1",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-kern",
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping pair adjustment format 1."
+  },
+  {
+   "name": "gpos-extension-pair2",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "cd",
+   "features": [
+    "-kern",
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping pair adjustment format 2."
+  },
+  {
+   "name": "gpos-stacked-lookups",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-kern",
+    "ss11"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "order"
+   ],
+   "note": "A single adjustment and then a pair adjustment on the same glyph: the adjustments add."
+  },
+  {
+   "name": "gpos-pair-ignore-marks-ab",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-kern",
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "flags",
+    "pair"
+   ],
+   "note": "IgnoreMarks on a pair lookup: the pair is found across marks."
+  },
+  {
+   "name": "gpos-pair-ignore-marks-m1",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "-kern",
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "flags",
+    "pair"
+   ],
+   "note": "IgnoreMarks on a pair lookup: the pair is found across marks."
+  },
+  {
+   "name": "gpos-pair-ignore-marks-m1-m2",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "-kern",
+    "ss12"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "flags",
+    "pair"
+   ],
+   "note": "IgnoreMarks on a pair lookup: the pair is found across marks."
+  },
+  {
+   "name": "gpos-pair-no-flag-ab",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "-kern",
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "flags",
+    "pair"
+   ],
+   "note": "The same pair with no flags: a mark between breaks it."
+  },
+  {
+   "name": "gpos-pair-no-flag-m1",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "-kern",
+    "ss13"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "flags",
+    "pair"
+   ],
+   "note": "The same pair with no flags: a mark between breaks it."
+  },
+  {
+   "name": "gpos-pair-mark-filtering-set-m1",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [
+    "-kern",
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "flags",
+    "pair"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: m1 is processed and blocks the pair, other marks are skipped."
+  },
+  {
+   "name": "gpos-pair-mark-filtering-set-m2",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "a\u0301b",
+   "features": [
+    "-kern",
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "flags",
+    "pair"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: m1 is processed and blocks the pair, other marks are skipped."
+  },
+  {
+   "name": "gpos-pair-mark-filtering-set-m1-m2",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [
+    "-kern",
+    "ss14"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "flags",
+    "pair"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m1}: m1 is processed and blocks the pair, other marks are skipped."
+  },
+  {
+   "name": "gpos-kern-ab",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "kern"
+   ],
+   "note": "The kern feature (on by default) with a format 1 and a format 2 pair lookup."
+  },
+  {
+   "name": "gpos-kern-cd",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "cd",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "kern"
+   ],
+   "note": "The kern feature (on by default) with a format 1 and a format 2 pair lookup."
+  },
+  {
+   "name": "gpos-kern-abcd",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "kern"
+   ],
+   "note": "The kern feature (on by default) with a format 1 and a format 2 pair lookup."
+  },
+  {
+   "name": "gpos-kern-dc",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "dc",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "kern"
+   ],
+   "note": "The kern feature (on by default) with a format 1 and a format 2 pair lookup."
+  },
+  {
+   "name": "gpos-kern-off",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [
+    "-kern"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "kern"
+   ],
+   "note": "kern off."
+  },
+  {
+   "name": "gpos-kern-rtl",
+   "font": {
+    "path": "lookups/gpos-adjust.ttf",
+    "face": 0
+   },
+   "text": "\u05d0\u05d1\u05d2\u05d3",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "kern"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "kern in a right-to-left run."
+  },
+  {
+   "name": "gpos-attach-control",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "abcdefg",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "control"
+   ],
+   "note": "No marks and no chain: nominal glyphs."
+  },
+  {
+   "name": "gpos-cursive-def",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "def",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive"
+   ],
+   "note": "Cursive attachment (type 3) on by default: exit anchor of one glyph to the entry anchor of the next; the y difference is carried along the chain. g has no anchors and ends a chain."
+  },
+  {
+   "name": "gpos-cursive-de",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "de",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive"
+   ],
+   "note": "Cursive attachment (type 3) on by default: exit anchor of one glyph to the entry anchor of the next; the y difference is carried along the chain. g has no anchors and ends a chain."
+  },
+  {
+   "name": "gpos-cursive-ef",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "ef",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive"
+   ],
+   "note": "Cursive attachment (type 3) on by default: exit anchor of one glyph to the entry anchor of the next; the y difference is carried along the chain. g has no anchors and ends a chain."
+  },
+  {
+   "name": "gpos-cursive-df",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "df",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive"
+   ],
+   "note": "Cursive attachment (type 3) on by default: exit anchor of one glyph to the entry anchor of the next; the y difference is carried along the chain. g has no anchors and ends a chain."
+  },
+  {
+   "name": "gpos-cursive-fed",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "fed",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive"
+   ],
+   "note": "Cursive attachment (type 3) on by default: exit anchor of one glyph to the entry anchor of the next; the y difference is carried along the chain. g has no anchors and ends a chain."
+  },
+  {
+   "name": "gpos-cursive-deg",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "deg",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive"
+   ],
+   "note": "Cursive attachment (type 3) on by default: exit anchor of one glyph to the entry anchor of the next; the y difference is carried along the chain. g has no anchors and ends a chain."
+  },
+  {
+   "name": "gpos-cursive-gde",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "gde",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive"
+   ],
+   "note": "Cursive attachment (type 3) on by default: exit anchor of one glyph to the entry anchor of the next; the y difference is carried along the chain. g has no anchors and ends a chain."
+  },
+  {
+   "name": "gpos-cursive-dd",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "dd",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive"
+   ],
+   "note": "Cursive attachment (type 3) on by default: exit anchor of one glyph to the entry anchor of the next; the y difference is carried along the chain. g has no anchors and ends a chain."
+  },
+  {
+   "name": "gpos-cursive-edf",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "edf",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive"
+   ],
+   "note": "Cursive attachment (type 3) on by default: exit anchor of one glyph to the entry anchor of the next; the y difference is carried along the chain. g has no anchors and ends a chain."
+  },
+  {
+   "name": "gpos-cursive-rtl-def",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d3\u05d4\u05d5",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Cursive attachment in a right-to-left run, without the RightToLeft flag."
+  },
+  {
+   "name": "gpos-cursive-rtl-flag-def",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d3\u05d4\u05d5",
+   "features": [
+    "-curs",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Cursive attachment with the RightToLeft lookup flag in a right-to-left run."
+  },
+  {
+   "name": "gpos-cursive-rtl-fed",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d5\u05d4\u05d3",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Cursive attachment in a right-to-left run, without the RightToLeft flag."
+  },
+  {
+   "name": "gpos-cursive-rtl-flag-fed",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d5\u05d4\u05d3",
+   "features": [
+    "-curs",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Cursive attachment with the RightToLeft lookup flag in a right-to-left run."
+  },
+  {
+   "name": "gpos-cursive-rtl-de",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d3\u05d4",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Cursive attachment in a right-to-left run, without the RightToLeft flag."
+  },
+  {
+   "name": "gpos-cursive-rtl-flag-de",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d3\u05d4",
+   "features": [
+    "-curs",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Cursive attachment with the RightToLeft lookup flag in a right-to-left run."
+  },
+  {
+   "name": "gpos-cursive-rtl-edf",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d4\u05d3\u05d5",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Cursive attachment in a right-to-left run, without the RightToLeft flag."
+  },
+  {
+   "name": "gpos-cursive-rtl-flag-edf",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d4\u05d3\u05d5",
+   "features": [
+    "-curs",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Cursive attachment with the RightToLeft lookup flag in a right-to-left run."
+  },
+  {
+   "name": "gpos-cursive-ltr-rtl-flag-def",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "def",
+   "features": [
+    "-curs",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags"
+   ],
+   "note": "RightToLeft flag set but the run is left to right."
+  },
+  {
+   "name": "gpos-cursive-ltr-rtl-flag-fed",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "fed",
+   "features": [
+    "-curs",
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags"
+   ],
+   "note": "RightToLeft flag set but the run is left to right."
+  },
+  {
+   "name": "gpos-cursive-ignore-marks-de",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "de",
+   "features": [
+    "-curs",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags"
+   ],
+   "note": "Cursive attachment with IgnoreMarks: a mark between two glyphs does not break the chain."
+  },
+  {
+   "name": "gpos-cursive-ignore-marks-d-m1-e",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "d\u0300e",
+   "features": [
+    "-curs",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags"
+   ],
+   "note": "Cursive attachment with IgnoreMarks: a mark between two glyphs does not break the chain."
+  },
+  {
+   "name": "gpos-cursive-ignore-marks-def",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "def",
+   "features": [
+    "-curs",
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags"
+   ],
+   "note": "Cursive attachment with IgnoreMarks: a mark between two glyphs does not break the chain."
+  },
+  {
+   "name": "gpos-cursive-marks-break-chain",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "d\u0300e",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "flags"
+   ],
+   "note": "No IgnoreMarks: the mark between d and e breaks the chain."
+  },
+  {
+   "name": "gpos-cursive-extension-def",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "def",
+   "features": [
+    "-curs",
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping cursive attachment."
+  },
+  {
+   "name": "gpos-cursive-extension-de",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "de",
+   "features": [
+    "-curs",
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "cursive",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping cursive attachment."
+  },
+  {
+   "name": "gpos-mark-base-a-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-a-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0301",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-a-m1-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-b-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "b\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-b-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "b\u0301",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-b-m1-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "b\u0300\u0301",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-c-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "c\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-g-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "g\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-ab-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "ab\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-m1-a",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u0300a",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-a-m1-b-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b\u0301",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-c-a-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "ca\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-a-g-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "ag\u0301",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Mark-to-base (type 4) on by default: a mark goes to the base before it by its class's anchor; no base anchor for that class (b below), no coverage (c) or no base (first) leaves it where it falls."
+  },
+  {
+   "name": "gpos-mark-base-advance",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0302",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "m3 has a nonzero advance in the font; as a mark it takes none in the run."
+  },
+  {
+   "name": "gpos-mark-base-advance-two",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0302\u0302",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base"
+   ],
+   "note": "Two marks with an advance in the font."
+  },
+  {
+   "name": "gpos-mark-attachment-type-a-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "flags"
+   ],
+   "note": "MarkAttachmentType 1 on mark-to-base: marks of class 2 are skipped and stay unattached. m1 and m3 are class 1; m2 and m4 class 2."
+  },
+  {
+   "name": "gpos-mark-attachment-type-a-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0301",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "flags"
+   ],
+   "note": "MarkAttachmentType 1 on mark-to-base: marks of class 2 are skipped and stay unattached. m1 and m3 are class 1; m2 and m4 class 2."
+  },
+  {
+   "name": "gpos-mark-attachment-type-a-m1-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "flags"
+   ],
+   "note": "MarkAttachmentType 1 on mark-to-base: marks of class 2 are skipped and stay unattached. m1 and m3 are class 1; m2 and m4 class 2."
+  },
+  {
+   "name": "gpos-mark-attachment-type-a-m2-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0301\u0300",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "flags"
+   ],
+   "note": "MarkAttachmentType 1 on mark-to-base: marks of class 2 are skipped and stay unattached. m1 and m3 are class 1; m2 and m4 class 2."
+  },
+  {
+   "name": "gpos-mark-attachment-type-a-m3-m4",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0302\u0303",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "flags"
+   ],
+   "note": "MarkAttachmentType 1 on mark-to-base: marks of class 2 are skipped and stay unattached. m1 and m3 are class 1; m2 and m4 class 2."
+  },
+  {
+   "name": "gpos-mark-filtering-set-a-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "flags"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m2} on mark-to-base: only m2 is placed."
+  },
+  {
+   "name": "gpos-mark-filtering-set-a-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0301",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "flags"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m2} on mark-to-base: only m2 is placed."
+  },
+  {
+   "name": "gpos-mark-filtering-set-a-m1-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "flags"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m2} on mark-to-base: only m2 is placed."
+  },
+  {
+   "name": "gpos-mark-filtering-set-a-m2-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0301\u0300",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "flags"
+   ],
+   "note": "UseMarkFilteringSet with set 0 = {m2} on mark-to-base: only m2 is placed."
+  },
+  {
+   "name": "gpos-mark-base-anchor-format2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "anchor"
+   ],
+   "note": "Anchor format 2: the base anchor names contour point 2 of the glyph a, which is not at the anchor's own coordinates; it matters only to hinted rendering, so unhinted the anchor's coordinates apply."
+  },
+  {
+   "name": "gpos-mark-base-anchor-format3",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "anchor"
+   ],
+   "note": "Anchor format 3: device tables depend on the pixel size and add nothing at the font's own scale."
+  },
+  {
+   "name": "gpos-mark-base-extension-a-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "extension"
+   ],
+   "note": "Extension lookups wrapping mark-to-base and mark-to-ligature."
+  },
+  {
+   "name": "gpos-mark-base-extension-a-m1-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "extension"
+   ],
+   "note": "Extension lookups wrapping mark-to-base and mark-to-ligature."
+  },
+  {
+   "name": "gpos-mark-base-extension-ab-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "ab\u0300",
+   "features": [
+    "-mark",
+    "-liga",
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "extension"
+   ],
+   "note": "Extension lookups wrapping mark-to-base and mark-to-ligature."
+  },
+  {
+   "name": "gpos-mark-ligature-a-m1-b-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b\u0301",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "Mark-to-ligature (type 5): liga (IgnoreMarks) forms the ligature while the marks between its components stay; each mark keeps the component it followed and takes that component's anchor, and a mark typed after the ligature takes the last component."
+  },
+  {
+   "name": "gpos-mark-ligature-ab-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "ab\u0300",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "Mark-to-ligature (type 5): liga (IgnoreMarks) forms the ligature while the marks between its components stay; each mark keeps the component it followed and takes that component's anchor, and a mark typed after the ligature takes the last component."
+  },
+  {
+   "name": "gpos-mark-ligature-a-m2-b-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0301b\u0300",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "Mark-to-ligature (type 5): liga (IgnoreMarks) forms the ligature while the marks between its components stay; each mark keeps the component it followed and takes that component's anchor, and a mark typed after the ligature takes the last component."
+  },
+  {
+   "name": "gpos-mark-ligature-ab",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "Mark-to-ligature (type 5): liga (IgnoreMarks) forms the ligature while the marks between its components stay; each mark keeps the component it followed and takes that component's anchor, and a mark typed after the ligature takes the last component."
+  },
+  {
+   "name": "gpos-mark-ligature-a-m1-b",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "Mark-to-ligature (type 5): liga (IgnoreMarks) forms the ligature while the marks between its components stay; each mark keeps the component it followed and takes that component's anchor, and a mark typed after the ligature takes the last component."
+  },
+  {
+   "name": "gpos-mark-ligature-a-b-m1-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "ab\u0300\u0301",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "Mark-to-ligature (type 5): liga (IgnoreMarks) forms the ligature while the marks between its components stay; each mark keeps the component it followed and takes that component's anchor, and a mark typed after the ligature takes the last component."
+  },
+  {
+   "name": "gpos-mark-ligature-a-m1-m2-b",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301b",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "Mark-to-ligature (type 5): liga (IgnoreMarks) forms the ligature while the marks between its components stay; each mark keeps the component it followed and takes that component's anchor, and a mark typed after the ligature takes the last component."
+  },
+  {
+   "name": "gpos-mark-ligature-a-m1-b-m1-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b\u0300\u0300",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "Mark-to-ligature (type 5): liga (IgnoreMarks) forms the ligature while the marks between its components stay; each mark keeps the component it followed and takes that component's anchor, and a mark typed after the ligature takes the last component."
+  },
+  {
+   "name": "gpos-mark-ligature-no-ligature-formed",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b\u0301",
+   "features": [
+    "-liga",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "The ligature lookup without IgnoreMarks cannot form across m1: the marks attach to a and b as to two bases."
+  },
+  {
+   "name": "gpos-mark-ligature-plain-lookup-forms",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "ab\u0300",
+   "features": [
+    "-liga",
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature"
+   ],
+   "note": "Ligature formed with no marks inside, mark after it."
+  },
+  {
+   "name": "gpos-mark-ligature-rtl",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d0\u0300\u05d1\u0301",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-ligature",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Mark-to-ligature in a right-to-left run."
+  },
+  {
+   "name": "gpos-mark-base-rtl",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d0\u0300\u0301",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-base",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Mark-to-base in a right-to-left run."
+  },
+  {
+   "name": "gpos-mark-mark-a-m1-m3",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0302",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark"
+   ],
+   "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+  },
+  {
+   "name": "gpos-mark-mark-a-m1-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark"
+   ],
+   "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+  },
+  {
+   "name": "gpos-mark-mark-a-m1-m1-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0300\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark"
+   ],
+   "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+  },
+  {
+   "name": "gpos-mark-mark-a-m2-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0301\u0301",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark"
+   ],
+   "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+  },
+  {
+   "name": "gpos-mark-mark-a-m1-m2",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0301",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark"
+   ],
+   "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+  },
+  {
+   "name": "gpos-mark-mark-a-m2-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0301\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark"
+   ],
+   "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+  },
+  {
+   "name": "gpos-mark-mark-a-m3-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0302\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark"
+   ],
+   "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+  },
+  {
+   "name": "gpos-mark-mark-b-m1-m1",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "b\u0300\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark"
+   ],
+   "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+  },
+  {
+   "name": "gpos-mark-mark-a-m1-m3-m3",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0302\u0302",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark"
+   ],
+   "note": "Mark-to-mark (type 6) on by default: a mark goes to the mark before it by the second mark's anchor for its class; a second mark with no anchor for the class, or not covered (m3), takes none."
+  },
+  {
+   "name": "gpos-mark-mark-across-ligature-components",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300b\u0300\u0300",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark",
+    "mark-ligature"
+   ],
+   "note": "Marks of different ligature components are not stacked on each other; marks of one component are."
+  },
+  {
+   "name": "gpos-mark-mark-rtl",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "\u05d0\u0300\u0300",
+   "features": [
+    "-liga"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark",
+    "rtl"
+   ],
+   "direction": "rtl",
+   "script": "Hebr",
+   "note": "Mark-to-mark in a right-to-left run."
+  },
+  {
+   "name": "gpos-mark-mark-extension",
+   "font": {
+    "path": "lookups/gpos-attach.ttf",
+    "face": 0
+   },
+   "text": "a\u0300\u0300",
+   "features": [
+    "-liga",
+    "-mkmk",
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "mark-mark",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping mark-to-mark."
+  },
+  {
+   "name": "gpos-context-control",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "abcde",
+   "features": [],
+   "tags": [
+    "lookups",
+    "gpos",
+    "control"
+   ],
+   "note": "No feature on."
+  },
+  {
+   "name": "gpos-context1-abc",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format1"
+   ],
+   "note": "Contextual positioning format 1 with nested single adjustments."
+  },
+  {
+   "name": "gpos-context1-abe",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "abe",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format1"
+   ],
+   "note": "Contextual positioning format 1 with nested single adjustments."
+  },
+  {
+   "name": "gpos-context1-cd",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "cd",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format1"
+   ],
+   "note": "Contextual positioning format 1 with nested single adjustments."
+  },
+  {
+   "name": "gpos-context1-abcd",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "abcd",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format1"
+   ],
+   "note": "Contextual positioning format 1 with nested single adjustments."
+  },
+  {
+   "name": "gpos-context1-ce",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ce",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format1"
+   ],
+   "note": "Contextual positioning format 1 with nested single adjustments."
+  },
+  {
+   "name": "gpos-context1-aab",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "aab",
+   "features": [
+    "ss01"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format1"
+   ],
+   "note": "Contextual positioning format 1 with nested single adjustments."
+  },
+  {
+   "name": "gpos-context2-acd",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "acd",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format2"
+   ],
+   "note": "Contextual positioning format 2 (classes)."
+  },
+  {
+   "name": "gpos-context2-bcd",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "bcd",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format2"
+   ],
+   "note": "Contextual positioning format 2 (classes)."
+  },
+  {
+   "name": "gpos-context2-bc",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "bc",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format2"
+   ],
+   "note": "Contextual positioning format 2 (classes)."
+  },
+  {
+   "name": "gpos-context2-ac",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ac",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format2"
+   ],
+   "note": "Contextual positioning format 2 (classes)."
+  },
+  {
+   "name": "gpos-context2-abb",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "abb",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format2"
+   ],
+   "note": "Contextual positioning format 2 (classes)."
+  },
+  {
+   "name": "gpos-context2-ce",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ce",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format2"
+   ],
+   "note": "Contextual positioning format 2 (classes)."
+  },
+  {
+   "name": "gpos-context2-de",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "de",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format2"
+   ],
+   "note": "Contextual positioning format 2 (classes)."
+  },
+  {
+   "name": "gpos-context2-ae",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ae",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format2"
+   ],
+   "note": "Contextual positioning format 2 (classes)."
+  },
+  {
+   "name": "gpos-context2-ee",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ee",
+   "features": [
+    "ss02"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format2"
+   ],
+   "note": "Contextual positioning format 2 (classes)."
+  },
+  {
+   "name": "gpos-context3-abd",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "abd",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format3"
+   ],
+   "note": "Contextual positioning format 3 (coverages)."
+  },
+  {
+   "name": "gpos-context3-acd",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "acd",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format3"
+   ],
+   "note": "Contextual positioning format 3 (coverages)."
+  },
+  {
+   "name": "gpos-context3-aad",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "aad",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format3"
+   ],
+   "note": "Contextual positioning format 3 (coverages)."
+  },
+  {
+   "name": "gpos-context3-ab",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss03"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "format3"
+   ],
+   "note": "Contextual positioning format 3 (coverages)."
+  },
+  {
+   "name": "gpos-chain1-cdae",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "cdae",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained contextual positioning format 1."
+  },
+  {
+   "name": "gpos-chain1-dcae",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "dcae",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained contextual positioning format 1."
+  },
+  {
+   "name": "gpos-chain1-bb",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "bb",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained contextual positioning format 1."
+  },
+  {
+   "name": "gpos-chain1-dae",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "dae",
+   "features": [
+    "ss04"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format1"
+   ],
+   "note": "Chained contextual positioning format 1."
+  },
+  {
+   "name": "gpos-chain2-ace",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ace",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained contextual positioning format 2."
+  },
+  {
+   "name": "gpos-chain2-bde",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "bde",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained contextual positioning format 2."
+  },
+  {
+   "name": "gpos-chain2-ade",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ade",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained contextual positioning format 2."
+  },
+  {
+   "name": "gpos-chain2-cde",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "cde",
+   "features": [
+    "ss05"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format2"
+   ],
+   "note": "Chained contextual positioning format 2."
+  },
+  {
+   "name": "gpos-chain3-cadea",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "cadea",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format3"
+   ],
+   "note": "Chained contextual positioning format 3."
+  },
+  {
+   "name": "gpos-chain3-cbdea",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "cbdea",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format3"
+   ],
+   "note": "Chained contextual positioning format 3."
+  },
+  {
+   "name": "gpos-chain3-adea",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "adea",
+   "features": [
+    "ss06"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "format3"
+   ],
+   "note": "Chained contextual positioning format 3."
+  },
+  {
+   "name": "gpos-context-extension-format3-ab",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping contextual positioning format 3."
+  },
+  {
+   "name": "gpos-context-extension-format3-aab",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "aab",
+   "features": [
+    "ss07"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping contextual positioning format 3."
+  },
+  {
+   "name": "gpos-chain-extension-format1-abc",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping chained contextual positioning format 1."
+  },
+  {
+   "name": "gpos-chain-extension-format1-ab",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss08"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "chain",
+    "extension"
+   ],
+   "note": "Extension lookup wrapping chained contextual positioning format 1."
+  },
+  {
+   "name": "gpos-context-two-records-at-one-index",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss09"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "nested"
+   ],
+   "note": "Two single adjustments at index 0: the advances add."
+  },
+  {
+   "name": "gpos-context-nested-pair-abc",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "features": [
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "nested"
+   ],
+   "note": "A nested pair adjustment lookup applied at index 1."
+  },
+  {
+   "name": "gpos-context-nested-pair-bc",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "bc",
+   "features": [
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "nested"
+   ],
+   "note": "A nested pair adjustment lookup applied at index 1."
+  },
+  {
+   "name": "gpos-context-nested-pair-abd",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "abd",
+   "features": [
+    "ss10"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "nested"
+   ],
+   "note": "A nested pair adjustment lookup applied at index 1."
+  },
+  {
+   "name": "gpos-context-nested-depth2-ab",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "ab",
+   "features": [
+    "ss11"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "nested"
+   ],
+   "note": "A contextual lookup whose nested lookup is itself contextual."
+  },
+  {
+   "name": "gpos-context-nested-depth2-aab",
+   "font": {
+    "path": "lookups/gpos-context.ttf",
+    "face": 0
+   },
+   "text": "aab",
+   "features": [
+    "ss11"
+   ],
+   "tags": [
+    "lookups",
+    "gpos",
+    "context",
+    "nested"
+   ],
+   "note": "A contextual lookup whose nested lookup is itself contextual."
+  }
+ ]
+}

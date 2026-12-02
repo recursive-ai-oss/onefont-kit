@@ -1,0 +1,40 @@
+{
+ "id": "own:fallback/robust/hostile-layout-gsub-coverage-20000-glyphs",
+ "suite": "fallback",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "fonts": [
+   "NotoSans-Subset-Regular.ttf",
+   "robust/gsub-coverage-20000-glyphs.ttf"
+  ],
+  "note": "the layout font gsub-coverage-20000-glyphs first in a chain, with its letters in the text",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "fallback",
+  "text": "AAAA ABAB \u05e9\u05dc\u05d5\u05dd",
+  "fonts": [
+   {
+    "path": "robust/gsub-coverage-20000-glyphs.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "robust": true
+ }
+}

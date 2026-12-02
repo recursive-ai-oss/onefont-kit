@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/lookups/gsub-flag-ss10-m1-m1",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef",
+  "https://learn.microsoft.com/typography/opentype/spec/chapter2"
+ ],
+ "tags": [
+  "lookups",
+  "gsub",
+  "flags",
+  "mark-filtering-set-single"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "UseMarkFilteringSet on a single substitution: only m1 is in the set."
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "lookups/gsub-flags.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "ss10"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 13, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 13, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

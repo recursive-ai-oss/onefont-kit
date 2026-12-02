@@ -23,7 +23,14 @@ internal sealed class FallbackOperation : IOperation
         var faces = new List<FontFace>();
         foreach (RequestFont font in request.Fonts())
         {
-            faces.Add(FontFace.Load(font.Data, font.Face));
+            try
+            {
+                faces.Add(FontFace.Load(font.Data, font.Face));
+            }
+            catch (FontFormatException e)
+            {
+                throw new OperationError("invalid-font", e.Message);
+            }
         }
 
         if (faces.Count == 0)
@@ -62,9 +69,30 @@ internal sealed class FallbackOperation : IOperation
         var runGlyphs = new List<List<(int Gid, int Cluster, int Ax, int Dx, int Dy)>>();
         if (cps.Length > 0)
         {
-            var chain = new FontFallbackChain(faces);
+            FontFallbackChain chain;
+            try
+            {
+                chain = new FontFallbackChain(faces);
+            }
+            catch (ArgumentException e)
+            {
+                // A chain holds at most FontFallbackChain.MaxFaces faces.
+                throw new OperationError("limit", e.Message);
+            }
+
             var shaped = new ShapedRun();
-            chain.ShapeRun(text.ToString(), shaped, rtl, options);
+            try
+            {
+                chain.ShapeRun(text.ToString(), shaped, rtl, options);
+            }
+            catch (FontFormatException e)
+            {
+                throw new OperationError("invalid-font", e.Message);
+            }
+            catch (ArgumentException e)
+            {
+                throw new OperationError("limit", e.Message);
+            }
             foreach (ShapedClusterRange cluster in shaped.Clusters)
             {
                 int start = Index(unitToIndex, cluster.Start);

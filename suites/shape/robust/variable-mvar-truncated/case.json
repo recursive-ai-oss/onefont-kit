@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/variable-mvar-truncated",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "hostile/variable-mvar-truncated.ttf",
+  "face": 0,
+  "font_sha256": "5b9cb16339bfc8a26551b8ab0fe6cb8c2290b7bf312ec174828393ffee1f813d",
+  "note": "variable-mvar-truncated.ttf from the hostile corpus, shaped",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "hostile/variable-mvar-truncated.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}
