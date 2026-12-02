@@ -2,16 +2,16 @@
 
 An operation is a verb the kit asks a library to perform, with a canonical answer the kit can compare.
 One page per operation defines its `args`, its canonical answer and how the judge compares. The five
-operations below are the family's contract; `bidi` and `shape` are written in full, the others are sketches that their
-own pages replace as each suite lands.
+operations below are the family's contract; all but `parse` have their own page, and `parse` is a sketch that
+its page replaces when its suite lands.
 
 | Operation | Page | Suite |
 |---|---|---|
 | `bidi` | [ops-bidi.md](ops-bidi.md) | `bidi` |
 | `parse` | sketch below | `parse` |
 | `shape` | [ops-shape.md](ops-shape.md) | `shape` |
-| `segment` | sketch below | `segment` |
-| `fallback` | sketch below | `fallback` |
+| `segment` | [ops-segment.md](ops-segment.md) | `segment` |
+| `fallback` | [ops-fallback.md](ops-fallback.md) | `fallback` |
 
 A case that names an operation with no handler is a load error.
 
@@ -41,19 +41,3 @@ the case lists (`args`); and, for the glyph ids the case lists, advances and out
 bytes and from a reference shaper's black-box answers (nominal glyph, advances, extents, outlines). The
 whole summary is compared.
 
-### `segment`
-
-Input: a text and `args.kind`: `line`, `grapheme`, `word` or `sentence`. Answer: the break positions, as
-code point offsets in increasing order, in the `÷` / `×` form of the Unicode test files (a boundary between
-two characters, and at the start and end of the text as the algorithm defines). For `line`, a case can ask
-that each position say whether it is a mandatory break or an allowed one. Expectations are the UCD
-conformance files (UAX #14, #29) and the annexes' rules. All positions are compared.
-
-### `fallback`
-
-Input: a text and a font set in order (`fonts`). Answer: the runs the fallback rule assigns, as
-`(start, end, font index)` triples of code point offsets that tile the text, each run one font chosen by
-the rule the family documents (the first font with a glyph for the cluster's first character; characters no
-font covers stay with the first; invisible characters stay with the preceding cluster). Expected coverage
-is computed from a reference shaper's nominal-glyph answers, never from the library under test. Every run
-is compared.

@@ -1,0 +1,137 @@
+{
+ "id": "own:fallback/mix/all-scripts-in-order",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "scripts"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "Latin, Arabic, Hebrew, CJK, Devanagari and Thai in a chain that lists the fonts in that order; spaces go to the first font that has them"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   72,
+   105,
+   32,
+   1605,
+   1585,
+   32,
+   1513,
+   1500,
+   32,
+   26085,
+   26412,
+   32,
+   2325,
+   2367,
+   32,
+   2325,
+   2381,
+   2359,
+   32,
+   3585,
+   3636,
+   3634
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    3,
+    0
+   ],
+   [
+    3,
+    5,
+    1
+   ],
+   [
+    5,
+    6,
+    0
+   ],
+   [
+    6,
+    8,
+    2
+   ],
+   [
+    8,
+    9,
+    0
+   ],
+   [
+    9,
+    11,
+    3
+   ],
+   [
+    11,
+    12,
+    0
+   ],
+   [
+    12,
+    14,
+    4
+   ],
+   [
+    14,
+    15,
+    0
+   ],
+   [
+    15,
+    18,
+    4
+   ],
+   [
+    18,
+    19,
+    0
+   ],
+   [
+    19,
+    22,
+    5
+   ]
+  ]
+ }
+}

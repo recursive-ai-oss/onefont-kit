@@ -1,0 +1,71 @@
+{
+ "id": "own:fallback/uncovered/emoji-first-font-latin",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "uncovered",
+  "astral"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "uncovered characters between letters of the second font fall back to the first font, which splits the run"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   1605,
+   128512,
+   1585,
+   10084,
+   65039,
+   1605
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    2,
+    0
+   ],
+   [
+    2,
+    3,
+    1
+   ],
+   [
+    3,
+    5,
+    0
+   ],
+   [
+    5,
+    6,
+    1
+   ]
+  ]
+ }
+}

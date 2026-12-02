@@ -1,0 +1,65 @@
+{
+ "id": "own:fallback/sequence/devanagari-and-latin-words",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "scripts"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "a Devanagari word between Latin words: the space and digits stay with the first font"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   98,
+   32,
+   2325,
+   2367,
+   2340,
+   2366,
+   2348,
+   32,
+   99,
+   49
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    3,
+    0
+   ],
+   [
+    3,
+    8,
+    1
+   ],
+   [
+    8,
+    11,
+    0
+   ]
+  ]
+ }
+}

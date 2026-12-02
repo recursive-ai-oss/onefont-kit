@@ -8,7 +8,14 @@ beside it with the URL, the release and the SHA-256 of every file; a kit self-te
 - `suites/shape/`: not vendored. Expectations recorded from HarfBuzz 15.0.0 through `uharfbuzz` 0.57.0
   (`docs/recording.md`); texts written for the kit or taken from the tests of onefont-csharp at revision
   `a1a41f3335345f2cae2ea82a10c50a1d625dcc86` (its `tests/OneFont.Tests/*.cs`; never its golden digests).
+- `suites/segment/unicode/`: the Unicode Character Database 17.0.0 test files for line breaking (UAX #14)
+  and grapheme, word and sentence segmentation (UAX #29): `LineBreakTest.txt`, `GraphemeBreakTest.txt`,
+  `WordBreakTest.txt`, `SentenceBreakTest.txt`.
 - `fonts/`: the shared font corpus, with its own `SOURCE.md` and licence texts (see `docs/case-format.md`).
+
+- `suites/fallback/own/`: not vendored but recorded. Coverage of the Noto subsets in `fonts/` comes from
+  HarfBuzz 15.0.0 (`uharfbuzz` 0.57.0, a prebuilt wheel) nominal-glyph lookups, applied by
+  `tools/record/fallback.py` to `suites/fallback/recipe.json` (`docs/ops-fallback.md`).
 
 ## Unicode data files
 

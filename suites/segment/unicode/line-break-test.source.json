@@ -1,0 +1,17 @@
+{
+ "format": "break-test",
+ "suite": "segment",
+ "prefix": "unicode",
+ "origin": "unicode",
+ "kind": "line",
+ "files": "LineBreakTest.txt",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/",
+  "https://www.unicode.org/Public/17.0.0/ucd/auxiliary/LineBreakTest.txt"
+ ],
+ "provenance": {
+  "url": "https://www.unicode.org/Public/17.0.0/ucd/auxiliary/LineBreakTest.txt",
+  "ucd": "17.0.0",
+  "licence": "Unicode License v3"
+ }
+}
