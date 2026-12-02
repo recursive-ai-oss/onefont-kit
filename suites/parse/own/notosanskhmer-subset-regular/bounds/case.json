@@ -1,0 +1,61 @@
+{
+ "id": "own:parse/notosanskhmer-subset-regular/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/glyf"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "NotoSansKhmer-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "e55df242a792df9de64a0ff591a950a1c61a1f019d2f8d7a005480a5f6f1a5a8",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansKhmer-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 1, 30, 56, 97, 133, 316, 340]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [96, 0, 538, 714],
+    "control": [96, 0, 538, 714]
+   },
+   "1": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "30": {
+    "tight": [98, 0, 537, 586],
+    "control": [98, 0, 537, 586]
+   },
+   "56": {
+    "tight": [98, -212, 537, 586],
+    "control": [98, -212, 537, 586]
+   },
+   "97": {
+    "tight": [-410, 684, -184, 879],
+    "control": [-410, 684, -184, 879]
+   },
+   "133": {
+    "tight": [49, 0, 537, 713],
+    "control": [49, 0, 537, 713]
+   },
+   "316": {
+    "tight": [98, -288, 1171, 977],
+    "control": [98, -288, 1171, 977]
+   },
+   "340": {
+    "tight": [98, 73, 537, 510],
+    "control": [98, 73, 537, 510]
+   }
+  }
+ }
+}

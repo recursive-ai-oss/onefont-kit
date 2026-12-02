@@ -1,0 +1,129 @@
+{
+ "id": "own:fallback/shaped/mix-rtl-scripts",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "shaped"
+ ],
+ "requires": [
+  "fallback-shape"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; then each run shaped alone by HarfBuzz in its font",
+  "why": "Latin, Arabic, Hebrew and CJK in a chain of six fonts: each run shaped with its own font, the single spaces between them with the first; right to left, as a paragraph with Arabic and Hebrew is"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   72,
+   105,
+   32,
+   1605,
+   1585,
+   32,
+   1513,
+   1500,
+   32,
+   26085,
+   26412
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "shape": {
+    "direction": "rtl",
+    "language": null,
+    "features": []
+   }
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    3,
+    0
+   ],
+   [
+    3,
+    5,
+    1
+   ],
+   [
+    5,
+    6,
+    0
+   ],
+   [
+    6,
+    8,
+    2
+   ],
+   [
+    8,
+    9,
+    0
+   ],
+   [
+    9,
+    11,
+    3
+   ]
+  ],
+  "run_glyphs": [
+   [
+   {"gid": 1, "cluster": 2, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 74, "cluster": 1, "ax": 258, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 41, "cluster": 0, "ax": 741, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 734, "cluster": 4, "ax": 396, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 571, "cluster": 3, "ax": 525, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 1, "cluster": 5, "ax": 260, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 53, "cluster": 7, "ax": 522, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 93, "cluster": 6, "ax": 730, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 1, "cluster": 8, "ax": 260, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 551, "cluster": 10, "ax": 1000, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 550, "cluster": 9, "ax": 1000, "ay": 0, "dx": 0, "dy": 0}
+  ]
+  ]
+ }
+}

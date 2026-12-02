@@ -1,0 +1,1364 @@
+{
+ "font": {
+  "path": "NotoSansCJKkr-Subset-Hangul.otf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Hang",
+ "language": "ko",
+ "features": [],
+ "tags": [
+  "hangul",
+  "cjk"
+ ],
+ "revision": null,
+ "refs": [
+  "https://www.unicode.org/versions/latest/",
+  "https://www.unicode.org/charts/PDF/U1100.pdf",
+  "https://learn.microsoft.com/typography/opentype/spec/features_ko#ljmo",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub"
+ ],
+ "cases": [
+  {
+   "name": "syllables-han-geul",
+   "codepoints": [
+    54620,
+    44544
+   ],
+   "tags": [
+    "precomposed"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-gana-da",
+   "codepoints": [
+    44032,
+    45208,
+    45796
+   ],
+   "tags": [
+    "precomposed"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-hanguk",
+   "codepoints": [
+    54620,
+    44397
+   ],
+   "tags": [
+    "precomposed"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-daehanminguk",
+   "codepoints": [
+    45824,
+    54620,
+    48124,
+    44397
+   ],
+   "tags": [
+    "precomposed"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-with-final",
+   "codepoints": [
+    44033,
+    44036,
+    44040,
+    44048,
+    44049
+   ],
+   "tags": [
+    "precomposed"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-sentence",
+   "codepoints": [
+    54616,
+    45768,
+    45784,
+    50500,
+    46972,
+    49324,
+    51060
+   ],
+   "tags": [
+    "precomposed"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-space",
+   "codepoints": [
+    54620,
+    32,
+    44544
+   ],
+   "tags": [
+    "precomposed"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-lv-ga",
+   "codepoints": [
+    4352,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "composition"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-lvt-gag",
+   "codepoints": [
+    4352,
+    4449,
+    4520
+   ],
+   "tags": [
+    "jamo",
+    "composition"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-lvt-han",
+   "codepoints": [
+    4370,
+    4449,
+    4523
+   ],
+   "tags": [
+    "jamo",
+    "composition"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-han-geul",
+   "codepoints": [
+    4370,
+    4449,
+    4523,
+    4352,
+    4467,
+    4527
+   ],
+   "tags": [
+    "jamo",
+    "composition"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-lv-na",
+   "codepoints": [
+    4354,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "composition"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-lv-da",
+   "codepoints": [
+    4355,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "composition"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-lvt-uncomposed-sequence",
+   "codepoints": [
+    4353,
+    4450,
+    4522
+   ],
+   "tags": [
+    "jamo"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-two-syllables",
+   "codepoints": [
+    4352,
+    4449,
+    4354,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "composition"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-lv-then-precomposed",
+   "codepoints": [
+    4352,
+    4449,
+    44032
+   ],
+   "tags": [
+    "jamo",
+    "composition"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-two-final-consonants",
+   "codepoints": [
+    4352,
+    4449,
+    4520,
+    4520
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-lv-two-vowels",
+   "codepoints": [
+    4352,
+    4449,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-leading-only",
+   "codepoints": [
+    4352
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-vowel-only",
+   "codepoints": [
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-trailing-only",
+   "codepoints": [
+    4520
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-vowel-trailing",
+   "codepoints": [
+    4449,
+    4520
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-leading-trailing",
+   "codepoints": [
+    4352,
+    4520
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-two-leading",
+   "codepoints": [
+    4352,
+    4352,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-leading-filler-vowel",
+   "codepoints": [
+    4447,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "filler"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-leading-vowel-filler",
+   "codepoints": [
+    4352,
+    4448
+   ],
+   "tags": [
+    "jamo",
+    "filler"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-both-fillers",
+   "codepoints": [
+    4447,
+    4448
+   ],
+   "tags": [
+    "jamo",
+    "filler"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-filler-vowel-trailing",
+   "codepoints": [
+    4447,
+    4449,
+    4520
+   ],
+   "tags": [
+    "jamo",
+    "filler"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-archaic-leading",
+   "codepoints": [
+    4371,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "archaic"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-archaic-vowel",
+   "codepoints": [
+    4352,
+    4470
+   ],
+   "tags": [
+    "jamo",
+    "archaic"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-archaic-trailing",
+   "codepoints": [
+    4352,
+    4449,
+    4547
+   ],
+   "tags": [
+    "jamo",
+    "archaic"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-extended-a",
+   "codepoints": [
+    43360,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "extended"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-extended-b-vowel",
+   "codepoints": [
+    4352,
+    55216
+   ],
+   "tags": [
+    "jamo",
+    "extended"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-extended-b-trailing",
+   "codepoints": [
+    4352,
+    4449,
+    55243
+   ],
+   "tags": [
+    "jamo",
+    "extended"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "precomposed-plus-trailing",
+   "codepoints": [
+    44032,
+    4520
+   ],
+   "tags": [
+    "jamo",
+    "composition"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "precomposed-plus-vowel",
+   "codepoints": [
+    44032,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "precomposed-with-final-plus-trailing",
+   "codepoints": [
+    44033,
+    4520
+   ],
+   "tags": [
+    "jamo",
+    "broken"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "compat-jamo-consonants",
+   "codepoints": [
+    12593,
+    12596,
+    12599,
+    12601,
+    12609
+   ],
+   "tags": [
+    "compat"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "compat-jamo-vowels",
+   "codepoints": [
+    12623,
+    12627,
+    12631,
+    12636,
+    12641,
+    12643
+   ],
+   "tags": [
+    "compat"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "compat-jamo-word",
+   "codepoints": [
+    12593,
+    12623,
+    12596,
+    12623
+   ],
+   "tags": [
+    "compat"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "compat-jamo-filler",
+   "codepoints": [
+    12644
+   ],
+   "tags": [
+    "compat",
+    "filler"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-joiner-between",
+   "codepoints": [
+    4352,
+    8205,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "joiner"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-nonjoiner-between",
+   "codepoints": [
+    4352,
+    8204,
+    4449
+   ],
+   "tags": [
+    "jamo",
+    "joiner"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-space-between",
+   "codepoints": [
+    4352,
+    32,
+    4449
+   ],
+   "tags": [
+    "jamo"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-feature-off-ljmo",
+   "codepoints": [
+    4370,
+    4449,
+    4523,
+    4352,
+    4467,
+    4527
+   ],
+   "tags": [
+    "jamo",
+    "feature"
+   ],
+   "features": [
+    "-ljmo"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-feature-off-vjmo",
+   "codepoints": [
+    4370,
+    4449,
+    4523,
+    4352,
+    4467,
+    4527
+   ],
+   "tags": [
+    "jamo",
+    "feature"
+   ],
+   "features": [
+    "-vjmo"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-feature-off-tjmo",
+   "codepoints": [
+    4370,
+    4449,
+    4523,
+    4352,
+    4467,
+    4527
+   ],
+   "tags": [
+    "jamo",
+    "feature"
+   ],
+   "features": [
+    "-tjmo"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-feature-off-ccmp",
+   "codepoints": [
+    4370,
+    4449,
+    4523,
+    4352,
+    4467,
+    4527
+   ],
+   "tags": [
+    "jamo",
+    "feature"
+   ],
+   "features": [
+    "-ccmp"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-feature-off-locl",
+   "codepoints": [
+    4370,
+    4449,
+    4523,
+    4352,
+    4467,
+    4527
+   ],
+   "tags": [
+    "jamo",
+    "feature"
+   ],
+   "features": [
+    "-locl"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "jamo-feature-on-ljmo-vjmo-tjmo",
+   "codepoints": [
+    4370,
+    4449,
+    4523
+   ],
+   "tags": [
+    "jamo",
+    "feature"
+   ],
+   "features": [
+    "+ljmo",
+    "+vjmo",
+    "+tjmo"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "script-hani-forced",
+   "codepoints": [
+    4370,
+    4449,
+    4523
+   ],
+   "tags": [
+    "jamo",
+    "script"
+   ],
+   "script": "Hani",
+   "language": "ko"
+  },
+  {
+   "name": "language-none",
+   "codepoints": [
+    4370,
+    4449,
+    4523
+   ],
+   "tags": [
+    "jamo",
+    "language"
+   ],
+   "script": "Hang",
+   "language": null
+  },
+  {
+   "name": "language-ja",
+   "codepoints": [
+    54620,
+    44544
+   ],
+   "tags": [
+    "language"
+   ],
+   "script": "Hang",
+   "language": "ja"
+  },
+  {
+   "name": "syllables-feature-fwid",
+   "codepoints": [
+    54620,
+    44544,
+    32,
+    54616
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+fwid"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-feature-hwid",
+   "codepoints": [
+    54620,
+    44544,
+    32,
+    54616
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+hwid"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-feature-pwid",
+   "codepoints": [
+    54620,
+    44544,
+    32,
+    54616
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+pwid"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-feature-palt",
+   "codepoints": [
+    54620,
+    44544,
+    32,
+    54616
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+palt"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-feature-kern",
+   "codepoints": [
+    54620,
+    44544,
+    32,
+    54616
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+kern"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "syllables-feature-vert",
+   "codepoints": [
+    54620,
+    44544,
+    32,
+    54616
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "+vert"
+   ],
+   "script": "Hang",
+   "language": "ko"
+  },
+  {
+   "name": "kana-hiragana-word",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394
+   ],
+   "tags": [
+    "kana",
+    "hiragana"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-katakana-word",
+   "codepoints": [
+    12459,
+    12479,
+    12459,
+    12490
+   ],
+   "tags": [
+    "kana",
+    "katakana"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-hiragana-row",
+   "codepoints": [
+    12353,
+    12354,
+    12355,
+    12356,
+    12357,
+    12358,
+    12359,
+    12360,
+    12361,
+    12362,
+    12363,
+    12364,
+    12365,
+    12366,
+    12367,
+    12368,
+    12369,
+    12370,
+    12371,
+    12372,
+    12373,
+    12374,
+    12375,
+    12376,
+    12377,
+    12378,
+    12379,
+    12380,
+    12381,
+    12382,
+    12383,
+    12384,
+    12385,
+    12386,
+    12387,
+    12388,
+    12389,
+    12390,
+    12391,
+    12392,
+    12393,
+    12394,
+    12395,
+    12396,
+    12397,
+    12398,
+    12399,
+    12400,
+    12401,
+    12402,
+    12403,
+    12404,
+    12405,
+    12406,
+    12407,
+    12408,
+    12409,
+    12410,
+    12411,
+    12412,
+    12413,
+    12414,
+    12415,
+    12416,
+    12417,
+    12418,
+    12419,
+    12420,
+    12421,
+    12422,
+    12423,
+    12424,
+    12425,
+    12426,
+    12427,
+    12428,
+    12429,
+    12430,
+    12431,
+    12432,
+    12433,
+    12434,
+    12435,
+    12436,
+    12437,
+    12438
+   ],
+   "tags": [
+    "kana",
+    "hiragana"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-katakana-row",
+   "codepoints": [
+    12449,
+    12450,
+    12451,
+    12452,
+    12453,
+    12454,
+    12455,
+    12456,
+    12457,
+    12458,
+    12459,
+    12460,
+    12461,
+    12462,
+    12463,
+    12464,
+    12465,
+    12466,
+    12467,
+    12468,
+    12469,
+    12470,
+    12471,
+    12472,
+    12473,
+    12474,
+    12475,
+    12476,
+    12477,
+    12478,
+    12479,
+    12480,
+    12481,
+    12482,
+    12483,
+    12484,
+    12485,
+    12486,
+    12487,
+    12488,
+    12489,
+    12490,
+    12491,
+    12492,
+    12493,
+    12494,
+    12495,
+    12496,
+    12497,
+    12498,
+    12499,
+    12500,
+    12501,
+    12502,
+    12503,
+    12504,
+    12505,
+    12506,
+    12507,
+    12508,
+    12509,
+    12510,
+    12511,
+    12512,
+    12513,
+    12514,
+    12515,
+    12516,
+    12517,
+    12518,
+    12519,
+    12520,
+    12521,
+    12522,
+    12523,
+    12524,
+    12525,
+    12526,
+    12527,
+    12528,
+    12529,
+    12530,
+    12531,
+    12532,
+    12533,
+    12534,
+    12535,
+    12536,
+    12537,
+    12538
+   ],
+   "tags": [
+    "kana",
+    "katakana"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-voiced-marks",
+   "codepoints": [
+    12363,
+    12441,
+    12365,
+    12442
+   ],
+   "tags": [
+    "kana",
+    "mark"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-iteration-marks",
+   "codepoints": [
+    12445,
+    12446,
+    12541,
+    12542
+   ],
+   "tags": [
+    "kana"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-prolonged-sound",
+   "codepoints": [
+    12499,
+    12540,
+    12523
+   ],
+   "tags": [
+    "kana"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-mixed-with-hangul",
+   "codepoints": [
+    12402,
+    12425,
+    44032,
+    12459
+   ],
+   "tags": [
+    "kana",
+    "mixed"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-ideographic-space",
+   "codepoints": [
+    12354,
+    12288,
+    12356
+   ],
+   "tags": [
+    "kana",
+    "space"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-feature-fwid",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394,
+    12459,
+    12479,
+    12459,
+    12490
+   ],
+   "tags": [
+    "kana",
+    "feature"
+   ],
+   "features": [
+    "+fwid"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-feature-hwid",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394,
+    12459,
+    12479,
+    12459,
+    12490
+   ],
+   "tags": [
+    "kana",
+    "feature"
+   ],
+   "features": [
+    "+hwid"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-feature-pwid",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394,
+    12459,
+    12479,
+    12459,
+    12490
+   ],
+   "tags": [
+    "kana",
+    "feature"
+   ],
+   "features": [
+    "+pwid"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-feature-palt",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394,
+    12459,
+    12479,
+    12459,
+    12490
+   ],
+   "tags": [
+    "kana",
+    "feature"
+   ],
+   "features": [
+    "+palt"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-feature-vert",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394,
+    12459,
+    12479,
+    12459,
+    12490
+   ],
+   "tags": [
+    "kana",
+    "feature"
+   ],
+   "features": [
+    "+vert"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-feature-locl",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394,
+    12459,
+    12479,
+    12459,
+    12490
+   ],
+   "tags": [
+    "kana",
+    "feature"
+   ],
+   "features": [
+    "+locl"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-feature-calt",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394,
+    12459,
+    12479,
+    12459,
+    12490
+   ],
+   "tags": [
+    "kana",
+    "feature"
+   ],
+   "features": [
+    "+calt"
+   ],
+   "script": "Kana",
+   "language": "ja"
+  },
+  {
+   "name": "kana-script-hani",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394
+   ],
+   "tags": [
+    "kana",
+    "script"
+   ],
+   "script": "Hani",
+   "language": "ja"
+  },
+  {
+   "name": "kana-script-dflt",
+   "codepoints": [
+    12402,
+    12425,
+    12364,
+    12394
+   ],
+   "tags": [
+    "kana",
+    "script"
+   ],
+   "script": "Zyyy",
+   "language": null
+  }
+ ]
+}

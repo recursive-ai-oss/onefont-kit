@@ -72,21 +72,81 @@ def font_of(hb, ref: dict, variations: dict | None = None):
     return font
 
 
+# HarfBuzz names a run with no script of its own (digits, spaces, punctuation) Common, and marks Inherited.
+NO_SCRIPT = {"Zyyy", "Zinh", "Zzzz", None, ""}
+
+
+def infer_script(hb, cps: list) -> str | None:
+    """The script HarfBuzz works out from the text alone (`hb_buffer_guess_segment_properties`: the first character
+    that has a script of its own). A scratch buffer is used so that the guess cannot set a language from the
+    environment on the buffer that is shaped."""
+    probe = hb.Buffer()
+    probe.add_codepoints(cps)
+    probe.direction = "ltr"
+    probe.guess_segment_properties()
+    return None if probe.script in NO_SCRIPT else probe.script
+
+
+def _run(hb, font, cps: list, direction: str, script, language, features: dict, level=None):
+    buf = hb.Buffer()
+    buf.add_codepoints(cps)
+    buf.direction = direction
+    if script:
+        buf.script = script
+    if language:
+        buf.language = language
+    if level is not None:
+        buf.cluster_level = level
+    hb.shape(font, buf, features)
+    return buf
+
+
+def _glyphs(buf, offset: int = 0) -> list[dict]:
+    return [{"gid": i.codepoint, "cluster": i.cluster + offset, "ax": p.x_advance, "ay": p.y_advance,
+             "dx": p.x_offset, "dy": p.y_offset} for i, p in zip(buf.glyph_infos or [], buf.glyph_positions or [])]
+
+
 def shape(hb, text: str, font_ref: dict, args: dict) -> list[dict]:
     font = font_of(hb, font_ref, args.get("variations"))
-    buf = hb.Buffer()
-    buf.add_codepoints([ord(c) for c in text])
-    buf.direction = args["direction"]
-    buf.script = args["script"]
-    if args.get("language"):
-        buf.language = args["language"]
+    cps = [ord(c) for c in text]
+    script = args["script"]
+    if args.get("script_mode") == "inferred":
+        script = infer_script(hb, cps)
     features = dict(parse_feature(f) for f in args.get("features", []))
-    hb.shape(font, buf, features)
-    glyphs = []
-    for info, pos in zip(buf.glyph_infos or [], buf.glyph_positions or []):
-        glyphs.append({"gid": info.codepoint, "cluster": info.cluster, "ax": pos.x_advance,
-                       "ay": pos.y_advance, "dx": pos.x_offset, "dy": pos.y_offset})
+    buf = _run(hb, font, cps, args["direction"], script, args.get("language"), features)
+    glyphs = _glyphs(buf)
+    if args.get("origins"):
+        # Origins: the character each glyph came from is its cluster at HarfBuzz's character cluster level (a glyph
+        # moved by reordering keeps its own character). `order` is the glyph's place in the shaper's output. The
+        # same glyphs come out at both levels; the recorder stops if they did not.
+        chars = _run(hb, font, cps, args["direction"], script, args.get("language"), features,
+                     hb.BufferClusterLevel.CHARACTERS)
+        fine = _glyphs(chars)
+        assert [(g["gid"], g["ax"], g["ay"], g["dx"], g["dy"]) for g in glyphs] == \
+               [(g["gid"], g["ax"], g["ay"], g["dx"], g["dy"]) for g in fine], "cluster level changed the glyphs"
+        for i, (g, f) in enumerate(zip(glyphs, fine)):
+            g["codepoint"], g["order"] = cps[f["cluster"]], i
     return glyphs
+
+
+def shape_runs(hb, text: str, font_ref: dict, args: dict) -> list[dict]:
+    """A sequence of runs of one text, each shaped as its own buffer in its own direction. The script of a run is the
+    one HarfBuzz works out from the run's own characters; a run of characters with no script of their own (digits,
+    spaces) takes the script carried from the run before it, which starts as `args.script`. The result has one
+    object per run: the script it was shaped with and its glyphs, with clusters counted in the whole text."""
+    font = font_of(hb, font_ref, args.get("variations"))
+    cps = [ord(c) for c in text]
+    features = dict(parse_feature(f) for f in args.get("features", []))
+    carried, out, at = args.get("script"), [], 0
+    for r in args["runs"]:
+        assert r["start"] == at and r["end"] > r["start"], "runs must tile the text"
+        part = cps[r["start"]:r["end"]]
+        script = infer_script(hb, part) or carried
+        buf = _run(hb, font, part, r["direction"], script, args.get("language"), features)
+        out.append({"script": script, "glyphs": _glyphs(buf, r["start"])})
+        carried, at = script, r["end"]
+    assert at == len(cps), "runs must tile the text"
+    return out
 
 
 def glyph_lines(glyphs: list[dict]) -> str:
@@ -100,9 +160,9 @@ def render(hb, group: str, spec: dict, case: dict, versions: dict) -> dict[str, 
     def get(key, default=None):
         return case.get(key, spec.get(key, default))
 
-    if ("text" in case) == ("codepoints" in case):
+    if "runs" not in case and ("text" in case) == ("codepoints" in case):
         raise ValueError(f"{group}/{case['name']}: give `text` or `codepoints`")
-    text = case["text"] if "text" in case else "".join(map(chr, case["codepoints"]))
+    text = case["text"] if "text" in case else "".join(map(chr, case.get("codepoints", [])))
     if any("\ud800" <= c <= "\udfff" for c in text):
         raise ValueError(f"{group}/{case['name']}: the reference cannot take a lone surrogate")
     font_ref = {"path": get("font")["path"], "face": get("font").get("face", 0)}
@@ -110,8 +170,40 @@ def render(hb, group: str, spec: dict, case: dict, versions: dict) -> dict[str, 
             "features": get("features", [])}
     if get("variations"):
         args["variations"] = get("variations")
-    glyphs = shape(hb, text, font_ref, args)
+    requires = []
+    if case.get("script_mode"):
+        args["script_mode"] = case["script_mode"]
+        requires.append("shape-" + case["script_mode"] + "-script")
+        if case["script_mode"] == "inferred":
+            args["script"] = None
+    if case.get("origins"):
+        args["origins"] = True
+        requires.append("shape-origins")
+    if "runs" in case:
+        if "text" in case or "codepoints" in case:
+            raise ValueError(f"{group}/{case['name']}: a runs case gives each run's text, not a text")
+        runs, at = [], 0
+        for r in case["runs"]:
+            runs.append({"start": at, "end": at + len(r["text"]), "direction": r["direction"]})
+            at += len(r["text"])
+        text = "".join(r["text"] for r in case["runs"])
+        del args["direction"]
+        args["runs"] = runs
+        requires.append("shape-runs")
 
+    placeholders = {}
+    if "runs" in args:
+        shaped = shape_runs(hb, text, font_ref, args)
+        expect = {"runs": [f"@@RUN{i}@@" for i in range(len(shaped))]}
+        placeholders = {f'"@@RUN{i}@@"': '{"script": ' + json.dumps(r["script"]) + ', "glyphs": ' + glyph_lines(r["glyphs"]) + "}"
+                        for i, r in enumerate(shaped)}
+    else:
+        glyphs = shape(hb, text, font_ref, args)
+        expect = {"glyphs": "@@GLYPHS@@"}
+        placeholders = {'"@@GLYPHS@@"': glyph_lines(glyphs)}
+        if args.get("script_mode") == "inferred":
+            case = dict(case, note=(case.get("note", "") + " " if case.get("note") else "") +
+                        f"HarfBuzz works the script out as {infer_script(hb, [ord(c) for c in text])}")
     prov = {"harfbuzz": versions["harfbuzz"], "uharfbuzz": versions["uharfbuzz"]}
     if get("revision"):
         prov["revision"] = get("revision")
@@ -127,9 +219,14 @@ def render(hb, group: str, spec: dict, case: dict, versions: dict) -> dict[str, 
         "tags": get("tags", []),
         "provenance": prov,
         "operation": {"type": "shape", "text": {"file": "text.txt"}, "fonts": [font_ref], "args": args},
-        "expect": {"glyphs": "@@GLYPHS@@"},
+        "expect": expect,
     }
-    body = json.dumps(meta, indent=1, ensure_ascii=False).replace('"@@GLYPHS@@"', glyph_lines(glyphs))
+    if requires:
+        meta = {**{k: meta[k] for k in ("id", "suite", "origin", "refs", "tags")}, "requires": requires,
+                **{k: meta[k] for k in ("provenance", "operation", "expect")}}
+    body = json.dumps(meta, indent=1, ensure_ascii=False)
+    for k, v in placeholders.items():
+        body = body.replace(k, v)
     base = f"{group}/{case['name']}"
     return {f"{base}/case.json": (body + "\n").encode("utf-8"), f"{base}/text.txt": text.encode("utf-8")}
 

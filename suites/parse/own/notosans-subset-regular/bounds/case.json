@@ -1,0 +1,77 @@
+{
+ "id": "own:parse/notosans-subset-regular/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/glyf"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "NotoSans-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "718bd9fc0d53f0cce00b9896c3c7058c1f9c32177ed5b09bd32e79290e15b0a9",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 1, 54, 107, 129, 130, 132, 160, 222, 275, 330, 519]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [94, 0, 505, 714],
+    "control": [94, 0, 505, 714]
+   },
+   "1": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "54": {
+    "tight": [90, -10, 640, 714],
+    "control": [90, -10, 640, 714]
+   },
+   "107": {
+    "tight": [40, 56, 470, 471],
+    "control": [40, 56, 470, 471]
+   },
+   "129": {
+    "tight": [0, 0, 638, 944],
+    "control": [0, 0, 638, 944]
+   },
+   "130": {
+    "tight": [0, 0, 638, 944],
+    "control": [0, 0, 638, 944]
+   },
+   "132": {
+    "tight": [0, 0, 638, 908],
+    "control": [0, 0, 638, 908]
+   },
+   "160": {
+    "tight": [46, -10, 480, 766],
+    "control": [46, -10, 480, 766]
+   },
+   "222": {
+    "tight": [4, 0, 582, 714],
+    "control": [4, 0, 582, 714]
+   },
+   "275": {
+    "tight": [10, 0, 545, 714],
+    "control": [10, 0, 545, 714]
+   },
+   "330": {
+    "tight": [23, -10, 559, 723],
+    "control": [23, -10, 559, 723]
+   },
+   "519": {
+    "tight": [-3, 760, 503, 826],
+    "control": [-3, 760, 503, 826]
+   }
+  }
+ }
+}

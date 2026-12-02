@@ -22,6 +22,9 @@ OUTLINE_FORMATS = ("truetype", "cff", "cff2")
 # Coordinates are compared at this resolution: a font stores integers or halves (the implied on-curve point
 # between two TrueType off-curve points) and a library may hold them as 32-bit floats.
 SCALE = 1000
+# `bounds` numbers are compared to this many font units: a curve's extremum is rarely a whole number and a
+# library may keep 32-bit floats.
+BOUNDS_TOLERANCE = 0.01
 VERBS = {"M": 2, "L": 2, "Q": 4, "C": 6, "Z": 0}
 
 
@@ -181,6 +184,12 @@ def _compare(kind: str, want, got, tolerance=0):
         return None
     if got.keys() != want.keys():
         return f"{kind}: expected keys {sorted(want)}, got {sorted(got)}"
+    if kind == "bounds":
+        for gid, w in want.items():
+            for box in ("tight", "control"):
+                if any(abs(a - b) > BOUNDS_TOLERANCE for a, b in zip(w[box], got[gid][box])):
+                    return f"bounds[{gid}][{box}]: expected {w[box]}, got {got[gid][box]}"
+        return None
     for key, w in want.items():
         if not jsoneq.equal(got[key], w):
             return f"{kind}[{key}]: expected {_short(w)}, got {_short(got[key])}"
@@ -224,6 +233,15 @@ def _check_shape(kind: str, asked, got):
             return f"table_digests[{key}] is not null or an object with length and sha256"
         if kind == "variations" and (isinstance(v, bool) or not isinstance(v, (int, float))):
             return f"variations[{key}] is not a number"
+        if kind == "kerning" and not is_int(v):
+            return f"kerning[{key}] is not an integer"
+        if kind == "bounds":
+            ok = isinstance(v, dict) and set(v) == {"tight", "control"} and all(
+                isinstance(v[b], list) and len(v[b]) == 4 and all(
+                    isinstance(n, (int, float)) and not isinstance(n, bool) and n == n and abs(n) != float("inf")
+                    for n in v[b]) for b in v)
+            if not ok:
+                return f"bounds[{key}] is not {{tight, control}} of four finite numbers"
         if kind == "advances" and not is_int(v):
             return f"advances[{key}] is not an integer"
         if kind == "axes" and not isinstance(v, list):

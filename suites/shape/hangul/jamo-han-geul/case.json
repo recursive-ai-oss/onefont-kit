@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/hangul/jamo-han-geul",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/versions/latest/",
+  "https://www.unicode.org/charts/PDF/U1100.pdf",
+  "https://learn.microsoft.com/typography/opentype/spec/features_ko#ljmo",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub"
+ ],
+ "tags": [
+  "jamo",
+  "composition"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCJKkr-Subset-Hangul.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Hang",
+   "language": "ko",
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 668, "cluster": 0, "ax": 920, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 642, "cluster": 3, "ax": 920, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

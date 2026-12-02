@@ -1,0 +1,92 @@
+{
+ "id": "own:fallback/shaped/latin-devanagari-reordering",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "shaped"
+ ],
+ "requires": [
+  "fallback-shape"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; then each run shaped alone by HarfBuzz in its font",
+  "why": "a Devanagari word in the second font: its vowel signs are reordered by that font's shaper"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   97,
+   98,
+   32,
+   2325,
+   2367,
+   2340,
+   2366,
+   2348,
+   32,
+   99,
+   49
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "shape": {
+    "direction": "ltr",
+    "language": null,
+    "features": []
+   }
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    3,
+    0
+   ],
+   [
+    3,
+    8,
+    1
+   ],
+   [
+    8,
+    11,
+    0
+   ]
+  ],
+  "run_glyphs": [
+   [
+   {"gid": 66, "cluster": 0, "ax": 561, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 67, "cluster": 1, "ax": 615, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 2, "ax": 260, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 479, "cluster": 3, "ax": 259, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 54, "cluster": 3, "ax": 768, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 69, "cluster": 5, "ax": 570, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 29, "cluster": 5, "ax": 259, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 76, "cluster": 7, "ax": 571, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 1, "cluster": 8, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 68, "cluster": 9, "ax": 480, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 18, "cluster": 10, "ax": 572, "ay": 0, "dx": 0, "dy": 0}
+  ]
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/chakma/digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansChakma-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cakm",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 107, "cluster": 0, "ax": 575, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 108, "cluster": 1, "ax": 558, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 109, "cluster": 2, "ax": 590, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 110, "cluster": 3, "ax": 704, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 111, "cluster": 4, "ax": 608, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

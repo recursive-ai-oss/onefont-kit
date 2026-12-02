@@ -17,6 +17,10 @@ matched against the instance names (`instances[].name` of the `axes` answer) ign
 instance in the font's order that matches is the one. The answers are those of the instance's coordinates.
 A name the font has no instance for is not asked.
 
+`args.transform` (optional, capability `parse-transform`) is six numbers `[a, b, c, d, e, f]`, an affine
+map applied to every point of every outline the `outlines` query answers: the point `(x, y)` becomes
+`(a*x + c*y + e, b*x + d*y + f)`. It touches no other answer.
+
 `args.queries` is an object with any of these keys; the answer has the same keys:
 
 | Query | Value in the request | What is answered |
@@ -28,6 +32,8 @@ A name the font has no instance for is not asked.
 | `glyphs` | list of glyph ids | each glyph's `advance` and `lsb` (at an instance, only for TrueType outlines: see `glyphs`) |
 | `advances` | list of glyph ids | each glyph's advance width alone, at the requested instance |
 | `outlines` | list of glyph ids | each glyph's outline commands, at the requested instance |
+| `kerning` | list of `[left, right]` glyph id pairs (capability `parse-kerning`) | for each pair the adjustment of the left glyph's advance, keyed `"left,right"` |
+| `bounds` | list of glyph ids (capability `parse-bounds`) | each glyph's `tight` and `control` box |
 | `axes` | `true` | the font's variation axes and named instances, or empty lists for a font that has none |
 | `instance_names` | `true` | each named instance's name and PostScript name |
 | `variations` | `true` | the user-space value of every axis the instance was made with |
@@ -177,6 +183,35 @@ stores them (the directory's offset and length, no padding, no decoding), or `nu
 does not list. A table of length 0 that the directory lists is `{"length": 0, "sha256": "e3b0c442..."}`, not
 `null`. For a collection face, the face's own directory.
 
+### `kerning`
+
+The pair adjustment the font gives two adjacent glyphs, in font units (at the requested instance), as `shape` applies
+it to those two glyphs set left to right in the Latin script with the default features: the left glyph's advance
+with kerning on minus with kerning off. Negative tightens. The font's `kern` (GPOS) feature or, for a font
+without one, its legacy `kern` table is the source; a pair the font does not adjust is `0`. Cases ask pairs of glyphs
+of ordinary letters, whose characters do not ligate or substitute, so that the answer does not depend on
+substitution. The adjustment is an integer.
+
+```json
+{"kerning": {"36,57": -88, "36,36": 0}}
+```
+
+### `bounds`
+
+Per glyph, in font units at the requested instance (`transform` does not apply to it):
+
+```json
+{"bounds": {"36": {"tight": [8, 0, 631, 714], "control": [8, 0, 631, 714]}}}
+```
+
+- `control`: `[xMin, yMin, xMax, yMax]` of every point of the outline, off-curve control points included.
+- `tight`: the same box of the curves themselves, where a quadratic or cubic that bulges past its end points is
+  measured at its extremum and a control point outside the curve does not widen the box.
+- A glyph with no outline is `[0, 0, 0, 0]` in both.
+
+Numbers may be fractions (a curve's extremum is rarely a whole unit). The judge compares each to within
+0.01 unit. A library that measures after rounding its outline to whole units differs from the contract.
+
 ### `outlines`
 
 A glyph's outline in font units, y up, unhinted, as a list of commands:
@@ -195,6 +230,10 @@ stay quadratic and CFF curves stay cubic: a library never converts one to the ot
 implied on-curve points (the midpoint between two consecutive off-curve points, which the format leaves
 unwritten) are made explicit, so every `Q` ends on a point of the curve; the midpoint of two integer
 coordinates may be a half, so coordinates are JSON numbers, not only integers.
+
+With `args.transform` the same outlines are answered after the map, as above; comparison is the canonical form
+below. A transform that reverses orientation (negative determinant) keeps the commands' order, so the winding the
+font gives is reversed with it; the judge does not renormalise.
 
 **Canonical form.** A font does not say where a contour starts, and a library may or may not write the
 line that closes a contour. Two correct libraries can differ in both. The judge therefore compares
@@ -235,6 +274,8 @@ A case states what it expects in `expect`:
 - **Values** (`tables`, `metrics`, `names`, `cmap`, `glyphs`, `outlines`, `variations`, `style`, `table_digests`):
   every requested entry is compared in full; the answer must have exactly the requested keys. `faces` is one
   integer, `normalized` a list of integers (with its tolerance), `instance_names` a list compared entry by entry.
+- **Bounds and kerning** (`bounds`, `kerning`): every requested key is present; `kerning` values are exactly equal
+  integers; each `bounds` number is within 0.01 of the expected one.
 - **Variable instances.** When `variations` is present the case may carry `outline_tolerance` (always 1 font
   unit in this suite): each outline coordinate may differ by up to that much, because the specifications leave
   open whether a library rounds interpolated points to whole units or keeps fractions, and a TrueType contour's

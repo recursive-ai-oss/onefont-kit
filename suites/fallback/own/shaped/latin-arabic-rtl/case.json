@@ -1,0 +1,90 @@
+{
+ "id": "own:fallback/shaped/latin-arabic-rtl",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "shaped"
+ ],
+ "requires": [
+  "fallback-shape"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; then each run shaped alone by HarfBuzz in its font",
+  "why": "the same text as one right-to-left paragraph: each run's glyphs are in display order, the runs in text order"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   49,
+   50,
+   32,
+   97,
+   98,
+   32,
+   1605,
+   1585,
+   32,
+   51
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "shape": {
+    "direction": "rtl",
+    "language": null,
+    "features": []
+   }
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    6,
+    0
+   ],
+   [
+    6,
+    8,
+    1
+   ],
+   [
+    8,
+    10,
+    0
+   ]
+  ],
+  "run_glyphs": [
+   [
+   {"gid": 1, "cluster": 5, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 67, "cluster": 4, "ax": 615, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 66, "cluster": 3, "ax": 561, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 2, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 19, "cluster": 1, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 18, "cluster": 0, "ax": 572, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 734, "cluster": 7, "ax": 396, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 571, "cluster": 6, "ax": 525, "ay": 0, "dx": 0, "dy": 0}
+  ],
+   [
+   {"gid": 20, "cluster": 9, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 8, "ax": 260, "ay": 0, "dx": 0, "dy": 0}
+  ]
+  ]
+ }
+}
