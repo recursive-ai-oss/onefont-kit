@@ -11,8 +11,8 @@ namespace OneFontKit.Adapter;
 /// <c>shape</c> (docs/ops-shape.md): one text in one font, shaped as a single run. The library works in UTF-16 and
 /// returns clusters in logical order, so the adapter converts to the kit's form: cluster starts become code point
 /// indices, and a right-to-left run is turned around so the glyphs come in the order the reference prints them
-/// (visual order). The library takes no script argument; it finds the script of each stretch from the text, so
-/// the request's <c>script</c> is not used.
+/// (visual order). The request's <c>script</c> is passed as <see cref="ShapingOptions.Script"/>, so the whole run is
+/// shaped as that script, as the reference does.
 /// </summary>
 internal sealed class ShapeOperation : IOperation
 {
@@ -41,6 +41,11 @@ internal sealed class ShapeOperation : IOperation
         if (args.TryGetProperty("language", out JsonElement lang) && lang.ValueKind == JsonValueKind.String)
         {
             options.Language = lang.GetString();
+        }
+
+        if (args.TryGetProperty("script", out JsonElement script) && script.ValueKind == JsonValueKind.String)
+        {
+            options.Script = OpenTypeScript(script.GetString()!);
         }
 
         if (args.TryGetProperty("features", out JsonElement feats))
@@ -130,6 +135,33 @@ internal sealed class ShapeOperation : IOperation
         }
 
         answer.WriteEndArray();
+    }
+
+    /// <summary>
+    /// The OpenType script tag for an ISO 15924 code, as the four lower-case ASCII bytes with the first most significant.
+    /// OpenType names Hiragana and Katakana together <c>kana</c> and Lao <c>lao </c> (with a space); the common and inherited codes are no script of their own
+    /// (0, which lets the library work it out from the text).
+    /// </summary>
+    private static uint OpenTypeScript(string iso)
+    {
+        string tag = iso switch
+        {
+            "Hira" or "Kana" => "kana",
+            "Laoo" => "lao ",
+            "Zyyy" or "Zinh" or "Zzzz" => "",
+            _ => iso.ToLowerInvariant(),
+        };
+        if (tag.Length == 0)
+        {
+            return 0;
+        }
+
+        if (tag.Length != 4)
+        {
+            throw new UnsupportedCase($"script {iso}");
+        }
+
+        return ((uint)tag[0] << 24) | ((uint)tag[1] << 16) | ((uint)tag[2] << 8) | tag[3];
     }
 
     /// <summary>A feature in the kit's syntax: <c>tag</c>, <c>+tag</c>, <c>-tag</c> or <c>tag=value</c>.</summary>

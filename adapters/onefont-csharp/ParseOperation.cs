@@ -127,7 +127,7 @@ internal sealed class ParseOperation : IOperation
                     w.WriteEndObject();
                     break;
                 case "axes":
-                    Variations.RequireAxes();
+                    Variations.WriteAxes(face, w);
                     break;
                 case "load":
                     break;
@@ -146,7 +146,7 @@ internal sealed class ParseOperation : IOperation
         {
             case "units_per_em": w.WriteNumber(name, face.UnitsPerEm); break;
             case "glyph_count": w.WriteNumber(name, face.GlyphCount); break;
-            case "outline_format": w.WriteString(name, face.IsCff ? "cff" : "truetype"); break;
+            case "outline_format": w.WriteString(name, face.HasTable("CFF2") ? "cff2" : face.IsCff ? "cff" : "truetype"); break;
             case "ascender": w.WriteNumber(name, Whole(m.Ascender)); break;
             case "descender": w.WriteNumber(name, Whole(m.Descender)); break;
             case "line_gap": w.WriteNumber(name, Whole(m.LineGap)); break;
