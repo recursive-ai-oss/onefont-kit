@@ -1,0 +1,65 @@
+{
+ "id": "harfbuzz:shape/control/thai-then-digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "tags": [
+  "runs"
+ ],
+ "requires": [
+  "shape-runs"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "the digits carry Thai"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "script": null,
+   "language": null,
+   "features": [],
+   "runs": [
+    {
+     "start": 0,
+     "end": 3,
+     "direction": "ltr"
+    },
+    {
+     "start": 3,
+     "end": 6,
+     "direction": "ltr"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "runs": [
+   {"script": "Thai", "glyphs": [
+   {"gid": 26, "cluster": 0, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 56, "cluster": 0, "ax": 0, "ay": 0, "dx": -2, "dy": 0},
+   {"gid": 46, "cluster": 0, "ax": 0, "ay": 0, "dx": -31, "dy": 0},
+   {"gid": 75, "cluster": 0, "ax": 406, "ay": 0, "dx": 0, "dy": 0}
+  ]},
+   {"script": "Thai", "glyphs": [
+   {"gid": 100, "cluster": 3, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 4, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 0, "cluster": 5, "ax": 600, "ay": 0, "dx": 0, "dy": 0}
+  ]}
+  ]
+ }
+}

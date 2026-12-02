@@ -1,0 +1,668 @@
+{
+ "font": {
+  "path": "NotoSans-Shaping-Subset.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/scripttags"
+ ],
+ "cases": [
+  {
+   "name": "forced-latin-on-arabic-letters",
+   "tags": [
+    "forced"
+   ],
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "السلام",
+   "direction": "rtl",
+   "script": "Latn",
+   "script_mode": "forced",
+   "note": "Arabic letters shaped as Latin: no joining forms, whatever the characters say"
+  },
+  {
+   "name": "forced-latin-on-arabic-lam-alef",
+   "tags": [
+    "forced"
+   ],
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "لا",
+   "direction": "rtl",
+   "script": "Latn",
+   "script_mode": "forced",
+   "note": "the lam-alef ligature needs the Arabic shaper"
+  },
+  {
+   "name": "forced-arabic-on-digits",
+   "tags": [
+    "forced"
+   ],
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "123 456",
+   "direction": "ltr",
+   "script": "Arab",
+   "script_mode": "forced",
+   "note": "digits and a space shaped as Arabic"
+  },
+  {
+   "name": "forced-arabic-on-latin-letters",
+   "tags": [
+    "forced"
+   ],
+   "font": {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   },
+   "text": "abc",
+   "direction": "rtl",
+   "script": "Arab",
+   "script_mode": "forced",
+   "note": "Latin letters shaped as Arabic"
+  },
+  {
+   "name": "forced-latin-on-devanagari-matra",
+   "tags": [
+    "forced"
+   ],
+   "font": {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "कि",
+   "direction": "ltr",
+   "script": "Latn",
+   "script_mode": "forced",
+   "note": "no Indic reordering: the vowel sign i stays after the consonant"
+  },
+  {
+   "name": "forced-devanagari-on-same",
+   "tags": [
+    "forced"
+   ],
+   "font": {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "कि",
+   "direction": "ltr",
+   "script": "Deva",
+   "script_mode": "forced",
+   "note": "the same text shaped as Devanagari: the vowel sign moves in front"
+  },
+  {
+   "name": "forced-latin-on-hebrew-points",
+   "tags": [
+    "forced"
+   ],
+   "font": {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "שׁלום",
+   "direction": "rtl",
+   "script": "Latn",
+   "script_mode": "forced",
+   "note": "Hebrew shaped as Latin"
+  },
+  {
+   "name": "inferred-arabic",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "السلام",
+   "direction": "rtl",
+   "script_mode": "inferred"
+  },
+  {
+   "name": "inferred-arabic-lam-alef",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "لا",
+   "direction": "rtl",
+   "script_mode": "inferred"
+  },
+  {
+   "name": "inferred-devanagari-matra",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "कि",
+   "direction": "ltr",
+   "script_mode": "inferred"
+  },
+  {
+   "name": "inferred-devanagari-reph",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "र्क",
+   "direction": "ltr",
+   "script_mode": "inferred"
+  },
+  {
+   "name": "inferred-thai-sara-am",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "ก้ำ",
+   "direction": "ltr",
+   "script_mode": "inferred"
+  },
+  {
+   "name": "inferred-hebrew",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "שלום",
+   "direction": "rtl",
+   "script_mode": "inferred"
+  },
+  {
+   "name": "inferred-latin",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   },
+   "text": "office fi",
+   "direction": "ltr",
+   "script_mode": "inferred"
+  },
+  {
+   "name": "inferred-cjk",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSansCJK-Subset.otf",
+    "face": 0
+   },
+   "text": "日本語あア",
+   "direction": "ltr",
+   "script_mode": "inferred",
+   "language": "ja"
+  },
+  {
+   "name": "inferred-greek",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   },
+   "text": "αβγ Α",
+   "direction": "ltr",
+   "script_mode": "inferred"
+  },
+  {
+   "name": "inferred-leading-digits-then-arabic",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "12 السلام",
+   "direction": "rtl",
+   "script_mode": "inferred",
+   "note": "the first character with a script of its own decides for the whole run"
+  },
+  {
+   "name": "inferred-digits-only",
+   "tags": [
+    "inferred"
+   ],
+   "font": {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   },
+   "text": "12 34",
+   "direction": "ltr",
+   "script_mode": "inferred",
+   "note": "no character has a script of its own: HarfBuzz shapes with no script"
+  },
+  {
+   "name": "arabic-then-digits",
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "مرحبا",
+     "direction": "rtl"
+    },
+    {
+     "text": " 123 ",
+     "direction": "ltr"
+    }
+   ],
+   "script": null,
+   "tags": [
+    "runs"
+   ],
+   "note": "the digit run has no script of its own and takes Arabic from the run before"
+  },
+  {
+   "name": "arabic-digits-punctuation",
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "مرحبا",
+     "direction": "rtl"
+    },
+    {
+     "text": " 12",
+     "direction": "ltr"
+    },
+    {
+     "text": " - (3)",
+     "direction": "ltr"
+    }
+   ],
+   "script": null,
+   "tags": [
+    "runs"
+   ],
+   "note": "two runs in a row without a script of their own: both carry Arabic"
+  },
+  {
+   "name": "latin-arabic-latin",
+   "font": {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "abc ",
+     "direction": "ltr"
+    },
+    {
+     "text": "مرحبا",
+     "direction": "rtl"
+    },
+    {
+     "text": " def",
+     "direction": "ltr"
+    }
+   ],
+   "script": null,
+   "tags": [
+    "runs"
+   ],
+   "note": "every run has a script of its own, so nothing is carried into it"
+  },
+  {
+   "name": "arabic-then-latin-digits",
+   "font": {
+    "path": "NotoSans-Bidi-Subset.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "مرحبا",
+     "direction": "rtl"
+    },
+    {
+     "text": " 2024 ",
+     "direction": "ltr"
+    },
+    {
+     "text": "abc",
+     "direction": "ltr"
+    }
+   ],
+   "script": null,
+   "tags": [
+    "runs"
+   ],
+   "note": "digits take Arabic; the Latin run after them takes Latin"
+  },
+  {
+   "name": "initial-script-arabic",
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "12 34",
+     "direction": "ltr"
+    }
+   ],
+   "script": "Arab",
+   "tags": [
+    "runs"
+   ],
+   "note": "the first run has no script of its own and starts from the script given before it"
+  },
+  {
+   "name": "initial-script-none",
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "12 34",
+     "direction": "ltr"
+    }
+   ],
+   "script": null,
+   "tags": [
+    "runs"
+   ],
+   "note": "nothing before the first run: no script, as for a whole text of digits"
+  },
+  {
+   "name": "devanagari-then-digits",
+   "font": {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "कि",
+     "direction": "ltr"
+    },
+    {
+     "text": " 12",
+     "direction": "ltr"
+    }
+   ],
+   "script": null,
+   "tags": [
+    "runs"
+   ],
+   "note": "the digits carry Devanagari"
+  },
+  {
+   "name": "hebrew-then-digits",
+   "font": {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "שלום",
+     "direction": "rtl"
+    },
+    {
+     "text": " 12 ",
+     "direction": "ltr"
+    }
+   ],
+   "script": null,
+   "tags": [
+    "runs"
+   ],
+   "note": "the digits carry Hebrew"
+  },
+  {
+   "name": "thai-then-digits",
+   "font": {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "ก้ำ",
+     "direction": "ltr"
+    },
+    {
+     "text": " 12",
+     "direction": "ltr"
+    }
+   ],
+   "script": null,
+   "tags": [
+    "runs"
+   ],
+   "note": "the digits carry Thai"
+  },
+  {
+   "name": "single-run",
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "runs": [
+    {
+     "text": "مرحبا",
+     "direction": "rtl"
+    }
+   ],
+   "script": null,
+   "tags": [
+    "runs"
+   ],
+   "note": "one run: the same as shaping the text"
+  },
+  {
+   "name": "liga-fi",
+   "font": {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   },
+   "text": "fi fl",
+   "direction": "ltr",
+   "script": "Latn",
+   "origins": true,
+   "note": "a ligature stands for its first character",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "latin-plain",
+   "font": {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   },
+   "text": "Hello",
+   "direction": "ltr",
+   "script": "Latn",
+   "origins": true,
+   "note": "one glyph per character",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "latin-marks",
+   "font": {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   },
+   "text": "x́a",
+   "direction": "ltr",
+   "script": "Latn",
+   "origins": true,
+   "note": "a combining mark is a glyph with its own character",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "arabic-word",
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "السلام",
+   "direction": "rtl",
+   "script": "Arab",
+   "origins": true,
+   "note": "right to left: the glyphs are listed in display order",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "arabic-lam-alef",
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "لا",
+   "direction": "rtl",
+   "script": "Arab",
+   "origins": true,
+   "note": "a ligature of two letters",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "devanagari-matra",
+   "font": {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "कि",
+   "direction": "ltr",
+   "script": "Deva",
+   "origins": true,
+   "note": "the vowel sign i is drawn first and stays tied to its own character",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "devanagari-reph",
+   "font": {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "र्क",
+   "direction": "ltr",
+   "script": "Deva",
+   "origins": true,
+   "note": "the reph is drawn after the base and stays tied to ra",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "devanagari-conjunct",
+   "font": {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "क्षि",
+   "direction": "ltr",
+   "script": "Deva",
+   "origins": true,
+   "note": "a conjunct and a reordered vowel sign",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "bengali-split-vowel",
+   "font": {
+    "path": "NotoSansBengali-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "কো",
+   "direction": "ltr",
+   "script": "Beng",
+   "origins": true,
+   "note": "the vowel sign o is drawn as two glyphs around the consonant",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "thai-sara-am",
+   "font": {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "ก้ำ",
+   "direction": "ltr",
+   "script": "Thai",
+   "origins": true,
+   "note": "sara am is split into two glyphs",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "hebrew-points",
+   "font": {
+    "path": "NotoSansHebrew-Subset-Regular.ttf",
+    "face": 0
+   },
+   "text": "שׁלום",
+   "direction": "rtl",
+   "script": "Hebr",
+   "origins": true,
+   "note": "a point attached to its letter",
+   "tags": [
+    "origins"
+   ]
+  },
+  {
+   "name": "missing-glyph",
+   "font": {
+    "path": "NotoSans-Shaping-Subset.ttf",
+    "face": 0
+   },
+   "text": "a一b",
+   "direction": "ltr",
+   "script": "Latn",
+   "origins": true,
+   "note": "a character the font lacks is glyph 0 and still has its origin",
+   "tags": [
+    "origins"
+   ]
+  }
+ ]
+}

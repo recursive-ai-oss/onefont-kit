@@ -21,6 +21,15 @@ bytes, see [case-format.md](case-format.md)). `input` is empty.
 
 Vertical text is not part of the operation.
 
+Three further arguments are optional. A case that uses one names the capability in its `requires`, so a library
+that does not offer it declines those cases (`unsupported`) and is still judged on all the others.
+
+| Field | Capability | Values |
+|---|---|---|
+| `script_mode` | `shape-forced-script`, `shape-inferred-script` | `forced`: the run is shaped as `script`, a code the text need not agree with (Arabic letters as `Latn`, digits as `Arab`, a Devanagari consonant and vowel sign as `Latn`). A library that picks the script from the characters cannot offer it. `inferred`: `script` is `null`, and the library works the script out from the text; the run is shaped with the script of its first character that has a script of its own (digits, spaces and punctuation have none), and with no script when none does. A case's `provenance.note` names the script HarfBuzz worked out. Absent: as before, `script` is what the reference shapes with and a library may work it out itself. |
+| `origins` | `shape-origins` | `true`: every glyph of the answer also has `codepoint` and `order` (see Origins below). |
+| `runs` | `shape-runs` | A list of `{"start", "end", "direction"}` that tile the case text (code point indices, `end` exclusive), replacing the top-level `direction`. The text is shaped as these runs in order, each on its own as in the sequence of calls a paragraph layout makes; see Runs below. `script` then is the script carried in before the first run, or `null`. |
+
 ## Answer
 
 ```json
@@ -54,11 +63,56 @@ Clusters are the reference's default cluster level (level 0, monotone graphemes)
 - Glyphs made from one character share its cluster; the several glyphs a character splits into all carry it.
 - A ligature has the cluster of its first component; the characters it replaces appear in no glyph's cluster.
 - A combining mark has the cluster of the base it follows, and so does a mark that follows a ligature.
-- A character kept as a glyph of its own (for example a joiner the reference keeps as a zero-width glyph)
-  has its own index.
+- A zero width joiner (U+200D) or non-joiner (U+200C) that survives as a glyph takes the cluster of the
+  character before it, like a combining mark; at the start of the text it has its own index. Any other
+  character kept as a glyph of its own has its own index.
 
 A UTF-16 library maps a UTF-16 cluster start to the index of the code point it begins; a UTF-8 library maps
 a byte offset. A surrogate pair counts once.
+
+### Origins
+
+With `origins` each glyph object has two more integer fields, `codepoint` and `order`:
+
+- `codepoint`: the code point the glyph was made from. For a glyph that stands for one character it is that
+  character; for a ligature, the first character it stands for; for each glyph a character is split into (a
+  Bengali vowel sign drawn on both sides of its consonant, Thai sara am), that character; for a glyph the shaper
+  moved (a Devanagari vowel sign drawn before its consonant, a reph drawn after its base), the character it came
+  from, not the one whose cluster it joined. It is the character at the glyph's cluster at HarfBuzz's character
+  cluster level, where `cluster` is the monotone grapheme level the rest of this page describes. A glyph for a
+  missing character has the missing character's code point.
+- `order`: the glyph's position in the order the shaper produced the glyphs, counted from 0 in the order of the
+  `glyphs` array of the reference: for a `rtl` run the shaper's order is the visual order `hb-shape` prints. A
+  library that holds the glyphs in another order internally (for example sorted by cluster) says where each came
+  from here; a library that has no such order answers the glyph's index in its array.
+
+The glyphs, clusters, advances and offsets are the same as without `origins`.
+
+### Runs
+
+A paragraph layout shapes a paragraph in runs of one direction (and one face, which is outside this operation),
+and keeps the script from one run to the next, so that digits, spaces and punctuation after Arabic text are
+shaped as Arabic. With `runs`:
+
+- Each run is shaped alone: its characters only, in its own direction, with the same `language`, `features` and
+  `variations`.
+- The script of a run is the script of its first character that has a script of its own. A run without such a
+  character takes the script carried from the run before it, which for the first run is `script`. The script that
+  shaped a run is carried to the next one.
+- The answer has `runs`, one object per run, in order:
+
+```json
+{"status": "ok", "runs": [
+  {"script": "Arab", "glyphs": [{"gid": 32, "cluster": 4, "ax": 291, "ay": 0, "dx": 0, "dy": 0}]},
+  {"script": "Arab", "glyphs": []}]}
+```
+
+  `script` is the ISO 15924 code the run was shaped with and carries out (`null` when there was none) and
+  `glyphs` are the run's glyphs in the form above, in the run's own reading order (display order for `rtl`), with
+  clusters counted in the whole case text, not in the run. There is no top-level `glyphs`.
+
+Cases that use `runs` keep each run to one script (plus characters without one), so that the script rule is the
+only rule they test.
 
 ### Empty text
 
@@ -73,9 +127,11 @@ that cannot read the font answers `error`, which fails the case.
 
 ## Comparison
 
-Every glyph of the answer is compared with the expectation: the count, and for each glyph all six fields,
+Every glyph of the answer is compared with the expectation: the count, and for each glyph all six fields (eight
+with `origins`),
 exactly. A failure reports the first differing glyph and prints both runs in `hb-shape`'s glyph-string form
-(`[gid=cluster@dx,dy+ax|...]`, offsets only when not both zero, a y advance only when not zero).
+(`[gid=cluster@dx,dy+ax|...]`, offsets only when not both zero, a y advance only when not zero). With `runs`
+the number of runs, each run's `script` and each run's glyphs are compared.
 
 ## Cases
 
@@ -93,6 +149,7 @@ versions, and for an input taken from a library's own tests the revision it came
 | `hebrew` | `NotoSansHebrew-Subset-Regular.ttf` | final forms, points, cantillation, presentation forms, joiners |
 | `variable` | `NotoSans-Variable-Subset.ttf` | the TrueType variable font at the default instance and at `variations` (axis ends, a named instance, an `avar`-moved value, two axes, a clamped value, an axis the font lacks), with kerning, ligatures and composites at an instance |
 | `variable-cff2` | `NotoSansCJK-Variable-Subset.otf` | the `CFF2` variable font at the default instance and at `wght` values (CJK advances from `HVAR`, `palt` at an instance) |
+| `control` | `NotoSansArabic-Subset-Regular.ttf`, `NotoSans-Bidi-Subset.ttf`, the Devanagari, Thai, Bengali, Hebrew, Latin and CJK subsets | `script_mode` forced and inferred, `runs` with a carried script, and `origins` (ligatures, reordered and split vowel signs, reph, marks, missing glyphs) |
 | `mixed` | `NotoSans-Bidi-Subset.ttf` | texts of several scripts shaped as one run of one direction, with the script the case names |
 | `devanagari`, `bengali`, `gurmukhi`, `gujarati`, `oriya`, `tamil`, `telugu`, `kannada`, `malayalam`, `sinhala` | the script's `NotoSans<Script>-Subset-Regular.ttf` | words and sequences from a library's test texts, plus sequences the Microsoft script documents call out: reph, pre-base and split vowel signs, half forms, below- and post-base forms, nukta, ZWJ and ZWNJ, broken clusters with a dotted circle, switching features off |
 | `balinese`, `javanese` | `NotoSansBalinese-Subset-Regular.ttf`, `NotoSansJavanese-Subset-Regular.ttf` | Universal Shaping Engine scripts: stacks and virama, ZWJ and ZWNJ, vowel signs, final signs, medials, broken clusters (a dotted circle) |

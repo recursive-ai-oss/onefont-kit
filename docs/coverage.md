@@ -28,15 +28,15 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 
 | Area | Rows | Covered | Partial | Unmapped | API shape only |
 |---|---:|---:|---:|---:|---:|
-| Reading a font (`parse`) | 20 | 9 | 3 | 4 | 4 |
-| Outlines (`outlines`) | 7 | 4 | 1 | 2 | 0 |
+| Reading a font (`parse`) | 20 | 10 | 3 | 3 | 4 |
+| Outlines (`outlines`) | 7 | 6 | 1 | 0 | 0 |
 | Variable fonts (`variations`) | 20 | 12 | 3 | 3 | 2 |
-| Shaping (`shape`) | 24 | 13 | 2 | 6 | 3 |
+| Shaping (`shape`) | 24 | 16 | 2 | 3 | 3 |
 | Bidirectional text (`bidi`) | 6 | 5 | 0 | 0 | 1 |
 | Segmentation (`segment`) | 10 | 4 | 1 | 3 | 2 |
 | Unicode properties (`properties`) | 2 | 0 | 0 | 2 | 0 |
-| Font fallback (`fallback`) | 5 | 3 | 0 | 1 | 1 |
-| **All** | **94** | **50** | **10** | **21** | **13** |
+| Font fallback (`fallback`) | 5 | 4 | 0 | 0 | 1 |
+| **All** | **94** | **57** | **10** | **14** | **13** |
 
 ## Reading a font
 
@@ -56,7 +56,7 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | P12 | `HasGlyph(codePoint)` | glyph id is not 0 | derived from P11 | - | API shape only |
 | P13 | `GetAdvance(glyphId)`, `GetLeftSideBearing(glyphId)` | `hmtx` advance and side bearing, including glyphs past `numberOfHMetrics` | `parse` `glyphs`, `advances` | `own:parse/<font>/glyphs` | covered |
 | P14 | `GetAdvance`, `GetOutline` with a glyph id outside the font | The last glyph's advance (advance) and an empty outline (outline) instead of an error | none: the contract asks only valid ids | - | API shape only (outside the font format; a library choice, not family behaviour) |
-| P15 | `GetKerning(left, right)` | Pair adjustment two glyphs get (GPOS pair positioning for Latin, else the legacy `kern` table) | none: needs a `parse` query `kerning` | kerning is exercised only inside `shape` runs | unmapped |
+| P15 | `GetKerning(left, right)` | Pair adjustment two glyphs get (GPOS pair positioning for Latin, else the legacy `kern` table) | `parse` `kerning` (capability `parse-kerning`) | `own:parse/<font>/kerning*` (five Latin fonts, the variable font at three instances) | covered |
 | P16 | `HasTable(tag)` | Whether the table directory lists a tag (an empty table is still listed) | `parse` `tables` | `own:parse/<font>/tables` (present and absent tags) | covered |
 | P17 | `GetTable(tag)` | The raw bytes of a table as stored, empty when absent | none: needs a `parse` query `table_digests` | none | unmapped |
 | P18 | `GetTable`, `HasTable` with a malformed tag | Tags shorter than four are padded with spaces; longer or non-Latin-1 tags are an argument error | none | - | API shape only (argument validation of the C# call) |
@@ -71,8 +71,8 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | O2 | `GetOutline`, composite glyphs | Components resolved with offsets and transforms | `parse` `outlines` | composite glyphs are included in every `glyf` font's sample | covered |
 | O3 | `GetOutline`, CFF and CFF2 | Cubic outlines from charstrings, CFF2 `blend` | `parse` `outlines` | `NotoSansCJK-Subset.otf`, `NotoSansCJK-Variable-Subset.otf` | covered |
 | O4 | `GlyphOutline.IsEmpty` | A space or an undrawn glyph has no segments | `parse` `outlines` (`[]`) | empty glyphs are in the samples | covered |
-| O5 | `GlyphOutline.Write(sink, Matrix3x2)` | Replays the outline with every point mapped through an affine transform (row-vector convention) | none: needs an `outlines` option `transform` | none | unmapped |
-| O6 | `GlyphOutline.TightBox()`, `ControlBox()` | Exact extents of the curves, and of all points including control points; zeros when empty | none: needs a `parse` query `bounds` | none | unmapped |
+| O5 | `GlyphOutline.Write(sink, Matrix3x2)` | Replays the outline with every point mapped through an affine transform (row-vector convention) | `parse` `outlines` with `args.transform` (`parse-transform`) | `own:parse/notosans-subset-regular/transform-*`, `own:parse/notosanscjk-subset/transform-*` | covered |
+| O6 | `GlyphOutline.TightBox()`, `ControlBox()` | Exact extents of the curves, and of all points including control points; zeros when empty | `parse` `bounds` (`parse-bounds`) | `own:parse/<font>/bounds` for every face | covered |
 | O7 | `GetOutline` on malformed glyph data or past the outline caps | A font error, never a crash or unbounded growth | `parse` `robust` | `own:parse/hostile/flipped-bytes-glyf-*`, `loca-*`, `composite-refers-to-itself`; no cap-exceeding glyph | partial |
 
 ## Variable fonts
@@ -109,7 +109,7 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | S3 | `ShapingOptions.Language` | BCP 47 or OpenType language tag selects the script's language system | `shape` `language` | `ja`, `ko`, `zh*`, `tr`, `ro`, `sr`, `mk`, `bg`, `ca`, `ur`, `fa`, `en`, an unknown tag | covered |
 | S4 | `ShapingOptions.Features`, `FontFeature.On/Off`, `new FontFeature(tag, value)` | Feature settings in order, later replacing earlier; value N picks alternate N | `shape` `features` | about 50 distinct settings: `-liga`, `smcp`, `salt=2`, `kern=0`, `-half`, ... | covered |
 | S5 | `ShapingOptions.Kerning = KerningMode.None` | The same as `Off("kern")`; an explicit `kern` setting wins | `shape` `features` `-kern` | `-kern` in 19 cases | API shape only (a second spelling of a feature setting) |
-| S6 | `ShapingOptions.Script` | Forces the script of the whole run (an OpenType tag), so digits shape as Arabic | `shape` `script` is sent but a library may ignore it (docs/ops-shape.md) | none forces a script | unmapped |
+| S6 | `ShapingOptions.Script` | Forces the script of the whole run (an OpenType tag), so digits shape as Arabic | `shape` `script_mode` `forced` (`shape-forced-script`) and `inferred` (`shape-inferred-script`) | `harfbuzz:shape/control/forced-*`, `harfbuzz:shape/control/inferred-*` | covered |
 | S7 | script shaper: Latin, Greek, Cyrillic (generic) | ligatures, kerning, marks, `locl` | `shape` | `latin`, `mixed` groups | covered |
 | S8 | script shaper: Arabic joining | Joining forms, lam-alef, marks, tatweel, joiners | `shape` | `arabic` group (59 cases) | covered |
 | S9 | script shaper: Syriac and N'Ko (joining shaper) | As Arabic, with their own joining data | `shape` | no font for either script | unmapped |
@@ -124,8 +124,8 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | S18 | missing glyph, `ShapedCluster.HasMissingGlyph` | Glyph 0 for an unmapped character, flagged on the cluster | `shape` (gid 0) | `digits-missing`, `missing-hangul` and others | covered |
 | S19 | clusters: `ShapedCluster.Start/Length`, `ShapedClusterRange`, `Advance`, `GlyphStart/GlyphCount` | Grapheme-like clusters that tile the text; a ligature is one cluster | `shape` clusters (the kit's cluster level is the reference's) | clusters are compared in every case; the library's cluster rule differs from the reference's in recorded `intended` deviations | covered |
 | S20 | `ShapeRun(..., ShapedRun result, ...)`, `ShapedRun.Clear`, `CodePointRun.Clear/Count/Item` | The same values in reusable buffers; replaced on every call | `shape` | - | API shape only (allocation behaviour, not shaping) |
-| S21 | `TextShaping.ShapeCodePoints(face, codePoints, clusters, ..., ref script)` | Caller-supplied cluster values and a script carried from run to run (digits and spaces after Arabic take Arabic) | none: needs `shape` args for a carried script and for caller clusters | none | unmapped |
-| S22 | `CodePointGlyph.CodePoint`, `ShapedRun.Origins` (`ShapedGlyphOrigin`) | The first code point each glyph stands for, its cluster offset, and its position in the shaper's order | none: the reference reports clusters only | none | unmapped |
+| S21 | `TextShaping.ShapeCodePoints(face, codePoints, clusters, ..., ref script)` | Caller-supplied cluster values and a script carried from run to run (digits and spaces after Arabic take Arabic) | `shape` `runs` (`shape-runs`), the script carried from run to run | `harfbuzz:shape/control/*-then-*`, `initial-script-*`, `latin-arabic-latin`, `single-run` | covered |
+| S22 | `CodePointGlyph.CodePoint`, `ShapedRun.Origins` (`ShapedGlyphOrigin`) | The first code point each glyph stands for, its cluster offset, and its position in the shaper's order | `shape` `origins` (`shape-origins`): per-glyph `codepoint` and `order` | `harfbuzz:shape/control/` origin cases (ligatures, reordered and split vowel signs, reph, marks, missing glyph) | covered |
 | S23 | shaping limits (eight glyphs per character plus 256, nesting depth 6, work budget, `MaxRunLength`) | A hostile font cannot make a run expensive; a run over the cap is refused | none: needs `shape` `robust` mode | none | unmapped |
 | S24 | feature ranges inside a string, vertical text, `morx`/`kerx` | Not in the library | - | - | API shape only (not library features; listed so nobody looks for them) |
 
@@ -169,7 +169,7 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | F1 | `new FontFallbackChain(faces)`, `Faces` | An ordered chain of faces (at most `MaxFaces`) | `fallback` `fonts` | 23 cases over 12 chains, including collection faces | covered |
 | F2 | `SelectFace(codePoint)` | The first face with a glyph for the code point; 0 when none has it | `fallback` | `order`, `uncovered`, `edge` cases | covered |
 | F3 | `FontFallbackChain.ShapeRun` clusters and `ShapedCluster.FaceIndex` | A grapheme cluster takes one face (first character's coverage), invisible characters keep the previous face; neighbours merge into runs | `fallback` | `marks`, `joiners`, `invisible`, `sequence`, `mix` cases | covered |
-| F4 | `FontFallbackChain.ShapeRun` glyphs | Each run shaped with its own face's tables | none: needs a `fallback` mode that returns glyphs | none | unmapped |
+| F4 | `FontFallbackChain.ShapeRun` glyphs | Each run shaped with its own face's tables | `fallback` `args.shape` (`fallback-shape`): `run_glyphs` | `own:fallback/shaped/*` | covered |
 | F5 | `FontFallbackChain.MaxFaces` | A chain over the limit is refused | none | - | API shape only (implementation limit; survival is in work package 9) |
 
 ## Not features of the reference library

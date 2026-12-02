@@ -6,8 +6,16 @@ gets one font by the rule below, and neighbouring clusters with the same font fo
 ## Request
 
 `text` or `codepoints`: the text. `fonts`: the font set in order of preference, at least one font, each a
-corpus path with a face index ([case-format.md](case-format.md)). `args`
-is empty. No shaping is asked for: only the choice of font.
+corpus path with a face index ([case-format.md](case-format.md)).
+
+`args` is empty, and then no shaping is asked for: only the choice of font. A case may add `args.shape`
+(capability `fallback-shape`) to ask for the glyphs of every run too:
+
+| Field | Values |
+|---|---|
+| `shape.direction` | `ltr` or `rtl`: the direction every run is shaped in, as in [ops-shape.md](ops-shape.md). The runs stay in text order. |
+| `shape.language` | A BCP 47 tag or `null`, for every run. |
+| `shape.features` | Feature settings in the syntax of `shape`, applied to every run. |
 
 ## The rule
 
@@ -47,9 +55,29 @@ the index of the font in the request's `fonts`. They tile the text from 0 to the
 points, in order, with no gap and no overlap; each run is non-empty; no two neighbouring runs have the same
 font. An empty text has no runs: `[]`.
 
+### Shaped output
+
+With `args.shape` the answer also has `run_glyphs`, one list of glyphs for each run of `runs`, in the same order:
+
+```json
+{"status": "ok", "runs": [[0, 3, 0], [3, 5, 1]],
+ "run_glyphs": [[{"gid": 41, "cluster": 0, "ax": 741, "ay": 0, "dx": 0, "dy": 0}], [{"gid": 32, "cluster": 4, "ax": 291, "ay": 0, "dx": 0, "dy": 0}]]}
+```
+
+Each run's glyphs are what `shape` answers for the run's text on its own, in the run's font, in `shape.direction`
+with that run's `language` and `features`: the run is one piece (nothing substitutes or kerns across two runs),
+the font's own tables are used (never the first font's tables on another font's glyphs), the script is the one the
+run's characters give (`script_mode` `inferred` in [ops-shape.md](ops-shape.md): the first character with a script
+of its own, none when there is none), and the glyphs come in the order `hb-shape` prints them, display order for
+`rtl`. `cluster` counts code points in the whole text, not in the run. Advances, offsets and glyph ids are in the
+units of the run's font. A character no font covers is shaped as the first font's missing glyph.
+
+Cases keep each run to one script (and characters without one), so the script rule is not what they test.
+
 ## Comparison
 
-All of it: every triple, in order. The judge rejects an answer that does not tile the text, names a font
+All of it: every triple, in order, and with `args.shape` every glyph of every run (the six fields, exactly, as
+`shape` compares them; a failure names the run). The judge rejects an answer that does not tile the text, names a font
 that is not in the set, or leaves two neighbouring runs on one font before it compares anything.
 
 ## Cases
@@ -60,7 +88,7 @@ Arabic, Hebrew, CJK, Devanagari and Thai; digits and spaces that several fonts h
 flags that no font has; combining marks on bases that one font has and the next lacks; variation selectors;
 joiners; invisible characters; a single-font chain; empty text.
 
-`tools/record/fallback.py` turns the recipe into one case directory per case under `suites/fallback/own/`.
+Cases whose recipe entry has a `shape` object (`shaped/...`) ask for shaped output as well. `tools/record/fallback.py` turns the recipe into one case directory per case under `suites/fallback/own/`.
 For each cluster it asks HarfBuzz for the nominal glyph of the cluster's first code point in each font of the
 chain, applies the rule, and writes the runs. The kit never asks a library under test for coverage.
 

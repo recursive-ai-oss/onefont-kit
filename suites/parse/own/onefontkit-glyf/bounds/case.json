@@ -1,0 +1,61 @@
+{
+ "id": "own:parse/onefontkit-glyf/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/glyf"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Glyf.ttf",
+  "face": 0,
+  "font_sha256": "0f99bafd418f9e50454e239485d3f0cb10beb3e716adfb62521d5e2f2b9f0682",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Glyf.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 1, 2, 3, 5, 6, 11, 12]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [50, 0, 450, 700],
+    "control": [50, 0, 450, 700]
+   },
+   "1": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "2": {
+    "tight": [20, 0, 620, 700],
+    "control": [20, 0, 620, 700]
+   },
+   "3": {
+    "tight": [60, 0, 200, 700],
+    "control": [60, 0, 200, 700]
+   },
+   "5": {
+    "tight": [20, 0, 540, 700],
+    "control": [20, 0, 540, 700]
+   },
+   "6": {
+    "tight": [10, 0, 610, 700],
+    "control": [10, 0, 610, 700]
+   },
+   "11": {
+    "tight": [-240, 720, -60, 870],
+    "control": [-240, 720, -60, 870]
+   },
+   "12": {
+    "tight": [20, 0, 620, 790],
+    "control": [20, 0, 620, 790]
+   }
+  }
+ }
+}
