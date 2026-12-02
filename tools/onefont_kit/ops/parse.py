@@ -157,6 +157,14 @@ def outline_commands(canon) -> list:
 
 def _compare(kind: str, want, got, tolerance=0):
     """None when equal, else the first difference."""
+    if kind == "normalized":
+        # One integer per axis (2.14), or none at the default instance. Libraries round the last bit differently
+        # (docs/variations.md, step 4), so a case may allow `normalized_tolerance` units of 1/16384.
+        if len(got) != len(want) or any(abs(g - w) > tolerance for g, w in zip(got, want)):
+            return f"normalized: expected {want} (within {tolerance}), got {got}"
+        return None
+    if kind in ("faces", "instance_names"):
+        return None if jsoneq.equal(got, want) else f"{kind}: expected {_short(want)}, got {_short(got)}"
     if kind == "outlines":
         if got.keys() != want.keys():
             return f"outlines: expected glyphs {sorted(want)}, got {sorted(got)}"
@@ -187,6 +195,14 @@ def _short(v, n=240):
 
 def _check_shape(kind: str, asked, got):
     """A malformed answer entry (wrong type) is a failure whatever the expectation says."""
+    if kind == "faces":
+        return None if is_int(got) and got >= 1 else f"faces is not a positive integer: {got!r}"
+    if kind == "normalized":
+        return None if isinstance(got, list) and all(is_int(v) for v in got) else "normalized is not a list of integers"
+    if kind == "instance_names":
+        ok = isinstance(got, list) and all(isinstance(e, dict) and set(e) == {"name", "postscript_name"}
+                                           and all(v is None or isinstance(v, str) for v in e.values()) for e in got)
+        return None if ok else "instance_names is not a list of {name, postscript_name}"
     if not isinstance(got, dict):
         return f"{kind} is not an object"
     for key, v in got.items():
@@ -201,6 +217,13 @@ def _check_shape(kind: str, asked, got):
             return f"names[{key}] is not a string or null"
         if kind in ("cmap",) and not is_int(v):
             return f"cmap[{key}] is not an integer"
+        if kind == "style" and not (key in ("is_bold", "is_italic") and isinstance(v, bool)):
+            return f"style[{key}] is not a boolean of the style answer"
+        if kind == "table_digests" and not (v is None or (isinstance(v, dict) and set(v) == {"length", "sha256"}
+                                                         and is_int(v["length"]) and isinstance(v["sha256"], str))):
+            return f"table_digests[{key}] is not null or an object with length and sha256"
+        if kind == "variations" and (isinstance(v, bool) or not isinstance(v, (int, float))):
+            return f"variations[{key}] is not a number"
         if kind == "advances" and not is_int(v):
             return f"advances[{key}] is not an integer"
         if kind == "axes" and not isinstance(v, list):
@@ -239,7 +262,8 @@ def judge(case, response, args):
         shape = _check_shape(kind, want[kind], got)
         if shape:
             return shape
-        diff = _compare(kind, want[kind], got, want.get("outline_tolerance", 0))
+        diff = _compare(kind, want[kind], got,
+                        want.get("normalized_tolerance", 0) if kind == "normalized" else want.get("outline_tolerance", 0))
         if diff:
             return diff
     return None

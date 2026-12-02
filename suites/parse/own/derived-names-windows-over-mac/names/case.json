@@ -1,0 +1,33 @@
+{
+ "id": "own:parse/derived-names-windows-over-mac/names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/names-windows-over-mac.ttf",
+  "face": 0,
+  "font_sha256": "2606355dca8c642ebd45ea8ade6489098b350a7899f4d7e480000a29ca0d972c",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "recipe": "NotoSans-Subset-Regular.ttf with one change (tools/record/identity.py): both platforms with different strings: the Windows record wins"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/names-windows-over-mac.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "names": ["family", "subfamily", "full", "postscript"]
+   }
+  }
+ },
+ "expect": {
+  "names": {
+   "family": "Windows Family",
+   "subfamily": "Windows Sub",
+   "full": "Windows Full Name",
+   "postscript": "Windows-PostScript"
+  }
+ }
+}

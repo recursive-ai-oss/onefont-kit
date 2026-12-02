@@ -34,11 +34,11 @@ import uharfbuzz as hb
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from onefont_kit.ops import parse as judge  # noqa: E402
-from record import hostile, variable  # noqa: E402
+from record import hostile, identity, variable  # noqa: E402
 
 SUITE = ROOT / "suites" / "parse" / "own"
 FONTS = ROOT / "fonts"
-SKIP_DIRS = {"hostile"}
+SKIP_DIRS = {"hostile", "derived"}
 ABSENT_TABLES = ["COLR", "vhea", "ZZZZ"]
 CMAP_SAMPLE = 36
 GLYPH_SAMPLE = 24
@@ -302,6 +302,7 @@ def build(tool_versions: dict) -> dict:
     files.update({f"suites/parse/own/{rel}": c for rel, c in variable.build(
         font_files(), FONTS, tool_versions, case_json, spread, ttx, Face, judge.outline_commands,
         judge.canonical_outline, judge.outlines_close).items()})
+    files.update(identity.build(font_files(), FONTS, tool_versions, case_json, spread, ttx, Face, variable, ROOT))
     files.update(hostile.build(FONTS / "NotoSansHebrew-Subset-Regular.ttf", FONTS / "NotoSansCJK-Subset.otf",
                                FONTS / "NotoSans-Subset.ttc", tool_versions, case_json, dump, FONTS / "NotoSans-Variable-Subset.ttf"))
     return files
@@ -313,7 +314,7 @@ def main() -> int:
     args = ap.parse_args()
     files = build(versions())
     if not args.check:
-        for d in (SUITE, FONTS / "hostile"):
+        for d in (SUITE, FONTS / "hostile", FONTS / "derived"):
             if d.exists():
                 for p in sorted(d.rglob("*"), reverse=True):
                     p.unlink() if p.is_file() else p.rmdir()
@@ -324,7 +325,7 @@ def main() -> int:
         print(f"wrote {len(files)} files")
         return 0
     drift = []
-    have = {p.relative_to(ROOT).as_posix() for d in (SUITE, FONTS / "hostile") if d.exists() for p in d.rglob("*") if p.is_file()}
+    have = {p.relative_to(ROOT).as_posix() for d in (SUITE, FONTS / "hostile", FONTS / "derived") if d.exists() for p in d.rglob("*") if p.is_file()}
     for rel in sorted(set(files) | have):
         if rel not in files:
             drift.append(f"extra: {rel}")

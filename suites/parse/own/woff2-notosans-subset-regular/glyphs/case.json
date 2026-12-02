@@ -1,0 +1,85 @@
+{
+ "id": "own:parse/woff2-notosans-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://www.w3.org/TR/WOFF2/"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/NotoSans-Subset-Regular.woff2",
+  "face": 0,
+  "font_sha256": "989db5360ba975a8c520e5a416b4c325c9b775ee95bae8c9038c2d76eeb803a4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "the WOFF2 packaging of NotoSans-Subset-Regular.ttf (fontTools, brotli); a library that reads WOFF2 answers what the source font does"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/NotoSans-Subset-Regular.woff2", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 30, 59, 88, 117, 146, 174, 212, 241, 270, 299, 330, 519]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "30": {
+    "advance": 572,
+    "lsb": 56
+   },
+   "59": {
+    "advance": 572,
+    "lsb": 38
+   },
+   "88": {
+    "advance": 786,
+    "lsb": 11
+   },
+   "117": {
+    "advance": 623,
+    "lsb": 85
+   },
+   "146": {
+    "advance": 781,
+    "lsb": 61
+   },
+   "174": {
+    "advance": 258,
+    "lsb": -38
+   },
+   "212": {
+    "advance": 907,
+    "lsb": 97
+   },
+   "241": {
+    "advance": 534,
+    "lsb": 85
+   },
+   "270": {
+    "advance": 741,
+    "lsb": 97
+   },
+   "299": {
+    "advance": 529,
+    "lsb": 85
+   },
+   "330": {
+    "advance": 572,
+    "lsb": 23
+   },
+   "519": {
+    "advance": 500,
+    "lsb": -3
+   }
+  }
+ }
+}

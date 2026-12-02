@@ -12,3 +12,5 @@ renamed as the licence requires; fonts without one are preferred.
 The `Noto*` files are subsets of Noto fonts (OFL 1.1), taken unchanged from onefont-csharp's test data; their recipes live in that repository's `tools/fonts/`.
 
 `hostile/` holds deliberately damaged copies of those subsets (truncated, edited, rewrapped) for the `parse` suite. They are not usable fonts; each is listed in `SOURCE.md` with its source and the recipe in `tools/record/hostile.py`, and they keep the licence of the font they come from.
+
+`derived/` holds copies of `NotoSans-Subset-Regular.ttf` with one fact changed (style bits, name records, an empty table, no `OS/2` table) and a WOFF2 copy, for the `parse` suite's identity cases. Each is listed in `SOURCE.md`, made by `tools/record/identity.py`, and keeps the font's licence (SIL OFL 1.1; the original has no Reserved Font Name).

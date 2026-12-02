@@ -154,9 +154,9 @@ class SuiteTests(unittest.TestCase):
             self.assertEqual(len(c.fonts), 1)
             queries = c.variants[0]["queries"]
             if "error" not in c.expect and "robust" not in c.expect:
-                self.assertEqual(set(queries), set(c.expect) - {"outline_tolerance"}, c.id)
+                self.assertEqual(set(queries), set(c.expect) - {"outline_tolerance", "normalized_tolerance"}, c.id)
                 for kind, asked in queries.items():
-                    if kind != "axes":
+                    if asked is not True:
                         self.assertEqual(len(asked), len(c.expect[kind]), c.id)
             else:
                 self.assertIn("hostile", c.id)

@@ -16,8 +16,10 @@ and this page says what instance those values mean.
 - Absent or `{}` is the default instance, the font as it is without variations.
 - Every value is finite. Only version 1.0 of `avar` is covered (no `avar` version 2).
 
-A named instance of the font is not a separate argument: a case that wants it writes the instance's
-coordinates (which the `axes` query of `parse` lists) as `variations`.
+A named instance is asked either by its coordinates (which the `axes` query of `parse` lists) written as
+`variations`, or, in `parse`, by `args.instance`, the instance's name matched ignoring case, first match wins; the
+two are not combined. The instance's weight and style are the font's own fields, not the `wght` value
+([ops-parse.md](ops-parse.md), `style`).
 
 ## From user-space values to the instance
 

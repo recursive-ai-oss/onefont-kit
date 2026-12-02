@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using OneFont;
@@ -14,6 +15,12 @@ internal static class Variations
     /// <summary>The face to answer from for the request's <c>variations</c> (absent or empty: <paramref name="face"/> itself).</summary>
     public static FontFace Instance(FontFace face, JsonElement args)
     {
+        if (args.TryGetProperty("instance", out JsonElement name) && name.ValueKind == JsonValueKind.String)
+        {
+            // The first named instance with this name, compared ignoring case (docs/ops-parse.md).
+            return face.WithNamedInstance(name.GetString()!);
+        }
+
         if (!args.TryGetProperty("variations", out JsonElement v) || v.ValueKind != JsonValueKind.Object)
         {
             return face;
@@ -26,6 +33,45 @@ internal static class Variations
         }
 
         return values.Count == 0 || !face.IsVariable ? face : face.WithVariations(values);
+    }
+
+    /// <summary>Writes <c>instance_names</c>: each named instance's name and PostScript name (null when it has none).</summary>
+    public static void WriteInstanceNames(FontFace face, Utf8JsonWriter w)
+    {
+        w.WriteStartArray("instance_names");
+        foreach (FontNamedInstance n in face.NamedInstances)
+        {
+            w.WriteStartObject();
+            w.WriteString("name", n.Name);
+            w.WriteString("postscript_name", n.PostScriptName);
+            w.WriteEndObject();
+        }
+
+        w.WriteEndArray();
+    }
+
+    /// <summary>Writes <c>variations</c>: the user-space value of every axis the face was made with.</summary>
+    public static void WriteCoordinates(FontFace face, Utf8JsonWriter w)
+    {
+        w.WriteStartObject("variations");
+        foreach (FontVariation v in face.Variations)
+        {
+            w.WriteNumber(v.Tag, v.Value);
+        }
+
+        w.WriteEndObject();
+    }
+
+    /// <summary>Writes <c>normalized</c>: the normalised coordinates as 2.14 integers, empty at the default instance.</summary>
+    public static void WriteNormalized(FontFace face, Utf8JsonWriter w)
+    {
+        w.WriteStartArray("normalized");
+        foreach (float c in face.GetNormalizedCoordinates())
+        {
+            w.WriteNumberValue((int)Math.Round(c * 16384.0));
+        }
+
+        w.WriteEndArray();
     }
 
     /// <summary>Writes the <c>axes</c> answer: the font's axes and named instances, empty lists for a font without <c>fvar</c>.</summary>

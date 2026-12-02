@@ -1,0 +1,33 @@
+{
+ "id": "own:parse/derived-names-mac-only/names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/names-mac-only.ttf",
+  "face": 0,
+  "font_sha256": "5c0c3361344a5f164dae38ec0784908feb3e71aeb62368e5f9fe4027645a8c20",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "recipe": "NotoSans-Subset-Regular.ttf with one change (tools/record/identity.py): only Macintosh English records"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/names-mac-only.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "names": ["family", "subfamily", "full", "postscript"]
+   }
+  }
+ },
+ "expect": {
+  "names": {
+   "family": "Mac Family",
+   "subfamily": "Mac Sub",
+   "full": "Mac Full Name",
+   "postscript": "Mac-PostScript"
+  }
+ }
+}
