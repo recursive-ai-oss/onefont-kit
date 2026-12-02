@@ -1,0 +1,82 @@
+{
+ "id": "own:parse/notosanssinhala-subset-regular/table-digests",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansSinhala-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "34bb28337fefd4151bf8309956ca99210ceb09459526b6cb137420ade9295ccd",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "length and SHA-256 of each table as the directory states it, from the file bytes; HarfBuzz returns the same bytes"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansSinhala-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "table_digests": ["GDEF", "GPOS", "GSUB", "OS/2", "cmap", "glyf", "head", "hhea", "hmtx", "loca", "maxp", "name", "post", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "table_digests": {
+   "GDEF": {
+    "length": 146,
+    "sha256": "90cbaa0ee586fd94366e161bf30a8261d37b892ab22d71d2cfd8d583e26d6d39"
+   },
+   "GPOS": {
+    "length": 3352,
+    "sha256": "88adb0f4b947004bc281db40ce733a30251bb0946c88b5da3ce107c45c9714a8"
+   },
+   "GSUB": {
+    "length": 3132,
+    "sha256": "00307b6c94b1321d734cab8b398854b6bfb2879c435eead8d299c2255e6a59fe"
+   },
+   "OS/2": {
+    "length": 96,
+    "sha256": "96bc60f56f6a3dc657cee760afeadee7ecb0622fb1ce78c8f907958cfe2239f7"
+   },
+   "cmap": {
+    "length": 214,
+    "sha256": "f4223f6d826842dc352948e0d2820ac3d1396455a4900c8bc11d5cace6de821f"
+   },
+   "glyf": {
+    "length": 60264,
+    "sha256": "017b17ea3eaa95cf9e03e2d19c645a0045be132ae4796406725688d8fe101fbf"
+   },
+   "head": {
+    "length": 54,
+    "sha256": "fa444c5e8ddada530e887474530e94d4bd32ecf300a06bd82e9e4387f877d2b3"
+   },
+   "hhea": {
+    "length": 36,
+    "sha256": "cedf9a0b97b09edafc80bba6d37215d37bd762bcf319f9256da34347c8814d02"
+   },
+   "hmtx": {
+    "length": 1052,
+    "sha256": "88de236446730e933f3a05aaf317ec6e16f9c7ea798c904b5f11f998ddafc0cb"
+   },
+   "loca": {
+    "length": 528,
+    "sha256": "ab5dde6be50ef0ecd77bc63c1cf9c9f2966271d8d8e5f49f5298ee17376bca57"
+   },
+   "maxp": {
+    "length": 32,
+    "sha256": "6f4eba533dd1ff0b4afe9f57d36b6acdb0a95bf7553126633469e0e0588b594e"
+   },
+   "name": {
+    "length": 1520,
+    "sha256": "905ac6084425cf9425b272dd65af79ce98316b3e15b1a8efa95d29361f65b926"
+   },
+   "post": {
+    "length": 32,
+    "sha256": "4fdc83d5e42fe44650fe86f15a645d5cc926d07355ba945e1ede42737607bf83"
+   },
+   "ZZZZ": null
+  }
+ }
+}

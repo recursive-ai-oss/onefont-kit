@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/derived-empty-table/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/empty-table.ttf",
+  "face": 0,
+  "font_sha256": "d4125600dc8973b945d837d10202dc51d1141ce614597ad86f8f723b56f3d856",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "recipe": "NotoSans-Subset-Regular.ttf with one change (tools/record/identity.py): a table of length zero is still in the directory"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/empty-table.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["EMPT", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "EMPT": true,
+   "ZZZZ": false
+  }
+ }
+}

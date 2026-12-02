@@ -1,0 +1,36 @@
+{
+ "id": "own:parse/derived-style-bold-italic/style",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/head"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/style-bold-italic.ttf",
+  "face": 0,
+  "font_sha256": "6909334ebf746a6011f699926070081c0f4aacc4881e15f78c2064e7dea362d0",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "recipe": "NotoSans-Subset-Regular.ttf with one change (tools/record/identity.py): bold and italic by every field",
+  "fields": {
+   "fsSelection": 353,
+   "usWeightClass": 700,
+   "macStyle": 3
+  }
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/style-bold-italic.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "style": true
+   }
+  }
+ },
+ "expect": {
+  "style": {
+   "is_bold": true,
+   "is_italic": true
+  }
+ }
+}

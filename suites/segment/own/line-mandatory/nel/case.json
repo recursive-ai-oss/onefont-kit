@@ -1,0 +1,36 @@
+{
+ "id": "own:segment/line/mandatory/nel",
+ "suite": "segment",
+ "origin": "spec",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB5"
+ ],
+ "tags": [
+  "mandatory"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "written from UAX #14 17.0.0: LB5: a break after NL (NEXT LINE)"
+ },
+ "operation": {
+  "type": "segment",
+  "codepoints": [
+   97,
+   133,
+   98
+  ],
+  "args": {
+   "kind": "line",
+   "mandatory": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   2,
+   3
+  ],
+  "mandatory": [
+   2
+  ]
+ }
+}

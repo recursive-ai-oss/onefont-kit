@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/derived-names-16-without-17/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "derived/names-16-without-17.ttf",
+  "face": 0,
+  "font_sha256": "dd4a7b42ffdf79a9ce8c397110a348c0d777e31f6ce151df8d24051294c253a7",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "recipe": "NotoSans-Subset-Regular.ttf with one change (tools/record/identity.py): ID 16 without 17: the family is ID 16, the subfamily falls back to ID 2"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "derived/names-16-without-17.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["name", "head"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "name": true,
+   "head": true
+  }
+ }
+}

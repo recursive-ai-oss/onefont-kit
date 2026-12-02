@@ -12,6 +12,11 @@ TrueType Collection and 0 for a single font.
 value. Its meaning, including `avar` and clamping, is in [variations.md](variations.md). Without it the
 answers are the default instance's.
 
+`args.instance` (optional, instead of `variations`) names one of the font's named instances: the string is
+matched against the instance names (`instances[].name` of the `axes` answer) ignoring case, and the first
+instance in the font's order that matches is the one. The answers are those of the instance's coordinates.
+A name the font has no instance for is not asked.
+
 `args.transform` (optional, capability `parse-transform`) is six numbers `[a, b, c, d, e, f]`, an affine
 map applied to every point of every outline the `outlines` query answers: the point `(x, y)` becomes
 `(a*x + c*y + e, b*x + d*y + f)`. It touches no other answer.
@@ -24,12 +29,18 @@ map applied to every point of every outline the `outlines` query answers: the po
 | `metrics` | list of metric names (below) | each named value |
 | `names` | list of roles: `family`, `subfamily`, `full`, `postscript` | the name string of each role, `null` when the font has none |
 | `cmap` | list of code points (integers 0 to 0x10FFFF) | the glyph id of each, 0 when the font maps none |
-| `glyphs` | list of glyph ids | each glyph's `advance` and `lsb` (asked only of the default instance) |
+| `glyphs` | list of glyph ids | each glyph's `advance` and `lsb` (at an instance, only for TrueType outlines: see `glyphs`) |
 | `advances` | list of glyph ids | each glyph's advance width alone, at the requested instance |
 | `outlines` | list of glyph ids | each glyph's outline commands, at the requested instance |
 | `kerning` | list of `[left, right]` glyph id pairs (capability `parse-kerning`) | for each pair the adjustment of the left glyph's advance, keyed `"left,right"` |
 | `bounds` | list of glyph ids (capability `parse-bounds`) | each glyph's `tight` and `control` box |
 | `axes` | `true` | the font's variation axes and named instances, or empty lists for a font that has none |
+| `instance_names` | `true` | each named instance's name and PostScript name |
+| `variations` | `true` | the user-space value of every axis the instance was made with |
+| `normalized` | `true` | the instance's normalised coordinates as 2.14 integers |
+| `faces` | `true` | how many faces the file holds |
+| `style` | `true` | whether the face is bold and whether it is italic |
+| `table_digests` | list of 4-character table tags | for each tag, the table's length and SHA-256, or `null` when the font has none |
 | `load` | `true` | nothing: the font is only loaded |
 
 A request asks only for what a case checks, so a library that lacks one query declines that case with
@@ -94,6 +105,12 @@ the BMP-only map cannot hold, is 0. Variation sequences (format 14) are not part
 and signed as the table stores them. A glyph at or after `hhea.numberOfHMetrics` has the last advance and
 the bearing from the trailing array. A case asks only for glyph ids below `glyph_count`.
 
+At an instance of a TrueType (`glyf`) variable font `glyphs` is also asked: `advance` is the instance's advance
+and `lsb` its left side bearing, which is the instance glyph's `xMin` (the phantom point the `gvar` table moves,
+or `HVAR`'s mapping where the font has one). A case asks only the glyphs for which HarfBuzz's extents and the
+fontTools instancer's `hmtx` give the same bearing, because the specifications leave open how the interpolated
+point is rounded. Instances of `CFF2` fonts are asked for `advances` only.
+
 ### `advances`
 
 `advance` as in `glyphs`, one integer per glyph, and the only per-glyph metric a variable instance is asked
@@ -113,6 +130,58 @@ The `fvar` table, in the font's order:
 `name` is the `name` string of the axis's name ID, and of an instance's subfamily name ID, chosen as for
 `names`. `min`, `default` and `max` are the user-space values (numbers, 62.5 stays 62.5). `hidden` is bit 0 of the
 axis flags. `coordinates` has every axis of the font. A font without `fvar` answers `{"axes": [], "instances": []}`.
+
+### `instance_names`
+
+The named instances of the `fvar` table in the font's order, each `{"name": ..., "postscript_name": ...}`: the name is
+the `name` string of the instance's subfamily name ID (as in `axes`), `postscript_name` the string of its
+`postscriptNameID` (chosen as for `names`), `null` when the font gives the instance none (the ID is absent or
+0xFFFF). A font without `fvar` answers `[]`.
+
+### `variations`
+
+`{tag: value}` for every axis of the font in `fvar` order: the user-space value the instance has after clamping
+(step 1 of [variations.md](variations.md)), the axis's default for an axis the request did not name. A font
+without `fvar` answers `{}`. Numbers are not rounded (62.5 stays 62.5).
+
+### `normalized`
+
+The normalised coordinate of every axis in `fvar` order, after `avar` and rounded to the 2.14 grid, as the
+integer `round(c * 16384)` (so 1.0 is 16384). At the default instance, where every coordinate is zero, and for
+a font without `fvar`, the answer is `[]`. Libraries that round once at the end and libraries that round at each
+step differ by one unit in places, so a case allows `normalized_tolerance` (1) units of 1/16384; the length is
+exact.
+
+### `faces`
+
+The number of faces the file holds: the `numFonts` of a TrueType Collection's header, 1 for any other font. It does
+not depend on the `face` of the request.
+
+### `style`
+
+```json
+{"style": {"is_bold": true, "is_italic": false}}
+```
+
+The family's reading of the style fields of the tables. They are the font's own and do not follow a variation axis:
+an instance of a regular font at `wght` 900 is as bold as the font (not bold), which is also why `weight` is the
+`usWeightClass` field at every instance.
+
+- `is_bold` is true when `OS/2.fsSelection` bit 5 (BOLD) is set, or `head.macStyle` bit 0 (Bold) is set, or the
+  `OS/2` table is present and `usWeightClass` is 600 or more (the weights from semi-bold up).
+- `is_italic` is true when `OS/2.fsSelection` bit 0 (ITALIC) or bit 9 (OBLIQUE) is set, or `head.macStyle` bit 1
+  (Italic) is set.
+
+A font with no `OS/2` table has only `head.macStyle` to go on. A case records the field values it was made from
+in its `provenance.fields`. The reference library documents bold as these three sources and italic as italic or
+oblique; the 600 threshold and the oblique bit are written out here so that two libraries agree.
+
+### `table_digests`
+
+For each asked tag, `{"length": n, "sha256": "<64 lower-case hex digits>"}` of the table's bytes exactly as the file
+stores them (the directory's offset and length, no padding, no decoding), or `null` for a tag the table directory
+does not list. A table of length 0 that the directory lists is `{"length": 0, "sha256": "e3b0c442..."}`, not
+`null`. For a collection face, the face's own directory.
 
 ### `kerning`
 
@@ -190,7 +259,7 @@ A font the library refuses answers `status: "error"` with `error.category` one o
 |---|---|
 | `invalid-font` | the bytes are not a font the specification allows: truncated, a table outside the file, a field outside its range |
 | `unsupported-variations` | the request has `variations`, the font has an `fvar` table, and the library does not read variations ([variations.md](variations.md#unsupported)) |
-| `unsupported-format` | a valid font in a form the library does not read (WOFF, WOFF2, CFF2, a variable-font feature) |
+| `unsupported-format` | a valid font in a form the library does not read (WOFF, a variable-font feature) |
 | `face-index-out-of-range` | `face` is not a face of the file |
 
 A case written for a font a library cannot read at all (a `CFF2` font for a library without `CFF2`) is
@@ -202,8 +271,9 @@ An exception outside the library's own error types is `crash`, always a failure.
 
 A case states what it expects in `expect`:
 
-- **Values** (`tables`, `metrics`, `names`, `cmap`, `glyphs`, `outlines`): every requested entry is compared
-  in full; the answer must have exactly the requested keys.
+- **Values** (`tables`, `metrics`, `names`, `cmap`, `glyphs`, `outlines`, `variations`, `style`, `table_digests`):
+  every requested entry is compared in full; the answer must have exactly the requested keys. `faces` is one
+  integer, `normalized` a list of integers (with its tolerance), `instance_names` a list compared entry by entry.
 - **Bounds and kerning** (`bounds`, `kerning`): every requested key is present; `kerning` values are exactly equal
   integers; each `bounds` number is within 0.01 of the expected one.
 - **Variable instances.** When `variations` is present the case may carry `outline_tolerance` (always 1 font
@@ -243,6 +313,23 @@ default named explicitly. The `hostile/variable-*` cases are the TrueType variab
 `gvar`, `HVAR` or `MVAR` table truncated or its fields corrupted, each asked at the default instance and at
 `wght=700` in `robust` mode.
 
+**Identity and raw tables.** Every face of every font gets `faces`, `style` and `table-digests` (every table of
+its directory, and an absent tag) and, for a font without `fvar`, `axes` (empty) with `instance_names` (empty).
+`fonts/derived/` holds copies of `NotoSans-Subset-Regular.ttf` with one fact changed by `tools/record/identity.py`
+(its recipe is in each case's `provenance.recipe`): `style-*` (bold by `fsSelection`, by `macStyle`, by weight
+600; weight 599; italic by `fsSelection` bit 0, bit 9 and `macStyle`; bold italic; no `OS/2` table), `names-*`
+(no `name` table; IDs 1 and 2 differing from 16 and 17; ID 16 without 17; Macintosh records only; Windows over
+Macintosh; Macintosh filling the IDs Windows lacks) and `empty-table` (a listed table of length 0), each with its
+`names`, `tables`, `style`, `weight` and `table-digests` cases. `woff2-notosans-subset-regular` is the WOFF2
+packaging of the same font, asked for `metrics`, `names`, `cmap`, `glyphs` and `faces`; the expectation is the
+source font's, because a WOFF2 file holds the same font. A library that does not read WOFF2 deviates.
+
+**Variable instances.** For each instance case `instance-<name>` asks `variations`, `normalized` and the `weight`
+metric (the font's field, 400 for the TrueType font at every instance); `instance-name-<name>` asks a named
+instance by its name in a different case (`BOLD`, `extralight`, `demilight`); `bearings-<name>` asks `glyphs` of
+the TrueType font at three instances; `style-wght-900` asks `style` at the weight axis's end; `instance-names`
+asks the PostScript names of the instances (the CJK font has them, the TrueType font none).
+
 ## Recording
 
 Expectations are recorded from the font bytes, not from any library under test, by
@@ -252,6 +339,7 @@ Expectations are recorded from the font bytes, not from any library under test, 
 |---|---|---|
 | uharfbuzz | 0.57.0 (HarfBuzz 15.0.0) | nominal glyph (`cmap` answers), advances, outlines through draw callbacks |
 | fonttools | 4.69.1 (`ttx` command line) | the table directory, `head`, `hhea`, `maxp`, `post`, `OS/2`, `name`, `hmtx`, `cmap`, `fvar` tables as the bytes state them |
+| brotli | any 1.x | only to write `fonts/derived/NotoSans-Subset-Regular.woff2`; without it the committed file is kept and `--check` leaves it alone |
 | fonttools | 4.69.1 (`varLib.instancer`) | a second route for variable instances: the same coordinates baked into a static font that HarfBuzz reads with no variations |
 
 ```

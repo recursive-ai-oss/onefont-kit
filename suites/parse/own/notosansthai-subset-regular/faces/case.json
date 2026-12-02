@@ -1,0 +1,27 @@
+{
+ "id": "own:parse/notosansthai-subset-regular/faces",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansThai-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "8faefaff5a03b5205909ae78b4343068605dd6edacc1c9cc58e6876dce955976",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansThai-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "faces": true
+   }
+  }
+ },
+ "expect": {
+  "faces": 1
+ }
+}

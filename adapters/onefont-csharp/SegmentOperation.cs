@@ -39,6 +39,12 @@ internal sealed class SegmentOperation : IOperation
         string s = text.ToString();
 
         string kind = request.Args.GetProperty("kind").GetString() ?? "";
+        if (request.Args.TryGetProperty("after", out JsonElement after))
+        {
+            Next(kind, s, unitToIndex, after.GetInt32(), answer);
+            return;
+        }
+
         bool wantMandatory = request.Args.TryGetProperty("mandatory", out JsonElement m) && m.ValueKind == JsonValueKind.True;
         var breaks = new List<int>();
         var mandatory = new List<int>();
@@ -88,6 +94,30 @@ internal sealed class SegmentOperation : IOperation
 
             Write(answer, "mandatory", mandatory);
         }
+    }
+
+    /// <summary>
+    /// The first break after a code point index, from the library's walking calls (word and sentence only: it has no
+    /// such call for the other kinds). The library takes UTF-16 offsets, so the index is converted first.
+    /// </summary>
+    private static void Next(string kind, string s, List<int> unitToIndex, int after, Utf8JsonWriter answer)
+    {
+        int unit = unitToIndex.IndexOf(after);
+        if (unit < 0)
+        {
+            throw new UnsupportedCase($"index {after} is not a position of the text");
+        }
+
+        int next = kind switch
+        {
+            "word" => TextSegmentation.GetNextWordBoundary(s, unit),
+            "sentence" => TextSegmentation.GetNextSentenceBoundary(s, unit),
+            _ => throw new UnsupportedCase($"next boundary of kind {kind}"),
+        };
+
+        answer.WriteString("status", "ok");
+        answer.WritePropertyName("next");
+        answer.WriteNumberValue(Index(unitToIndex, next));
     }
 
     private static int Index(List<int> unitToIndex, int unit)

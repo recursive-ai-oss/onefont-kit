@@ -1,0 +1,35 @@
+{
+ "id": "own:parse/notosanstamil-subset-regular/style",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/head"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansTamil-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "5f89ebf10530eab4b53dcb2c9f15f188777bda5cefddd6fe9f8e4108f47b697e",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "fields": {
+   "fsSelection": 448,
+   "usWeightClass": 400,
+   "macStyle": 0
+  }
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansTamil-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "style": true
+   }
+  }
+ },
+ "expect": {
+  "style": {
+   "is_bold": false,
+   "is_italic": false
+  }
+ }
+}

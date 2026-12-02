@@ -1,0 +1,51 @@
+{
+ "kind": "syllable-script",
+ "style": "ranges",
+ "files": "Scripts.txt",
+ "yes": [
+  "Devanagari",
+  "Bengali",
+  "Gurmukhi",
+  "Gujarati",
+  "Oriya",
+  "Tamil",
+  "Telugu",
+  "Kannada",
+  "Malayalam",
+  "Sinhala",
+  "Khmer",
+  "Myanmar",
+  "Tibetan",
+  "Balinese",
+  "Javanese"
+ ],
+ "no": [
+  "Latin",
+  "Greek",
+  "Cyrillic",
+  "Arabic",
+  "Hebrew",
+  "Thai",
+  "Lao",
+  "Han",
+  "Hiragana",
+  "Katakana",
+  "Hangul",
+  "Armenian",
+  "Georgian",
+  "Ethiopic"
+ ],
+ "refs": [
+  "https://www.unicode.org/reports/tr24/",
+  "docs/ops-property.md"
+ ],
+ "format": "property-file",
+ "suite": "property",
+ "prefix": "unicode",
+ "origin": "unicode",
+ "provenance": {
+  "url": "https://www.unicode.org/Public/17.0.0/ucd/Scripts.txt",
+  "ucd": "17.0.0",
+  "licence": "Unicode License v3"
+ }
+}
