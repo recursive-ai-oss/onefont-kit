@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/chakma/feature-off-blwf",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "feature"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansChakma-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cakm",
+   "language": null,
+   "features": [
+    "-blwf"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 33, "cluster": 0, "ax": 988, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 103, "cluster": 0, "ax": 0, "ay": 0, "dx": -173, "dy": 0},
+   {"gid": 34, "cluster": 2, "ax": 716, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 66, "cluster": 2, "ax": 0, "ay": 0, "dx": 55, "dy": -125}
+  ]
+ }
+}

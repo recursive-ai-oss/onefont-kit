@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/syriac/word-yeshua",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/syriac",
+  "https://learn.microsoft.com/typography/opentype/spec/features_fj#fin2",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "word"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansSyriac-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Syrc",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 76, "cluster": 3, "ax": 953, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 32, "cluster": 2, "ax": 598, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 98, "cluster": 1, "ax": 544, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 50, "cluster": 0, "ax": 278, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

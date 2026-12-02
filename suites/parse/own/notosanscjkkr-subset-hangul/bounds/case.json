@@ -1,0 +1,65 @@
+{
+ "id": "own:parse/notosanscjkkr-subset-hangul/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/cff"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "NotoSansCJKkr-Subset-Hangul.otf",
+  "face": 0,
+  "font_sha256": "ed9d44f5f4b48adcd6bc15ff1dc587c58a8c9380de3ae6196571ebba5e95296a",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansCJKkr-Subset-Hangul.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 1, 114, 227, 343, 459, 630, 743, 2880]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [100, -120, 900, 880],
+    "control": [100, -120, 900, 880]
+   },
+   "1": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "114": {
+    "tight": [608, 319, 779, 827],
+    "control": [608, 319, 779, 827]
+   },
+   "227": {
+    "tight": [131, -86, 830, 234],
+    "control": [131, -86, 830, 234]
+   },
+   "343": {
+    "tight": [60, -52, 913, 807],
+    "control": [60, -52, 913, 807]
+   },
+   "459": {
+    "tight": [156, 114, 780, 623],
+    "control": [156, 114, 780, 623]
+   },
+   "630": {
+    "tight": [152, 404, 766, 747],
+    "control": [152, 404, 766, 747]
+   },
+   "743": {
+    "tight": [148, -79, 768, 208],
+    "control": [148, -79, 768, 208]
+   },
+   "2880": {
+    "tight": [92, -79, 946, 830],
+    "control": [92, -79, 946, 830]
+   }
+  }
+ }
+}

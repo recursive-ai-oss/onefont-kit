@@ -1,0 +1,41 @@
+{
+ "id": "harfbuzz:shape/sundanese/conjunct-2-1",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "conjunct"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansSundanese-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Sund",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 15, "cluster": 0, "ax": 800, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 52, "cluster": 0, "ax": 264, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 14, "cluster": 2, "ax": 793, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

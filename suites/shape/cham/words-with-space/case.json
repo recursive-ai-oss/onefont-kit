@@ -1,0 +1,45 @@
+{
+ "id": "harfbuzz:shape/cham/words-with-space",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "word"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCham-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cham",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 17, "cluster": 0, "ax": 855, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 85, "cluster": 0, "ax": 0, "ay": 0, "dx": -12, "dy": 0},
+   {"gid": 1, "cluster": 2, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 18, "cluster": 3, "ax": 1309, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 87, "cluster": 3, "ax": 0, "ay": 0, "dx": -9, "dy": 0},
+   {"gid": 1, "cluster": 5, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 30, "cluster": 6, "ax": 865, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

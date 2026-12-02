@@ -1,0 +1,42 @@
+{
+ "id": "harfbuzz:shape/tirhuta/ra-virama-consonant-vowel",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "reph",
+  "vowel"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansTirhuta-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Tirh",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 26, "cluster": 0, "ax": 567, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 130, "cluster": 0, "ax": 0, "ay": 0, "dx": -330, "dy": -8},
+   {"gid": 54, "cluster": 0, "ax": 266, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

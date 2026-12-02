@@ -1,0 +1,40 @@
+{
+ "id": "harfbuzz:shape/cham/consonant-vowel-aa06-aa31",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "vowel"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansCham-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cham",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 17, "cluster": 0, "ax": 855, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 90, "cluster": 0, "ax": 0, "ay": 0, "dx": -7, "dy": 0}
+  ]
+ }
+}

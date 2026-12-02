@@ -1,0 +1,124 @@
+{
+ "id": "own:parse/notosanskharoshthi-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansKharoshthi-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "fa6b525807a1212869103deb493b279533631ecfb43752cd4d6d06c9ee34cebd",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansKharoshthi-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 4, 10, 14, 17, 24, 27, 31, 37, 41, 44, 51, 55, 58, 64, 69, 71, 82, 96, 110, 124, 137, 151]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "4": {
+    "advance": 589,
+    "lsb": 88
+   },
+   "10": {
+    "advance": 0,
+    "lsb": -192
+   },
+   "14": {
+    "advance": 795,
+    "lsb": 88
+   },
+   "17": {
+    "advance": 680,
+    "lsb": 99
+   },
+   "24": {
+    "advance": 577,
+    "lsb": 84
+   },
+   "27": {
+    "advance": 601,
+    "lsb": 88
+   },
+   "31": {
+    "advance": 462,
+    "lsb": 98
+   },
+   "37": {
+    "advance": 653,
+    "lsb": 0
+   },
+   "41": {
+    "advance": 741,
+    "lsb": 44
+   },
+   "44": {
+    "advance": 611,
+    "lsb": 99
+   },
+   "51": {
+    "advance": 0,
+    "lsb": -458
+   },
+   "55": {
+    "advance": 628,
+    "lsb": 33
+   },
+   "58": {
+    "advance": 493,
+    "lsb": 33
+   },
+   "64": {
+    "advance": 362,
+    "lsb": 66
+   },
+   "69": {
+    "advance": 337,
+    "lsb": 44
+   },
+   "71": {
+    "advance": 1010,
+    "lsb": 11
+   },
+   "82": {
+    "advance": 771,
+    "lsb": 83
+   },
+   "96": {
+    "advance": 716,
+    "lsb": 106
+   },
+   "110": {
+    "advance": 0,
+    "lsb": 0
+   },
+   "124": {
+    "advance": 0,
+    "lsb": -336
+   },
+   "137": {
+    "advance": 0,
+    "lsb": -387
+   },
+   "151": {
+    "advance": 696,
+    "lsb": 105
+   }
+  }
+ }
+}

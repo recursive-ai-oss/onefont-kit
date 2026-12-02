@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/syriac/word-mshiha",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/syriac",
+  "https://learn.microsoft.com/typography/opentype/spec/features_fj#fin2",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "word"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansSyriac-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Syrc",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 211, "cluster": 4, "ax": 986, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 37, "cluster": 3, "ax": 541, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 49, "cluster": 2, "ax": 310, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 98, "cluster": 1, "ax": 544, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 63, "cluster": 0, "ax": 880, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

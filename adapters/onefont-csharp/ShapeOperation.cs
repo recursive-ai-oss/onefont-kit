@@ -302,7 +302,7 @@ internal sealed class ShapeOperation : IOperation
 
     /// <summary>
     /// The OpenType script tag for an ISO 15924 code, as the four lower-case ASCII bytes with the first most significant.
-    /// OpenType names Hiragana and Katakana together <c>kana</c> and Lao <c>lao </c> (with a space); the common and inherited codes are no script of their own
+    /// OpenType names Hiragana and Katakana together <c>kana</c>, Lao <c>lao </c> and N'Ko <c>nko </c> (with a space); the common and inherited codes are no script of their own
     /// (0, which lets the library work it out from the text).
     /// </summary>
     private static uint OpenTypeScript(string iso)
@@ -311,6 +311,7 @@ internal sealed class ShapeOperation : IOperation
         {
             "Hira" or "Kana" => "kana",
             "Laoo" => "lao ",
+            "Nkoo" => "nko ",
             "Zyyy" or "Zinh" or "Zzzz" => "",
             _ => iso.ToLowerInvariant(),
         };

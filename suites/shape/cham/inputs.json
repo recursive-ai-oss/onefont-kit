@@ -1,0 +1,383 @@
+{
+ "font": {
+  "path": "NotoSansCham-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Cham",
+ "language": null,
+ "features": [],
+ "tags": [
+  "cham",
+  "use"
+ ],
+ "revision": null,
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "cases": [
+  {
+   "name": "consonant-aa06",
+   "codepoints": [
+    43526
+   ],
+   "tags": [
+    "cluster"
+   ]
+  },
+  {
+   "name": "consonant-aa07",
+   "codepoints": [
+    43527
+   ],
+   "tags": [
+    "cluster"
+   ]
+  },
+  {
+   "name": "consonant-aa13",
+   "codepoints": [
+    43539
+   ],
+   "tags": [
+    "cluster"
+   ]
+  },
+  {
+   "name": "consonant-aa20",
+   "codepoints": [
+    43552
+   ],
+   "tags": [
+    "cluster"
+   ]
+  },
+  {
+   "name": "consonant-vowel-aa06-aa29",
+   "codepoints": [
+    43526,
+    43561
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-aa06-aa2a",
+   "codepoints": [
+    43526,
+    43562
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-aa06-aa2d",
+   "codepoints": [
+    43526,
+    43565
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-aa06-aa2f",
+   "codepoints": [
+    43526,
+    43567
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-aa06-aa31",
+   "codepoints": [
+    43526,
+    43569
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-aa06-aa32",
+   "codepoints": [
+    43526,
+    43570
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-two-vowels-aa07",
+   "codepoints": [
+    43527,
+    43561,
+    43570
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-medial-aa33",
+   "codepoints": [
+    43526,
+    43571
+   ],
+   "tags": [
+    "medial"
+   ]
+  },
+  {
+   "name": "consonant-medial-aa34",
+   "codepoints": [
+    43526,
+    43572
+   ],
+   "tags": [
+    "medial"
+   ]
+  },
+  {
+   "name": "consonant-medial-aa35",
+   "codepoints": [
+    43526,
+    43573
+   ],
+   "tags": [
+    "medial"
+   ]
+  },
+  {
+   "name": "consonant-medial-aa36",
+   "codepoints": [
+    43526,
+    43574
+   ],
+   "tags": [
+    "medial"
+   ]
+  },
+  {
+   "name": "consonant-two-medials",
+   "codepoints": [
+    43527,
+    43571,
+    43572
+   ],
+   "tags": [
+    "medial"
+   ]
+  },
+  {
+   "name": "consonant-medial-vowel",
+   "codepoints": [
+    43526,
+    43571,
+    43561
+   ],
+   "tags": [
+    "medial",
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-final-aa40",
+   "codepoints": [
+    43552,
+    43584
+   ],
+   "tags": [
+    "final"
+   ]
+  },
+  {
+   "name": "consonant-final-aa45",
+   "codepoints": [
+    43552,
+    43589
+   ],
+   "tags": [
+    "final"
+   ]
+  },
+  {
+   "name": "consonant-final-aa4c",
+   "codepoints": [
+    43552,
+    43596
+   ],
+   "tags": [
+    "final"
+   ]
+  },
+  {
+   "name": "consonant-vowel-final",
+   "codepoints": [
+    43526,
+    43561,
+    43584
+   ],
+   "tags": [
+    "final",
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-zwj",
+   "codepoints": [
+    43526,
+    8205
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "consonant-zwnj",
+   "codepoints": [
+    43526,
+    8204
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "broken-vowel-alone",
+   "codepoints": [
+    43561
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-vowel-first-prebase",
+   "codepoints": [
+    43570,
+    43526
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-sign-alone",
+   "codepoints": [
+    43562
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "dotted-circle-vowel",
+   "codepoints": [
+    9676,
+    43562
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "two-clusters",
+   "codepoints": [
+    43526,
+    43561,
+    43527,
+    43562
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-three",
+   "codepoints": [
+    43539,
+    43562,
+    43526,
+    43561,
+    43552
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "words-with-space",
+   "codepoints": [
+    43526,
+    43561,
+    32,
+    43527,
+    43562,
+    32,
+    43539
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "zero-width-space-between",
+   "codepoints": [
+    43526,
+    8203,
+    43527
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "digits",
+   "codepoints": [
+    43600,
+    43601,
+    43602,
+    43603,
+    43604
+   ],
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "feature-off-ccmp",
+   "codepoints": [
+    43526,
+    43561,
+    43561
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-ccmp"
+   ]
+  },
+  {
+   "name": "feature-off-pref",
+   "codepoints": [
+    43526,
+    43561,
+    43561
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-pref"
+   ]
+  }
+ ]
+}
