@@ -1,0 +1,65 @@
+{
+ "id": "own:parse/notosanssyriac-subset-regular/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/glyf"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "NotoSansSyriac-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "1c7e56c8844e80a7daa81c27cd6766a83a200e63322a7cf0c6301a70a23272b3",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansSyriac-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 1, 56, 137, 139, 155, 177, 197, 238]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [94, 0, 505, 714],
+    "control": [94, 0, 505, 714]
+   },
+   "1": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "56": {
+    "tight": [49, 0, 591, 753],
+    "control": [49, 0, 591, 753]
+   },
+   "137": {
+    "tight": [-86, -90, 97, 813],
+    "control": [-86, -90, 97, 813]
+   },
+   "139": {
+    "tight": [-99, -188, 104, 5],
+    "control": [-99, -188, 104, 5]
+   },
+   "155": {
+    "tight": [-59, 557, 4, 628],
+    "control": [-59, 557, 4, 628]
+   },
+   "177": {
+    "tight": [-78, -157, 67, 0],
+    "control": [-78, -157, 67, 0]
+   },
+   "197": {
+    "tight": [48, 42, 546, 540],
+    "control": [48, 42, 546, 540]
+   },
+   "238": {
+    "tight": [0, 815, 235, 850],
+    "control": [0, 815, 235, 850]
+   }
+  }
+ }
+}
