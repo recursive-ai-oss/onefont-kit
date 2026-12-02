@@ -1,0 +1,1419 @@
+{
+ "font": {
+  "path": "NotoSansBengali-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Beng",
+ "language": null,
+ "features": [],
+ "tags": [
+  "indic",
+  "bengali"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/bengali",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-l01-w01",
+   "codepoints": [
+    2453
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w02",
+   "codepoints": [
+    2453,
+    2495
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w03",
+   "codepoints": [
+    2453,
+    2496
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w04",
+   "codepoints": [
+    2453,
+    2497
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w05",
+   "codepoints": [
+    2453,
+    2498
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w06",
+   "codepoints": [
+    2453,
+    2499
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w07",
+   "codepoints": [
+    2453,
+    2503
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w08",
+   "codepoints": [
+    2453,
+    2504
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w09",
+   "codepoints": [
+    2453,
+    2507
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w10",
+   "codepoints": [
+    2453,
+    2508
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w11",
+   "codepoints": [
+    2453,
+    2434
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w12",
+   "codepoints": [
+    2453,
+    2435
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w13",
+   "codepoints": [
+    2453,
+    2433
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w01",
+   "codepoints": [
+    2437
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w02",
+   "codepoints": [
+    2438
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w03",
+   "codepoints": [
+    2439
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w04",
+   "codepoints": [
+    2440
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w05",
+   "codepoints": [
+    2441
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w06",
+   "codepoints": [
+    2442
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w07",
+   "codepoints": [
+    2443
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w08",
+   "codepoints": [
+    2447
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w09",
+   "codepoints": [
+    2448
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w10",
+   "codepoints": [
+    2451
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w11",
+   "codepoints": [
+    2452
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w12",
+   "codepoints": [
+    2437,
+    2434
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w01",
+   "codepoints": [
+    2480,
+    2509,
+    2453
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w02",
+   "codepoints": [
+    2480,
+    2509,
+    2453,
+    2495
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w03",
+   "codepoints": [
+    2480,
+    2509,
+    2453,
+    2503
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w04",
+   "codepoints": [
+    2480,
+    2509,
+    2453,
+    2507
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w05",
+   "codepoints": [
+    2480,
+    2509,
+    2453,
+    2509,
+    2487
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w06",
+   "codepoints": [
+    2480,
+    2509,
+    2453,
+    2509,
+    2480
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w01",
+   "codepoints": [
+    2453,
+    2509,
+    2487
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w02",
+   "codepoints": [
+    2453,
+    2509,
+    2487,
+    2495
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w03",
+   "codepoints": [
+    2453,
+    2509,
+    2453
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w04",
+   "codepoints": [
+    2453,
+    2509,
+    2468
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w05",
+   "codepoints": [
+    2453,
+    2509,
+    2480
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w06",
+   "codepoints": [
+    2453,
+    2509,
+    2480,
+    2495
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w07",
+   "codepoints": [
+    2453,
+    2509,
+    2479
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w08",
+   "codepoints": [
+    2453,
+    2509,
+    2479,
+    2494
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w09",
+   "codepoints": [
+    2468,
+    2509,
+    2480
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w10",
+   "codepoints": [
+    2468,
+    2509,
+    2468
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w11",
+   "codepoints": [
+    2472,
+    2509,
+    2468
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w12",
+   "codepoints": [
+    2472,
+    2509,
+    2470
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w13",
+   "codepoints": [
+    2457,
+    2509,
+    2453
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w14",
+   "codepoints": [
+    2462,
+    2509,
+    2458
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w15",
+   "codepoints": [
+    2486,
+    2509,
+    2480
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w16",
+   "codepoints": [
+    2488,
+    2509,
+    2468
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w17",
+   "codepoints": [
+    2488,
+    2509,
+    2463
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w18",
+   "codepoints": [
+    2488,
+    2509,
+    2478
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w19",
+   "codepoints": [
+    2489,
+    2509,
+    2478
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w20",
+   "codepoints": [
+    2489,
+    2509,
+    2472
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w21",
+   "codepoints": [
+    2476,
+    2509,
+    2479
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w22",
+   "codepoints": [
+    2476,
+    2509,
+    2480
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w01",
+   "codepoints": [
+    2465,
+    2492
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w02",
+   "codepoints": [
+    2466,
+    2492
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w03",
+   "codepoints": [
+    2479,
+    2492
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w04",
+   "codepoints": [
+    2465,
+    2492,
+    2495
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w05",
+   "codepoints": [
+    2466,
+    2492,
+    2495
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w01",
+   "codepoints": [
+    2480,
+    8205,
+    2509,
+    2479
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w02",
+   "codepoints": [
+    2480,
+    2509,
+    2479
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w03",
+   "codepoints": [
+    2480,
+    2509,
+    2476,
+    2509,
+    2479
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w04",
+   "codepoints": [
+    2453,
+    8205,
+    2509,
+    2487
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w05",
+   "codepoints": [
+    2453,
+    2509,
+    8205,
+    2487
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w06",
+   "codepoints": [
+    2453,
+    2509,
+    8204,
+    2487
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w01",
+   "codepoints": [
+    2495
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w02",
+   "codepoints": [
+    2434
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w03",
+   "codepoints": [
+    2509
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w04",
+   "codepoints": [
+    2492
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w05",
+   "codepoints": [
+    2507
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w06",
+   "codepoints": [
+    2508
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w01",
+   "codepoints": [
+    160,
+    2495
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w02",
+   "codepoints": [
+    9676,
+    2503
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w01",
+   "codepoints": [
+    2476,
+    2494,
+    2434,
+    2482,
+    2494
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w02",
+   "codepoints": [
+    2477,
+    2494,
+    2487,
+    2494
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w03",
+   "codepoints": [
+    2438,
+    2478,
+    2494,
+    2480
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w04",
+   "codepoints": [
+    2488,
+    2507,
+    2472,
+    2494,
+    2480
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w06",
+   "codepoints": [
+    2453,
+    2480,
+    2509,
+    2478
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w07",
+   "codepoints": [
+    2471,
+    2480,
+    2509,
+    2478
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w08",
+   "codepoints": [
+    2488,
+    2509,
+    2476,
+    2494,
+    2471,
+    2496,
+    2472,
+    2468,
+    2494
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l09-w09",
+   "codepoints": [
+    2476,
+    2495,
+    2460,
+    2509,
+    2462,
+    2494,
+    2472
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w01",
+   "codepoints": [
+    2535,
+    2536,
+    2537
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l10-w02",
+   "codepoints": [
+    2453,
+    2535
+   ],
+   "seed": "tests/testdata/complex/bengali.txt line 10",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "matra-aa",
+   "codepoints": [
+    2453,
+    2494
+   ],
+   "tags": [
+    "matra"
+   ]
+  },
+  {
+   "name": "reph-two-consonants",
+   "codepoints": [
+    2480,
+    2509,
+    2453,
+    2509,
+    2468
+   ],
+   "tags": [
+    "reph",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "reph-zwj",
+   "codepoints": [
+    2480,
+    2509,
+    8205,
+    2453
+   ],
+   "tags": [
+    "reph",
+    "zwj"
+   ]
+  },
+  {
+   "name": "reph-zwnj",
+   "codepoints": [
+    2480,
+    2509,
+    8204,
+    2453
+   ],
+   "tags": [
+    "reph",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "reph-only",
+   "codepoints": [
+    2480,
+    2509
+   ],
+   "tags": [
+    "reph"
+   ]
+  },
+  {
+   "name": "reph-off",
+   "codepoints": [
+    2480,
+    2509,
+    2453
+   ],
+   "tags": [
+    "reph",
+    "feature-off"
+   ],
+   "features": [
+    "-rphf"
+   ]
+  },
+  {
+   "name": "half-form-off",
+   "codepoints": [
+    2453,
+    2509,
+    2468
+   ],
+   "tags": [
+    "half",
+    "feature-off"
+   ],
+   "features": [
+    "-half"
+   ]
+  },
+  {
+   "name": "half-form-zwj",
+   "codepoints": [
+    2453,
+    2509,
+    8205,
+    2468
+   ],
+   "tags": [
+    "half",
+    "zwj"
+   ]
+  },
+  {
+   "name": "half-form-zwnj",
+   "codepoints": [
+    2453,
+    2509,
+    8204,
+    2468
+   ],
+   "tags": [
+    "half",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "trailing-virama",
+   "codepoints": [
+    2453,
+    2509
+   ],
+   "tags": [
+    "virama"
+   ]
+  },
+  {
+   "name": "virama-zwj-final",
+   "codepoints": [
+    2453,
+    2509,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "virama-zwnj-final",
+   "codepoints": [
+    2453,
+    2509,
+    8204
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "below-base-ra-matra",
+   "codepoints": [
+    2453,
+    2509,
+    2480,
+    2497
+   ],
+   "tags": [
+    "below-base",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-three",
+   "codepoints": [
+    2453,
+    2509,
+    2468,
+    2509,
+    2480
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-prebase-matra",
+   "codepoints": [
+    2453,
+    2509,
+    2468,
+    2495
+   ],
+   "tags": [
+    "conjunct",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-cjct-off",
+   "codepoints": [
+    2453,
+    2509,
+    2468
+   ],
+   "tags": [
+    "conjunct",
+    "feature-off"
+   ],
+   "features": [
+    "-cjct",
+    "-half",
+    "-akhn"
+   ]
+  },
+  {
+   "name": "conjunct-blwf-off",
+   "codepoints": [
+    2453,
+    2509,
+    2480
+   ],
+   "tags": [
+    "below-base",
+    "feature-off"
+   ],
+   "features": [
+    "-blwf",
+    "-vatu"
+   ]
+  },
+  {
+   "name": "nukta",
+   "codepoints": [
+    2453,
+    2492
+   ],
+   "tags": [
+    "nukta"
+   ]
+  },
+  {
+   "name": "nukta-matra",
+   "codepoints": [
+    2453,
+    2492,
+    2495
+   ],
+   "tags": [
+    "nukta",
+    "matra"
+   ]
+  },
+  {
+   "name": "nukta-conjunct",
+   "codepoints": [
+    2453,
+    2492,
+    2509,
+    2468
+   ],
+   "tags": [
+    "nukta",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "nukta-ccmp-off",
+   "codepoints": [
+    2453,
+    2492
+   ],
+   "tags": [
+    "nukta",
+    "feature-off"
+   ],
+   "features": [
+    "-ccmp",
+    "-nukt"
+   ]
+  },
+  {
+   "name": "broken-after-space",
+   "codepoints": [
+    32,
+    2494
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-after-dotted-circle",
+   "codepoints": [
+    9676,
+    2495
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-nbsp-virama-ra",
+   "codepoints": [
+    160,
+    2509,
+    2480
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "joiner-alone",
+   "codepoints": [
+    8205,
+    2453
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "joiner-after-consonant",
+   "codepoints": [
+    2453,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "non-joiner-after-consonant",
+   "codepoints": [
+    2453,
+    8204,
+    2453
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "two-syllables",
+   "codepoints": [
+    2453,
+    2495,
+    2468,
+    2494
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "syllable-run",
+   "codepoints": [
+    2453,
+    2494,
+    2468,
+    2495,
+    2480,
+    2497,
+    2453,
+    2434
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "marks-off",
+   "codepoints": [
+    2453,
+    2497,
+    2434
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-mark",
+    "-mkmk",
+    "-abvm",
+    "-blwm"
+   ]
+  },
+  {
+   "name": "kern-off",
+   "codepoints": [
+    2453,
+    2495,
+    2468,
+    2494
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-kern",
+    "-dist"
+   ]
+  },
+  {
+   "name": "khanda-ta",
+   "codepoints": [
+    2510
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "ya-nukta",
+   "codepoints": [
+    2527
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "split-o-conjunct",
+   "codepoints": [
+    2453,
+    2509,
+    2487,
+    2507
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "ta-virama-zwj",
+   "codepoints": [
+    2468,
+    2509,
+    8205
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  }
+ ]
+}

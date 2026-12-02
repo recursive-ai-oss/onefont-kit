@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/balinese/word-with-spaces",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "words"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "words separated by spaces"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansBalinese-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Bali",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 240, "cluster": 0, "ax": 1450, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 2, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 66, "cluster": 3, "ax": 523, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 49, "cluster": 3, "ax": 882, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 5, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 8, "cluster": 6, "ax": 1110, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

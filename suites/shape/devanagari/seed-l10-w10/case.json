@@ -1,0 +1,51 @@
+{
+ "id": "harfbuzz:shape/devanagari/seed-l10-w10",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/devanagari",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/testdata/complex/devanagari.txt line 10"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Deva",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 3, "cluster": 0, "ax": 764, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 182, "cluster": 1, "ax": 308, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 69, "cluster": 3, "ax": 570, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 80, "cluster": 4, "ax": 409, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 29, "cluster": 4, "ax": 259, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 440, "cluster": 4, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 401, "cluster": 8, "ax": 584, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 442, "cluster": 8, "ax": 0, "ay": 0, "dx": -74, "dy": 0},
+   {"gid": 31, "cluster": 8, "ax": 259, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 79, "cluster": 14, "ax": 580, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

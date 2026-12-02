@@ -1,0 +1,45 @@
+{
+ "id": "harfbuzz:shape/javanese/final-signs",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "signs"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "final signs on a consonant"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansJavanese-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Java",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 22, "cluster": 0, "ax": 1221, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 9, "cluster": 0, "ax": 0, "ay": 0, "dx": -250, "dy": 10},
+   {"gid": 6, "cluster": 0, "ax": 594, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 8, "cluster": 0, "ax": 0, "ay": 0, "dx": -22, "dy": 10},
+   {"gid": 10, "cluster": 0, "ax": 353, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

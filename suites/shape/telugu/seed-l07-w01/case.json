@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/telugu/seed-l07-w01",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/telugu",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/testdata/complex/telugu.txt line 7"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansTelugu-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Telu",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 270, "cluster": 0, "ax": 778, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 49, "cluster": 2, "ax": 709, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 61, "cluster": 2, "ax": 346, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 23, "cluster": 4, "ax": 583, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 61, "cluster": 4, "ax": 346, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

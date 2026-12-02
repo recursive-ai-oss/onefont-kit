@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/khmer/coeng-ro-with-vowel",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/khmer",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "coeng",
+  "reorder"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coeng ro followed by a vowel"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKhmer-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Khmr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 176, "cluster": 0, "ax": 287, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 192, "cluster": 0, "ax": 924, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

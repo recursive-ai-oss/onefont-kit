@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/balinese/zwnj-after-virama",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "joiner"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "ZWNJ after the virama"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansBalinese-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Bali",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 22, "cluster": 0, "ax": 1205, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 72, "cluster": 0, "ax": 288, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 2, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 49, "cluster": 3, "ax": 882, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/kannada/seed-l07-w04",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/kannada",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/testdata/complex/kannada.txt line 7"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKannada-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Knda",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 260, "cluster": 0, "ax": 805, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 4, "cluster": 0, "ax": 550, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 23, "cluster": 3, "ax": 648, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 50, "cluster": 4, "ax": 710, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 281, "cluster": 4, "ax": 746, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 47, "cluster": 6, "ax": 651, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 61, "cluster": 6, "ax": 364, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

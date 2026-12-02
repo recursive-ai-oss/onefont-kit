@@ -1,0 +1,533 @@
+{
+ "font": {
+  "path": "NotoSansMyanmar-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Mymr",
+ "language": null,
+ "features": [],
+ "tags": [
+  "myanmar",
+  "myanmar"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/myanmar",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-1000",
+   "text": "\u1000",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-102c",
+   "text": "\u1000\u102c",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-102d",
+   "text": "\u1000\u102d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-102e",
+   "text": "\u1000\u102e",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-102f",
+   "text": "\u1000\u102f",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1030",
+   "text": "\u1000\u1030",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1031",
+   "text": "\u1000\u1031",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1031-102c",
+   "text": "\u1000\u1031\u102c",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1031-102c-103a",
+   "text": "\u1000\u1031\u102c\u103a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103b",
+   "text": "\u1000\u103b",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103c",
+   "text": "\u1000\u103c",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103d",
+   "text": "\u1000\u103d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103e",
+   "text": "\u1000\u103e",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103b-103d",
+   "text": "\u1000\u103b\u103d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103c-103d",
+   "text": "\u1000\u103c\u103d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103b-102c",
+   "text": "\u1000\u103b\u102c",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103c-1031",
+   "text": "\u1000\u103c\u1031",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1036",
+   "text": "\u1000\u1036",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1037",
+   "text": "\u1000\u1037",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1038",
+   "text": "\u1000\u1038",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1039-1000",
+   "text": "\u1000\u1039\u1000",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1019-103c-1014-103a-1019-102c",
+   "text": "\u1019\u103c\u1014\u103a\u1019\u102c",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103b-103d-1014-103a",
+   "text": "\u1000\u103b\u103d\u1014\u103a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1004-103a-1039-1000",
+   "text": "\u1004\u103a\u1039\u1000",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1004-103a-1039-1000-102d",
+   "text": "\u1004\u103a\u1039\u1000\u102d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1004-103a-1039-1001-103b",
+   "text": "\u1004\u103a\u1039\u1001\u103b",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1010-1039-1010",
+   "text": "\u1010\u1039\u1010",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1031",
+   "text": "\u1031",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-102b",
+   "text": "\u102b",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103b-103e",
+   "text": "\u1000\u103b\u103e",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1031-103b",
+   "text": "\u1000\u1031\u103b",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103c-1031-102c",
+   "text": "\u1000\u103c\u1031\u102c",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-101e-102d-102f",
+   "text": "\u101e\u102d\u102f",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1036-1037",
+   "text": "\u1000\u1036\u1037",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1015-103c-100a-103a-1011-1031-102c-1004-103a-1005-102f",
+   "text": "\u1015\u103c\u100a\u103a\u1011\u1031\u102c\u1004\u103a\u1005\u102f",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1021-1004-103a-1039-1002",
+   "text": "\u1021\u1004\u103a\u1039\u1002",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1004-103a-1039",
+   "text": "\u1004\u103a\u1039",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-103a",
+   "text": "\u1000\u103a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1000-1031-102b-103a",
+   "text": "\u1000\u1031\u102b\u103a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "lone-vowel-aa",
+   "text": "\u102c",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a dependent vowel alone",
+   "revision": null
+  },
+  {
+   "name": "lone-medial-ya",
+   "text": "\u103b",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a medial alone",
+   "revision": null
+  },
+  {
+   "name": "lone-asat",
+   "text": "\u103a",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: asat alone",
+   "revision": null
+  },
+  {
+   "name": "lone-virama",
+   "text": "\u1039",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: virama alone",
+   "revision": null
+  },
+  {
+   "name": "kinzi",
+   "text": "\u1004\u103a\u1039\u1000",
+   "tags": [
+    "kinzi"
+   ],
+   "note": "kinzi: nga + asat + virama before a consonant",
+   "revision": null
+  },
+  {
+   "name": "kinzi-vowel",
+   "text": "\u1004\u103a\u1039\u1000\u102d",
+   "tags": [
+    "kinzi"
+   ],
+   "note": "kinzi with a vowel",
+   "revision": null
+  },
+  {
+   "name": "kinzi-medial",
+   "text": "\u1004\u103a\u1039\u1001\u103b",
+   "tags": [
+    "kinzi"
+   ],
+   "note": "kinzi with a medial on the following consonant",
+   "revision": null
+  },
+  {
+   "name": "kinzi-without-consonant",
+   "text": "\u1004\u103a\u1039",
+   "tags": [
+    "kinzi",
+    "broken-cluster"
+   ],
+   "note": "kinzi with nothing after it",
+   "revision": null
+  },
+  {
+   "name": "e-prebase",
+   "text": "\u1000\u1031",
+   "tags": [
+    "reorder"
+   ],
+   "note": "vowel sign e is drawn before its consonant",
+   "revision": null
+  },
+  {
+   "name": "e-with-aa",
+   "text": "\u1000\u1031\u102c",
+   "tags": [
+    "reorder",
+    "split"
+   ],
+   "note": "e + aa around a consonant",
+   "revision": null
+  },
+  {
+   "name": "e-after-medial",
+   "text": "\u1000\u103b\u1031",
+   "tags": [
+    "reorder"
+   ],
+   "note": "e after a medial",
+   "revision": null
+  },
+  {
+   "name": "medial-ra",
+   "text": "\u1000\u103c",
+   "tags": [
+    "medial",
+    "reorder"
+   ],
+   "note": "medial ra is drawn before the base",
+   "revision": null
+  },
+  {
+   "name": "medial-ra-e",
+   "text": "\u1000\u103c\u1031\u102c",
+   "tags": [
+    "medial",
+    "reorder"
+   ],
+   "note": "medial ra with e and aa",
+   "revision": null
+  },
+  {
+   "name": "medials-ya-wa",
+   "text": "\u1000\u103b\u103d",
+   "tags": [
+    "medial"
+   ],
+   "note": "two medials",
+   "revision": null
+  },
+  {
+   "name": "medials-all",
+   "text": "\u1000\u103b\u103d\u103e",
+   "tags": [
+    "medial"
+   ],
+   "note": "ya, wa and ha medials",
+   "revision": null
+  },
+  {
+   "name": "stacked-consonants",
+   "text": "\u1000\u1039\u1000",
+   "tags": [
+    "stack"
+   ],
+   "note": "virama between consonants: the second is stacked",
+   "revision": null
+  },
+  {
+   "name": "stack-ta-ta",
+   "text": "\u1010\u1039\u1010",
+   "tags": [
+    "stack"
+   ],
+   "note": "a stacked pair",
+   "revision": null
+  },
+  {
+   "name": "aa-asat",
+   "text": "\u1000\u1031\u102c\u103a",
+   "tags": [
+    "reorder"
+   ],
+   "note": "e, aa and asat",
+   "revision": null
+  },
+  {
+   "name": "signs",
+   "text": "\u1000\u1036\u1037\u1038",
+   "tags": [
+    "signs"
+   ],
+   "note": "anusvara, dot below and visarga",
+   "revision": null
+  },
+  {
+   "name": "word-myanmar",
+   "text": "\u1019\u103c\u1014\u103a\u1019\u102c",
+   "tags": [
+    "words"
+   ],
+   "note": "Myanmar (the country name)",
+   "revision": null
+  },
+  {
+   "name": "word-long",
+   "text": "\u1015\u103c\u100a\u103a\u1011\u1031\u102c\u1004\u103a\u1005\u102f",
+   "tags": [
+    "words"
+   ],
+   "note": "a long word with asat and reordering",
+   "revision": null
+  },
+  {
+   "name": "digits",
+   "text": "\u1040\u1041\u1042\u1049",
+   "tags": [
+    "digits"
+   ],
+   "note": "Myanmar digits",
+   "revision": null
+  },
+  {
+   "name": "punctuation",
+   "text": "\u104a\u1000\u104b",
+   "tags": [
+    "punctuation"
+   ],
+   "note": "little section and section",
+   "revision": null
+  },
+  {
+   "name": "independent-vowel-e-aa",
+   "text": "\u1021\u1031\u102c",
+   "tags": [
+    "independent"
+   ],
+   "note": "an independent vowel followed by signs",
+   "revision": null
+  },
+  {
+   "name": "zwnj-before-e",
+   "text": "\u1000\u200c\u1031",
+   "tags": [
+    "joiner"
+   ],
+   "note": "ZWNJ between a consonant and e",
+   "revision": null
+  },
+  {
+   "name": "shan-tones",
+   "text": "\u1000\u1087\u1000\u1088",
+   "tags": [
+    "signs"
+   ],
+   "note": "Shan tone marks",
+   "revision": null
+  }
+ ]
+}

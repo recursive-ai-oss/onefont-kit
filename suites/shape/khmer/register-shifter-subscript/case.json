@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/khmer/register-shifter-subscript",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/khmer",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "register-shifter"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "register shifter on a base with a subscript"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKhmer-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Khmr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 176, "cluster": 0, "ax": 287, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 192, "cluster": 0, "ax": 924, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 97, "cluster": 0, "ax": 0, "ay": 0, "dx": -311, "dy": -29}
+  ]
+ }
+}

@@ -1,0 +1,346 @@
+{
+ "font": {
+  "path": "NotoSansLao-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Laoo",
+ "language": null,
+ "features": [],
+ "tags": [
+  "lao",
+  "lao"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-0e81-0eb3",
+   "text": "\u0e81\u0eb3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e99-0ec9-0eb3",
+   "text": "\u0e99\u0ec9\u0eb3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0eb4",
+   "text": "\u0e81\u0eb4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0ec0-0e81",
+   "text": "\u0ec0\u0e81",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0ec1-0e81",
+   "text": "\u0ec1\u0e81",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0ec2-0e81",
+   "text": "\u0ec2\u0e81",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0ec3-0e81",
+   "text": "\u0ec3\u0e81",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0ec4-0e81",
+   "text": "\u0ec4\u0e81",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0ec8",
+   "text": "\u0e81\u0ec8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0ec9",
+   "text": "\u0e81\u0ec9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0eca",
+   "text": "\u0e81\u0eca",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0ecb",
+   "text": "\u0e81\u0ecb",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e9c-0eb9",
+   "text": "\u0e9c\u0eb9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e8d-0eb9-0ec8",
+   "text": "\u0e8d\u0eb9\u0ec8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0ebc",
+   "text": "\u0e81\u0ebc",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0ebd",
+   "text": "\u0e81\u0ebd",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e9e-0eb2-0eaa-0eb2-0ea5-0eb2-0ea7",
+   "text": "\u0e9e\u0eb2\u0eaa\u0eb2\u0ea5\u0eb2\u0ea7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0eb1-0e99",
+   "text": "\u0e81\u0eb1\u0e99",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0ebb-0e99",
+   "text": "\u0e81\u0ebb\u0e99",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0ecd",
+   "text": "\u0e81\u0ecd",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0ecd-0eb2",
+   "text": "\u0e81\u0ecd\u0eb2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0eb3",
+   "text": "\u0eb3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0ec8",
+   "text": "\u0ec8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e9c-0ec8-0eb3",
+   "text": "\u0e9c\u0ec8\u0eb3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0eb1-0ec8",
+   "text": "\u0e81\u0eb1\u0ec8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e99-0eb3",
+   "text": "\u0e99\u0eb3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-0e81-0eb5-0ec9",
+   "text": "\u0e81\u0eb5\u0ec9",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "sara-am-alone",
+   "text": "\u0eb3",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: sara am alone",
+   "revision": null
+  },
+  {
+   "name": "sara-am-plain",
+   "text": "\u0e81\u0eb3",
+   "tags": [
+    "sara-am"
+   ],
+   "note": "sara am is niggahita + sara aa",
+   "revision": null
+  },
+  {
+   "name": "sara-am-after-tone",
+   "text": "\u0e99\u0ec9\u0eb3",
+   "tags": [
+    "sara-am"
+   ],
+   "note": "tone before sara am",
+   "revision": null
+  },
+  {
+   "name": "sara-am-mai-ek",
+   "text": "\u0e9c\u0ec8\u0eb3",
+   "tags": [
+    "sara-am"
+   ],
+   "note": "mai ek before sara am",
+   "revision": null
+  },
+  {
+   "name": "above-vowel-and-tone",
+   "text": "\u0e81\u0eb4\u0ec8",
+   "tags": [
+    "stacking"
+   ],
+   "note": "above vowel then tone mark",
+   "revision": null
+  },
+  {
+   "name": "mai-kan-and-tone",
+   "text": "\u0e81\u0eb1\u0ec8",
+   "tags": [
+    "stacking"
+   ],
+   "note": "mai kan then tone",
+   "revision": null
+  },
+  {
+   "name": "below-vowel-and-tone",
+   "text": "\u0e9c\u0eb9\u0ec8",
+   "tags": [
+    "stacking"
+   ],
+   "note": "below vowel and tone",
+   "revision": null
+  },
+  {
+   "name": "semivowel-sign",
+   "text": "\u0e81\u0ebc",
+   "tags": [
+    "signs"
+   ],
+   "note": "a consonant with the semivowel sign lo",
+   "revision": null
+  },
+  {
+   "name": "prebase-vowels",
+   "text": "\u0ec0\u0e81\u0ec1\u0e81\u0ec2\u0e81\u0ec3\u0e81\u0ec4\u0e81",
+   "tags": [
+    "prebase"
+   ],
+   "note": "leading vowels",
+   "revision": null
+  },
+  {
+   "name": "tone-without-base",
+   "text": "\u0ec9",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a tone alone",
+   "revision": null
+  },
+  {
+   "name": "word-lao",
+   "text": "\u0e9e\u0eb2\u0eaa\u0eb2\u0ea5\u0eb2\u0ea7",
+   "tags": [
+    "words"
+   ],
+   "note": "the word for the Lao language",
+   "revision": null
+  },
+  {
+   "name": "words-and-spaces",
+   "text": "\u0e81\u0eb1\u0e99 \u0e9c\u0eb9\u0ec8",
+   "tags": [
+    "words"
+   ],
+   "note": "two words and a space",
+   "revision": null
+  },
+  {
+   "name": "digits",
+   "text": "\u0ed0\u0ed1\u0ed2\u0ed9",
+   "tags": [
+    "digits"
+   ],
+   "note": "Lao digits",
+   "revision": null
+  },
+  {
+   "name": "cancellation-mark",
+   "text": "\u0e81\u0ecc",
+   "tags": [
+    "signs"
+   ],
+   "note": "a cancellation mark",
+   "revision": null
+  },
+  {
+   "name": "niggahita-and-aa",
+   "text": "\u0e81\u0ecd\u0eb2",
+   "tags": [
+    "sara-am"
+   ],
+   "note": "niggahita and sara aa typed separately",
+   "revision": null
+  }
+ ]
+}

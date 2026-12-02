@@ -1,0 +1,45 @@
+{
+ "id": "harfbuzz:shape/oriya/half-form-zwnj",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/oriya",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "half",
+  "zwnj"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansOriya-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Orya",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 18, "cluster": 0, "ax": 752, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 75, "cluster": 0, "ax": 0, "ay": 0, "dx": -280, "dy": 0},
+   {"gid": 1, "cluster": 2, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 33, "cluster": 3, "ax": 734, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

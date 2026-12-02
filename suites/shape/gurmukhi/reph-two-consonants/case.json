@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/gurmukhi/reph-two-consonants",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/gurmukhi",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "reph",
+  "conjunct"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansGurmukhi-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Guru",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 41, "cluster": 0, "ax": 579, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 58, "cluster": 0, "ax": 0, "ay": 0, "dx": -54, "dy": 0},
+   {"gid": 15, "cluster": 2, "ax": 622, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 58, "cluster": 2, "ax": 0, "ay": 0, "dx": 33, "dy": 0},
+   {"gid": 30, "cluster": 4, "ax": 542, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

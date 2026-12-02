@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/kannada/nukta-ccmp-off",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/kannada",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "nukta",
+  "feature-off"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKannada-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Knda",
+   "language": null,
+   "features": [
+    "-ccmp",
+    "-nukt"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 21, "cluster": 0, "ax": 574, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 56, "cluster": 0, "ax": 0, "ay": 0, "dx": -8, "dy": 0}
+  ]
+ }
+}

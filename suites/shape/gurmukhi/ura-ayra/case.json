@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/gurmukhi/ura-ayra",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/gurmukhi",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "script-specific"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansGurmukhi-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Guru",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 78, "cluster": 0, "ax": 662, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 1, "ax": 742, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 2, "ax": 742, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 184, "cluster": 2, "ax": 566, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 49, "cluster": 2, "ax": 235, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 5, "cluster": 4, "ax": 742, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 184, "cluster": 4, "ax": 566, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 55, "cluster": 4, "ax": 0, "ay": 0, "dx": -154, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,404 @@
+{
+ "font": {
+  "path": "NotoSansBalinese-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Bali",
+ "language": null,
+ "features": [],
+ "tags": [
+  "balinese",
+  "use"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-1b13",
+   "text": "\u1b13",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b35",
+   "text": "\u1b13\u1b35",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b36",
+   "text": "\u1b13\u1b36",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b37",
+   "text": "\u1b13\u1b37",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b3a",
+   "text": "\u1b13\u1b3a",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b3b",
+   "text": "\u1b13\u1b3b",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b3c",
+   "text": "\u1b13\u1b3c",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b3d",
+   "text": "\u1b13\u1b3d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b3e",
+   "text": "\u1b13\u1b3e",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b3f",
+   "text": "\u1b13\u1b3f",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b40",
+   "text": "\u1b13\u1b40",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b41",
+   "text": "\u1b13\u1b41",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b42",
+   "text": "\u1b13\u1b42",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b43",
+   "text": "\u1b13\u1b43",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b02",
+   "text": "\u1b13\u1b02",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b03",
+   "text": "\u1b13\u1b03",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b04",
+   "text": "\u1b13\u1b04",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b01",
+   "text": "\u1b13\u1b01",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b44-1b13",
+   "text": "\u1b13\u1b44\u1b13",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b44-1b2d",
+   "text": "\u1b13\u1b44\u1b2d",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b44",
+   "text": "\u1b13\u1b44",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b00",
+   "text": "\u1b00",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b05",
+   "text": "\u1b05",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b3e-1b35",
+   "text": "\u1b13\u1b3e\u1b35",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b3f-1b3e",
+   "text": "\u1b13\u1b3f\u1b3e",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b2d-1b44-1b13",
+   "text": "\u1b2d\u1b44\u1b13",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b38",
+   "text": "\u1b13\u1b38",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b39",
+   "text": "\u1b13\u1b39",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b44-1b2b-1b36",
+   "text": "\u1b13\u1b44\u1b2b\u1b36",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b2d-1b3e-1b02",
+   "text": "\u1b2d\u1b3e\u1b02",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b36",
+   "text": "\u1b36",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b44",
+   "text": "\u1b44",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b34",
+   "text": "\u1b13\u1b34",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b34-1b44-1b13-1b36",
+   "text": "\u1b13\u1b34\u1b44\u1b13\u1b36",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-1b13-1b3a-1b03",
+   "text": "\u1b13\u1b3a\u1b03",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "lone-vowel-sign-tedung",
+   "text": "\u1b35",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a dependent vowel with no base",
+   "revision": null
+  },
+  {
+   "name": "lone-adeg-adeg",
+   "text": "\u1b44",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a virama alone",
+   "revision": null
+  },
+  {
+   "name": "lone-sign-ulu-sari",
+   "text": "\u1b00",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "broken cluster: a vowel-modifier alone",
+   "revision": null
+  },
+  {
+   "name": "stack-three",
+   "text": "\u1b13\u1b44\u1b2d\u1b44\u1b13",
+   "tags": [
+    "stack"
+   ],
+   "note": "consonant, virama, consonant, virama, consonant: a stack of three",
+   "revision": null
+  },
+  {
+   "name": "stack-with-vowel-and-final",
+   "text": "\u1b13\u1b44\u1b2d\u1b3e\u1b02",
+   "tags": [
+    "stack",
+    "vowel"
+   ],
+   "note": "stacked cluster with a vowel sign and a final consonant sign",
+   "revision": null
+  },
+  {
+   "name": "zwj-after-virama",
+   "text": "\u1b13\u1b44\u200d\u1b2d",
+   "tags": [
+    "joiner"
+   ],
+   "note": "ZWJ after the virama",
+   "revision": null
+  },
+  {
+   "name": "zwnj-after-virama",
+   "text": "\u1b13\u1b44\u200c\u1b2d",
+   "tags": [
+    "joiner"
+   ],
+   "note": "ZWNJ after the virama",
+   "revision": null
+  },
+  {
+   "name": "two-vowel-signs",
+   "text": "\u1b13\u1b36\u1b3a",
+   "tags": [
+    "vowel"
+   ],
+   "note": "two vowel signs on one consonant",
+   "revision": null
+  },
+  {
+   "name": "vowel-sign-above-then-below",
+   "text": "\u1b13\u1b3f\u1b3e",
+   "tags": [
+    "vowel"
+   ],
+   "note": "vowel signs in an order that is not canonical",
+   "revision": null
+  },
+  {
+   "name": "split-vowel-taling-tedung",
+   "text": "\u1b13\u1b40",
+   "tags": [
+    "vowel",
+    "split"
+   ],
+   "note": "split vowel sign",
+   "revision": null
+  },
+  {
+   "name": "word-with-spaces",
+   "text": "\u1b13\u1b35 \u1b2d\u1b3e \u1b05",
+   "tags": [
+    "words"
+   ],
+   "note": "words separated by spaces",
+   "revision": null
+  },
+  {
+   "name": "digits",
+   "text": "\u1b50\u1b51\u1b52\u1b53\u1b59",
+   "tags": [
+    "digits"
+   ],
+   "note": "Balinese digits",
+   "revision": null
+  },
+  {
+   "name": "independent-vowels",
+   "text": "\u1b05\u1b06\u1b07\u1b09\u1b0b\u1b0d\u1b0f\u1b10\u1b11\u1b12",
+   "tags": [
+    "letters"
+   ],
+   "note": "independent vowels",
+   "revision": null
+  },
+  {
+   "name": "dotted-circle-explicit",
+   "text": "\u25cc\u1b36",
+   "tags": [
+    "broken-cluster"
+   ],
+   "note": "an explicit dotted circle as the base",
+   "revision": null
+  },
+  {
+   "name": "final-sign-after-vowel",
+   "text": "\u1b13\u1b35\u1b01",
+   "tags": [
+    "vowel"
+   ],
+   "note": "candra after a vowel sign",
+   "revision": null
+  }
+ ]
+}

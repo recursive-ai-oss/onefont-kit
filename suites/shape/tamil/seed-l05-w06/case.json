@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/tamil/seed-l05-w06",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/tamil",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/testdata/complex/tamil.txt line 5"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansTamil-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Taml",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 23, "cluster": 0, "ax": 825, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 27, "cluster": 1, "ax": 858, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 40, "cluster": 1, "ax": 262, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 92, "cluster": 3, "ax": 858, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 24, "cluster": 5, "ax": 789, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 39, "cluster": 5, "ax": 625, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 114, "cluster": 7, "ax": 1015, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

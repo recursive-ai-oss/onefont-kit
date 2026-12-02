@@ -94,5 +94,11 @@ versions, and for an input taken from a library's own tests the revision it came
 | `variable` | `NotoSans-Variable-Subset.ttf` | the TrueType variable font at the default instance and at `variations` (axis ends, a named instance, an `avar`-moved value, two axes, a clamped value, an axis the font lacks), with kerning, ligatures and composites at an instance |
 | `variable-cff2` | `NotoSansCJK-Variable-Subset.otf` | the `CFF2` variable font at the default instance and at `wght` values (CJK advances from `HVAR`, `palt` at an instance) |
 | `mixed` | `NotoSans-Bidi-Subset.ttf` | texts of several scripts shaped as one run of one direction, with the script the case names |
+| `devanagari`, `bengali`, `gurmukhi`, `gujarati`, `oriya`, `tamil`, `telugu`, `kannada`, `malayalam`, `sinhala` | the script's `NotoSans<Script>-Subset-Regular.ttf` | words and sequences from a library's test texts, plus sequences the Microsoft script documents call out: reph, pre-base and split vowel signs, half forms, below- and post-base forms, nukta, ZWJ and ZWNJ, broken clusters with a dotted circle, switching features off |
+| `balinese`, `javanese` | `NotoSansBalinese-Subset-Regular.ttf`, `NotoSansJavanese-Subset-Regular.ttf` | Universal Shaping Engine scripts: stacks and virama, ZWJ and ZWNJ, vowel signs, final signs, medials, broken clusters (a dotted circle) |
+| `khmer` | `NotoSansKhmer-Subset-Regular.ttf` | coeng and subscripts, subscript ro before the base, pre-base and split vowels, register shifters, joiners, broken clusters |
+| `myanmar` | `NotoSansMyanmar-Subset-Regular.ttf` | medials, pre-base vowel e, kinzi after the base, stacked consonants, joiners, broken clusters |
+| `thai`, `lao` | `NotoSansThai-Subset-Regular.ttf`, `NotoSansLao-Subset-Regular.ttf` | sara am, tone mark and vowel stacking, pre-base vowels, descender forms, broken clusters |
+| `tibetan` | `NotoSerifTibetan-Subset-Regular.ttf` | subjoined letters and stacks, vowel signs and their order, precomposed vowels, tsheg |
 
 Neither variable font carries a `FeatureVariations` table, so no case covers the lookups it selects; the contract ([variations.md](variations.md)) names it for fonts that do.

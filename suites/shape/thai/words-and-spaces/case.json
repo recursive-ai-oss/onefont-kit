@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/thai/words-and-spaces",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/thai-lao",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "words"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "two words and a space"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansThai-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Thai",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 26, "cluster": 0, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 81, "cluster": 0, "ax": 0, "ay": 0, "dx": -2, "dy": 0},
+   {"gid": 60, "cluster": 2, "ax": 613, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 100, "cluster": 3, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 20, "cluster": 4, "ax": 547, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 44, "cluster": 4, "ax": 0, "ay": 0, "dx": 7, "dy": 0},
+   {"gid": 75, "cluster": 6, "ax": 406, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 120, "cluster": 7, "ax": 492, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

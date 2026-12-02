@@ -1,0 +1,45 @@
+{
+ "id": "harfbuzz:shape/bengali/half-form-zwnj",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/bengali",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "half",
+  "zwnj"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansBengali-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Beng",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 23, "cluster": 0, "ax": 807, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 68, "cluster": 0, "ax": 0, "ay": 0, "dx": -393, "dy": 0},
+   {"gid": 5, "cluster": 2, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 38, "cluster": 3, "ax": 707, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
