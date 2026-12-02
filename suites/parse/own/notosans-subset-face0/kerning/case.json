@@ -12,7 +12,7 @@
   "harfbuzz": "15.0.0",
   "uharfbuzz": "0.57.0",
   "fonttools": "4.69.1",
-  "note": "advance of the left glyph, kern on minus kern off"
+  "note": "the font's pair value: GPOS kern x-advance of the first glyph (kern on minus kern off), or the legacy kern table value"
  },
  "operation": {
   "type": "parse",

@@ -159,7 +159,11 @@ func opShape(req *request) ([]byte, error) {
 		w.key("runs")
 		w.raw(`[`)
 		n := 0
-		for _, run := range onefont.NewShaper().ShapeRuns(string(text), font, runs, opts...) {
+		for sr, err := range onefont.NewShaper().ShapeRuns(string(text), font, runs, opts...) {
+			if err != nil {
+				return nil, err
+			}
+			run := sr.Run
 			if n > 0 {
 				w.raw(`,`)
 			}
