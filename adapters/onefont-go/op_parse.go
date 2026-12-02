@@ -17,6 +17,8 @@ type parseQueries struct {
 	Cmap     []int    `json:"cmap"`
 	Glyphs   []int    `json:"glyphs"`
 	Outlines []int    `json:"outlines"`
+	Advances []int    `json:"advances"`
+	Axes     bool     `json:"axes"`
 	Load     bool     `json:"load"`
 }
 
@@ -35,7 +37,8 @@ func parseError(err error) error {
 
 func opParse(req *request) ([]byte, error) {
 	var args struct {
-		Queries parseQueries `json:"queries"`
+		Queries    parseQueries       `json:"queries"`
+		Variations map[string]float64 `json:"variations"`
 	}
 	if err := req.decodeArgs(&args); err != nil {
 		return nil, err
@@ -46,6 +49,15 @@ func opParse(req *request) ([]byte, error) {
 	q := args.Queries
 	fo := req.Fonts[0]
 	face, err := onefont.Parse(fo.Data, onefont.WithFace(fo.Face))
+	if err != nil {
+		return nil, parseError(err)
+	}
+
+	var vars []onefont.Variation
+	for tag, v := range args.Variations {
+		vars = append(vars, onefont.Variation{Tag: onefont.MakeTag(tag), Value: v})
+	}
+	inst, err := face.Instance(vars...)
 	if err != nil {
 		return nil, parseError(err)
 	}
@@ -73,7 +85,7 @@ func opParse(req *request) ([]byte, error) {
 		w.raw("}")
 	}
 	if q.Metrics != nil {
-		m := face.Metrics()
+		m := inst.Metrics()
 		section("metrics")
 		w.raw("{")
 		for i, name := range q.Metrics {
@@ -87,6 +99,8 @@ func opParse(req *request) ([]byte, error) {
 					w.str("truetype")
 				case onefont.OutlineCFF:
 					w.str("cff")
+				case onefont.OutlineCFF2:
+					w.str("cff2")
 				default:
 					w.null()
 				}
@@ -167,6 +181,59 @@ func opParse(req *request) ([]byte, error) {
 		}
 		w.raw("}")
 	}
+	if q.Advances != nil {
+		section("advances")
+		w.raw("{")
+		for i, g := range q.Advances {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.key(strconv.Itoa(g))
+			w.int(inst.Advance(onefont.GlyphID(g)))
+		}
+		w.raw("}")
+	}
+	if q.Axes {
+		section("axes")
+		w.raw(`{"axes":[`)
+		for i, a := range face.Axes() {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.raw(`{"tag":`)
+			w.str(a.Tag.String())
+			w.raw(`,"name":`)
+			w.str(a.Name)
+			w.raw(`,"min":`)
+			w.num(a.Min)
+			w.raw(`,"default":`)
+			w.num(a.Default)
+			w.raw(`,"max":`)
+			w.num(a.Max)
+			w.raw(`,"hidden":`)
+			w.bool(a.Hidden)
+			w.raw("}")
+		}
+		w.raw(`],"instances":[`)
+		axes := face.Axes()
+		for i, ni := range face.NamedInstances() {
+			if i > 0 {
+				w.raw(",")
+			}
+			w.raw(`{"name":`)
+			w.str(ni.Name)
+			w.raw(`,"coordinates":{`)
+			for j, c := range ni.Coords {
+				if j > 0 {
+					w.raw(",")
+				}
+				w.key(axes[j].Tag.String())
+				w.num(c)
+			}
+			w.raw("}}")
+		}
+		w.raw("]}")
+	}
 	if q.Outlines != nil {
 		section("outlines")
 		w.raw("{")
@@ -175,7 +242,7 @@ func opParse(req *request) ([]byte, error) {
 				w.raw(",")
 			}
 			w.key(strconv.Itoa(g))
-			path, err := face.GlyphPath(onefont.GlyphID(g))
+			path, err := inst.GlyphPath(onefont.GlyphID(g))
 			if err != nil {
 				return nil, parseError(err)
 			}
@@ -214,3 +281,6 @@ func opParse(req *request) ([]byte, error) {
 	}
 	return w.b, nil
 }
+
+// num appends a JSON number, an integer when the value is one.
+func (w *jw) num(v float64) { w.b = strconv.AppendFloat(w.b, v, 'f', -1, 64) }
