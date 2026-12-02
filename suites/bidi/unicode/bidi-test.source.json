@@ -1,0 +1,9 @@
+{
+ "format": "bidi-test",
+ "suite": "bidi",
+ "prefix": "unicode",
+ "origin": "unicode",
+ "files": "BidiTest.txt",
+ "refs": ["https://www.unicode.org/reports/tr9/", "https://www.unicode.org/Public/17.0.0/ucd/BidiTest.txt"],
+ "provenance": {"url": "https://www.unicode.org/Public/17.0.0/ucd/BidiTest.txt", "ucd": "17.0.0", "licence": "Unicode License v3"}
+}
