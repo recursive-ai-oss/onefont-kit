@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosansmyanmar-subset-regular/metrics-line",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hhea"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansMyanmar-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "ed0de6dc79c4f9a52475bcb37e0c2c40c2c891d2f521080fef58f6603c170c03",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansMyanmar-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["ascender", "descender", "line_gap"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "ascender": 1324,
+   "descender": -860,
+   "line_gap": 0
+  }
+ }
+}

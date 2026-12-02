@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosans-shaping-subset/names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Shaping-Subset.ttf",
+  "face": 0,
+  "font_sha256": "dd2cb168a93c552483a5303d83f3c89a48bbe716303385fd926cb0aaf4854851",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Shaping-Subset.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "names": ["family", "subfamily", "full", "postscript"]
+   }
+  }
+ },
+ "expect": {
+  "names": {
+   "family": "Noto Sans",
+   "subfamily": "Regular",
+   "full": "Noto Sans Regular",
+   "postscript": "NotoSans-Regular"
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosanshebrew-subset-regular/metrics-core",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/head", "https://learn.microsoft.com/typography/opentype/spec/maxp"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansHebrew-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "89d6ab25fa70e547a1df87f769ab8142fde074124f877fc3e85d0daa80e1d898",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansHebrew-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "units_per_em": 1000,
+   "glyph_count": 146,
+   "outline_format": "truetype"
+  }
+ }
+}

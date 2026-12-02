@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/table-past-eof-glyf",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "hostile/table-past-eof-glyf.ttf",
+  "face": 0,
+  "font_sha256": "41b95df27ed5290c7a86133a8e9222a9d28694e4f2e22f94cc77473668993273",
+  "note": "the glyf directory entry's offset is past the end of the file",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/table-past-eof-glyf.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "error": "invalid-font"
+ }
+}

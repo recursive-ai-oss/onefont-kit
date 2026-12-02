@@ -5,6 +5,7 @@ Cases for font and text libraries, one directory per suite. See `docs/case-forma
 | Suite | Operation | Contents |
 |---|---|---|
 | `bidi` | `bidi` | the Unicode 17.0.0 `BidiTest.txt` and `BidiCharacterTest.txt` (`unicode/`, vendored) |
+| `parse` | `parse` | tables, metrics, names, cmap, advances and outlines of every font in `fonts/`, recorded from the font bytes (`own/`), and damaged fonts (`own/hostile/`) |
 
 ## Licences
 

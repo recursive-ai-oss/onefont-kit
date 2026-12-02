@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosansjavanese-subset-regular/metrics-core",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/head", "https://learn.microsoft.com/typography/opentype/spec/maxp"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansJavanese-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "600640c8d98dc19e95eb56d3222387cf4501f74112a186c4bd3f744244b6ff98",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansJavanese-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "units_per_em": 1000,
+   "glyph_count": 398,
+   "outline_format": "truetype"
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosansbalinese-subset-regular/metrics-core",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/head", "https://learn.microsoft.com/typography/opentype/spec/maxp"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansBalinese-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "a7af023b2c04d79928f7b9dc77a2ec6a51d1143e26decd531eac7d3281b950c4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansBalinese-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "units_per_em": 1000,
+   "glyph_count": 351,
+   "outline_format": "truetype"
+  }
+ }
+}

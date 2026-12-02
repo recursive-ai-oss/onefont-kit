@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosansmalayalam-subset-regular/metrics-core",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/head", "https://learn.microsoft.com/typography/opentype/spec/maxp"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansMalayalam-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "f6461ac28e67c771278039163d89bc91a14317f6c4d634f841f5443aeb05ac0d",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansMalayalam-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "units_per_em": 1000,
+   "glyph_count": 289,
+   "outline_format": "truetype"
+  }
+ }
+}

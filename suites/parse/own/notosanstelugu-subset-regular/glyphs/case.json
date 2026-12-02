@@ -1,0 +1,124 @@
+{
+ "id": "own:parse/notosanstelugu-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansTelugu-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "6287ae5123b64379f48b3b2ff99e8b5060c8f24409070618e45d4a75247b9540",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansTelugu-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 10, 21, 32, 43, 53, 63, 68, 74, 84, 94, 135, 203, 270, 338, 405, 473, 540, 596, 602, 608, 675, 743]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 283,
+    "lsb": 0
+   },
+   "10": {
+    "advance": 994,
+    "lsb": 30
+   },
+   "21": {
+    "advance": 522,
+    "lsb": 18
+   },
+   "32": {
+    "advance": 593,
+    "lsb": 35
+   },
+   "43": {
+    "advance": 750,
+    "lsb": 36
+   },
+   "53": {
+    "advance": 550,
+    "lsb": 29
+   },
+   "63": {
+    "advance": 400,
+    "lsb": -130
+   },
+   "68": {
+    "advance": 0,
+    "lsb": -456
+   },
+   "74": {
+    "advance": 760,
+    "lsb": 25
+   },
+   "84": {
+    "advance": 546,
+    "lsb": 14
+   },
+   "94": {
+    "advance": 489,
+    "lsb": 66
+   },
+   "135": {
+    "advance": 713,
+    "lsb": 29
+   },
+   "203": {
+    "advance": 733,
+    "lsb": 35
+   },
+   "270": {
+    "advance": 778,
+    "lsb": 36
+   },
+   "338": {
+    "advance": 593,
+    "lsb": 35
+   },
+   "405": {
+    "advance": 960,
+    "lsb": 25
+   },
+   "473": {
+    "advance": 0,
+    "lsb": -710
+   },
+   "540": {
+    "advance": 0,
+    "lsb": -698
+   },
+   "596": {
+    "advance": 572,
+    "lsb": 50
+   },
+   "602": {
+    "advance": 578,
+    "lsb": 91
+   },
+   "608": {
+    "advance": 812,
+    "lsb": 39
+   },
+   "675": {
+    "advance": 750,
+    "lsb": 36
+   },
+   "743": {
+    "advance": 510,
+    "lsb": 14
+   }
+  }
+ }
+}

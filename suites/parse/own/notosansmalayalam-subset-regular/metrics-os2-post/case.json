@@ -1,0 +1,37 @@
+{
+ "id": "own:parse/notosansmalayalam-subset-regular/metrics-os2-post",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/post"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansMalayalam-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "f6461ac28e67c771278039163d89bc91a14317f6c4d634f841f5443aeb05ac0d",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansMalayalam-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["weight", "underline_position", "underline_thickness", "strikeout_position", "strikeout_size", "x_height", "cap_height", "subscript_y_offset", "superscript_y_offset"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "weight": 400,
+   "underline_position": -100,
+   "underline_thickness": 50,
+   "strikeout_position": 332,
+   "strikeout_size": 50,
+   "x_height": 554,
+   "cap_height": 714,
+   "subscript_y_offset": 75,
+   "superscript_y_offset": 350
+  }
+ }
+}

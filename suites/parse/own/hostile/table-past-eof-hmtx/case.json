@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/table-past-eof-hmtx",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "hostile/table-past-eof-hmtx.ttf",
+  "face": 0,
+  "font_sha256": "21ea31ff72c5d6a1e6c7df10f4b3b5263e16ab9bc14fae5338fe8be6ab0ed701",
+  "note": "the hmtx directory entry's offset is past the end of the file",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/table-past-eof-hmtx.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "error": "invalid-font"
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "id": "own:parse/notosanshebrew-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansHebrew-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "89d6ab25fa70e547a1df87f769ab8142fde074124f877fc3e85d0daa80e1d898",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansHebrew-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 2, 3, 13, 23, 26, 40, 43, 53, 66, 76, 79, 92, 97, 103, 105, 110, 115, 119, 129, 132, 143, 145]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 632,
+    "lsb": 36
+   },
+   "2": {
+    "advance": 632,
+    "lsb": 36
+   },
+   "3": {
+    "advance": 643,
+    "lsb": 19
+   },
+   "13": {
+    "advance": 0,
+    "lsb": 55
+   },
+   "23": {
+    "advance": 620,
+    "lsb": 48
+   },
+   "26": {
+    "advance": 794,
+    "lsb": 33
+   },
+   "40": {
+    "advance": 627,
+    "lsb": 53
+   },
+   "43": {
+    "advance": 0,
+    "lsb": 55
+   },
+   "53": {
+    "advance": 522,
+    "lsb": 34
+   },
+   "66": {
+    "advance": 379,
+    "lsb": 48
+   },
+   "76": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "79": {
+    "advance": 0,
+    "lsb": 50
+   },
+   "92": {
+    "advance": 0,
+    "lsb": 54
+   },
+   "97": {
+    "advance": 0,
+    "lsb": 55
+   },
+   "103": {
+    "advance": 270,
+    "lsb": 0
+   },
+   "105": {
+    "advance": 685,
+    "lsb": 35
+   },
+   "110": {
+    "advance": 0,
+    "lsb": 51
+   },
+   "115": {
+    "advance": 0,
+    "lsb": -18
+   },
+   "119": {
+    "advance": 594,
+    "lsb": 48
+   },
+   "129": {
+    "advance": 679,
+    "lsb": 29
+   },
+   "132": {
+    "advance": 844,
+    "lsb": 38
+   },
+   "143": {
+    "advance": 330,
+    "lsb": 42
+   },
+   "145": {
+    "advance": 0,
+    "lsb": 50
+   }
+  }
+ }
+}

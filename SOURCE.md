@@ -5,6 +5,7 @@ beside it with the URL, the release and the SHA-256 of every file; a kit self-te
 
 - `suites/bidi/unicode/`: the Unicode Character Database 17.0.0 test files for the Unicode Bidirectional
   Algorithm (`BidiTest.txt`, `BidiCharacterTest.txt`).
+- `suites/parse/own/`: expectations recorded from the bytes of `fonts/` with uharfbuzz 0.57.0 (HarfBuzz 15.0.0) and fontTools 4.69.1 (`ttx`), both prebuilt wheels used as black boxes; see `docs/ops-parse.md`, Recording. Our own data, CC0.
 - `fonts/`: the shared font corpus, with its own `SOURCE.md` and licence texts (see `docs/case-format.md`).
 
 ## Unicode data files

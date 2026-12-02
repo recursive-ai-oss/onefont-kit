@@ -1,0 +1,124 @@
+{
+ "id": "own:parse/notosansdevanagari-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansDevanagari-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "cf3b1958603356ee3684e0297a8ac2d187a257da7952ba7821eabf0c71d3d488",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansDevanagari-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 15, 26, 35, 50, 62, 69, 100, 109, 125, 126, 143, 168, 187, 249, 311, 374, 436, 498, 560, 623, 671, 685]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "15": {
+    "advance": 1023,
+    "lsb": 29
+   },
+   "26": {
+    "advance": 1023,
+    "lsb": 29
+   },
+   "35": {
+    "advance": 0,
+    "lsb": -266
+   },
+   "50": {
+    "advance": 0,
+    "lsb": -467
+   },
+   "62": {
+    "advance": 756,
+    "lsb": 0
+   },
+   "69": {
+    "advance": 570,
+    "lsb": 0
+   },
+   "100": {
+    "advance": 202,
+    "lsb": 0
+   },
+   "109": {
+    "advance": 0,
+    "lsb": -178
+   },
+   "125": {
+    "advance": 426,
+    "lsb": 64
+   },
+   "126": {
+    "advance": 379,
+    "lsb": 194
+   },
+   "143": {
+    "advance": 0,
+    "lsb": -239
+   },
+   "168": {
+    "advance": 760,
+    "lsb": 0
+   },
+   "187": {
+    "advance": 350,
+    "lsb": 0
+   },
+   "249": {
+    "advance": 703,
+    "lsb": 46
+   },
+   "311": {
+    "advance": 533,
+    "lsb": 46
+   },
+   "374": {
+    "advance": 554,
+    "lsb": 0
+   },
+   "436": {
+    "advance": 531,
+    "lsb": 0
+   },
+   "498": {
+    "advance": 259,
+    "lsb": 0
+   },
+   "560": {
+    "advance": 259,
+    "lsb": 0
+   },
+   "623": {
+    "advance": 0,
+    "lsb": -395
+   },
+   "671": {
+    "advance": 510,
+    "lsb": 52
+   },
+   "685": {
+    "advance": 0,
+    "lsb": -338
+   }
+  }
+ }
+}

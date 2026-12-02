@@ -1,0 +1,37 @@
+{
+ "id": "own:parse/notosans-subset-face0/metrics-os2-post",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/post"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Subset.ttc",
+  "face": 0,
+  "font_sha256": "6644f4660a2482471b22bbe625c9f77e7081bc364807d3a483759156b3701df3",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Subset.ttc", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["weight", "underline_position", "underline_thickness", "strikeout_position", "strikeout_size", "x_height", "cap_height", "subscript_y_offset", "superscript_y_offset"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "weight": 400,
+   "underline_position": -100,
+   "underline_thickness": 50,
+   "strikeout_position": 322,
+   "strikeout_size": 50,
+   "x_height": 536,
+   "cap_height": 714,
+   "subscript_y_offset": 75,
+   "superscript_y_offset": 350
+  }
+ }
+}

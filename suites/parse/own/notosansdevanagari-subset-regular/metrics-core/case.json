@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosansdevanagari-subset-regular/metrics-core",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/head", "https://learn.microsoft.com/typography/opentype/spec/maxp"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansDevanagari-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "cf3b1958603356ee3684e0297a8ac2d187a257da7952ba7821eabf0c71d3d488",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansDevanagari-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "units_per_em": 1000,
+   "glyph_count": 686,
+   "outline_format": "truetype"
+  }
+ }
+}

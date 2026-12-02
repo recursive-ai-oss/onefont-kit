@@ -8,7 +8,7 @@ own pages replace as each suite lands.
 | Operation | Page | Suite |
 |---|---|---|
 | `bidi` | [ops-bidi.md](ops-bidi.md) | `bidi` |
-| `parse` | sketch below | `parse` |
+| `parse` | [ops-parse.md](ops-parse.md) | `parse` |
 | `shape` | sketch below | `shape` |
 | `segment` | sketch below | `segment` |
 | `fallback` | sketch below | `fallback` |
@@ -31,15 +31,6 @@ A case that names an operation with no handler is a load error.
 - Numbers are JSON integers; a judge rejects a float or a boolean where an integer is expected.
 
 ## Sketches
-
-### `parse`
-
-Input: one font (`fonts`, with its face index). Answer: a JSON summary of the face: the table tags it has;
-`head`, `hhea`, `OS/2` and `post` metrics; selected `name` records; the `cmap` lookups for the code points
-the case lists (`args`); and, for the glyph ids the case lists, advances and outlines as path commands
-(`M`, `L`, `Q`, `C`, `Z`) in font units. Expectations come from the OpenType specification applied to the
-bytes and from a reference shaper's black-box answers (nominal glyph, advances, extents, outlines). The
-whole summary is compared.
 
 ### `shape`
 

@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosanskannada-subset-regular/metrics-line",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hhea"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansKannada-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "e9f2cd5302598e669052e28fcfa1eed01984b964aeb093861a5ecb583876fa1e",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansKannada-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["ascender", "descender", "line_gap"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "ascender": 809,
+   "descender": -540,
+   "line_gap": 0
+  }
+ }
+}
