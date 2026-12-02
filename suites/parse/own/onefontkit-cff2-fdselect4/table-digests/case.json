@@ -1,0 +1,78 @@
+{
+ "id": "own:parse/onefontkit-cff2-fdselect4/table-digests",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2-FDSelect4.otf",
+  "face": 0,
+  "font_sha256": "dcba3a4eac8518dc5a2362a3f3916ce8138646bbc940573f5ade240b4fd1bbd4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "length and SHA-256 of each table as the directory states it, from the file bytes; HarfBuzz returns the same bytes"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2-FDSelect4.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "table_digests": ["CFF2", "HVAR", "OS/2", "STAT", "cmap", "fvar", "head", "hhea", "hmtx", "maxp", "name", "post", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "table_digests": {
+   "CFF2": {
+    "length": 441,
+    "sha256": "b55e12611008cd270e45f0a72fe89668ec3b27dadf249a564b36ec80e30667b5"
+   },
+   "HVAR": {
+    "length": 122,
+    "sha256": "7f51273ef14825643c50659545def5ceaf4be5d75435b727213332ed6527ad94"
+   },
+   "OS/2": {
+    "length": 96,
+    "sha256": "3dd0da940a6a3c4de8ac320b92d31effb457b0f2b882953bc263b8e760175254"
+   },
+   "STAT": {
+    "length": 36,
+    "sha256": "002526b846fde3b171db9cff36de1affe8fa8942a89c5a54fa42b7a1ae96cd07"
+   },
+   "cmap": {
+    "length": 62,
+    "sha256": "abecbc53a0eb2e90afaa2b1b029fc98ce764f23126ad0bd3a73407e52e80e0bb"
+   },
+   "fvar": {
+    "length": 92,
+    "sha256": "3a514fe5e8561f349784b8e40cfebb4961226752c92db57fa17fbc4c5c759627"
+   },
+   "head": {
+    "length": 54,
+    "sha256": "b5d838ae937d003bfb4dde13852a6857d40a763d6fd2cfc79f4a8fd6f3abf22e"
+   },
+   "hhea": {
+    "length": 36,
+    "sha256": "e665cde0eb0b37e1b184f30e62654cb914c30801180e3cc8ded8930379cec1c2"
+   },
+   "hmtx": {
+    "length": 24,
+    "sha256": "e5ab63ad577048c0f3dafa2b02954ee807595624cdf1f1a4c33d41934377a7c8"
+   },
+   "maxp": {
+    "length": 6,
+    "sha256": "1ca0f74a5c9c24add2cf85b8bcbf44676043813d22fc36558f6448714e60c81a"
+   },
+   "name": {
+    "length": 315,
+    "sha256": "1c05c21f3128ba1a7938cdff7717ddf02bdcfbfa33cd80b12f76a3c270a2a323"
+   },
+   "post": {
+    "length": 46,
+    "sha256": "33a21f40ea36770674a00aceaa30c33c06449dd6ba59da26c32cad483d6c5b35"
+   },
+   "ZZZZ": null
+  }
+ }
+}

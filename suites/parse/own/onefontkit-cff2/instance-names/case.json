@@ -1,0 +1,27 @@
+{
+ "id": "own:parse/onefontkit-cff2/instance-names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar", "https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2.otf",
+  "face": 0,
+  "font_sha256": "b33a84a3c43b948a76eb9732464e7b6fdba5d039134d9c51e9cfaec7f8afcb10",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "instance_names": true
+   }
+  }
+ },
+ "expect": {
+  "instance_names": [{"name": "Thin", "postscript_name": null}, {"name": "Regular", "postscript_name": null}, {"name": "Black", "postscript_name": null}]
+ }
+}

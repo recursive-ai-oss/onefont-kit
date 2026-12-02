@@ -1,0 +1,65 @@
+{
+ "id": "own:parse/onefontkit-cff2-fdselect4/wght-900",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar", "https://learn.microsoft.com/typography/opentype/spec/avar", "https://learn.microsoft.com/typography/opentype/spec/cff2", "https://learn.microsoft.com/typography/opentype/spec/hvar"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Cff2-FDSelect4.otf",
+  "face": 0,
+  "font_sha256": "dcba3a4eac8518dc5a2362a3f3916ce8138646bbc940573f5ade240b4fd1bbd4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "vsindex 0 data at the weight maximum"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Cff2-FDSelect4.otf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 900
+   },
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap", "underline_position", "underline_thickness", "strikeout_position", "strikeout_size", "x_height", "cap_height", "subscript_y_offset", "superscript_y_offset"],
+    "advances": [0, 1, 2, 3, 4, 5],
+    "outlines": [0, 1, 2, 3, 4, 5]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "units_per_em": 1000,
+   "glyph_count": 6,
+   "outline_format": "cff2",
+   "ascender": 800,
+   "descender": -200,
+   "line_gap": 0,
+   "underline_position": 0,
+   "underline_thickness": 0,
+   "strikeout_position": 0,
+   "strikeout_size": 0,
+   "x_height": 500,
+   "cap_height": 700,
+   "subscript_y_offset": 0,
+   "superscript_y_offset": 0
+  },
+  "advances": {
+   "0": 500,
+   "1": 405,
+   "2": 360,
+   "3": 430,
+   "4": 310,
+   "5": 360
+  },
+  "outlines": {
+   "0": [["M", 50, 0], ["L", 450, 0], ["L", 450, 700], ["L", 50, 700], ["Z"]],
+   "1": [["M", 0, 0], ["L", 345, 0], ["L", 345, 700], ["L", 0, 700], ["Z"]],
+   "2": [["M", 0, 0], ["L", 300, 0], ["L", 300, 700], ["L", 0, 700], ["Z"]],
+   "3": [["M", 0, 0], ["L", 330, 0], ["L", 370, 700], ["L", 0, 700], ["Z"]],
+   "4": [["M", 50, 0], ["L", 250, 0], ["L", 250, 500], ["L", 50, 500], ["Z"]],
+   "5": [["M", 0, 0], ["L", 300, 0], ["L", 300, 600], ["L", 0, 600], ["Z"]]
+  },
+  "outline_tolerance": 1
+ }
+}

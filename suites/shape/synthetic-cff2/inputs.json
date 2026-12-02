@@ -1,0 +1,76 @@
+{
+ "font": {
+  "path": "synthetic/OneFontKit-Cff2.otf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "witness": "instancer",
+ "tags": [
+  "variations"
+ ],
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/cff2",
+  "https://learn.microsoft.com/typography/opentype/spec/hvar",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar"
+ ],
+ "cases": [
+  {
+   "name": "default",
+   "text": "XYZWV",
+   "note": "the default instance"
+  },
+  {
+   "name": "wght-900",
+   "text": "XYZWV",
+   "note": "advances from HVAR at the weight maximum",
+   "variations": {
+    "wght": 900
+   }
+  },
+  {
+   "name": "wght-250",
+   "text": "XYZWV",
+   "note": "an intermediate light weight",
+   "variations": {
+    "wght": 250
+   }
+  },
+  {
+   "name": "wdth-75",
+   "text": "XYZWV",
+   "note": "the width minimum",
+   "variations": {
+    "wdth": 75
+   }
+  },
+  {
+   "name": "wdth-125",
+   "text": "XYZWV",
+   "note": "the width maximum",
+   "variations": {
+    "wdth": 125
+   }
+  },
+  {
+   "name": "wght-900-wdth-125",
+   "text": "XYZWV",
+   "note": "both axes at their maximum",
+   "variations": {
+    "wght": 900,
+    "wdth": 125
+   }
+  },
+  {
+   "name": "wght-300-wdth-90",
+   "text": "VWZYX",
+   "note": "both axes off the corners, reversed text",
+   "variations": {
+    "wght": 300,
+    "wdth": 90
+   }
+  }
+ ]
+}

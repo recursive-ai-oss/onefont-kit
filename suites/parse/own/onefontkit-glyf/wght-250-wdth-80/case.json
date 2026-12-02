@@ -1,0 +1,80 @@
+{
+ "id": "own:parse/onefontkit-glyf/wght-250-wdth-80",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar", "https://learn.microsoft.com/typography/opentype/spec/avar", "https://learn.microsoft.com/typography/opentype/spec/gvar", "https://learn.microsoft.com/typography/opentype/spec/hvar", "https://learn.microsoft.com/typography/opentype/spec/mvar"],
+ "tags": [],
+ "provenance": {
+  "font": "synthetic/OneFontKit-Glyf.ttf",
+  "face": 0,
+  "font_sha256": "0f99bafd418f9e50454e239485d3f0cb10beb3e716adfb62521d5e2f2b9f0682",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "note": "both axes below the default"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "synthetic/OneFontKit-Glyf.ttf", "face": 0}],
+  "args": {
+   "variations": {
+    "wght": 250,
+    "wdth": 80
+   },
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap", "underline_position", "underline_thickness", "strikeout_position", "strikeout_size", "x_height", "cap_height", "subscript_y_offset", "superscript_y_offset"],
+    "advances": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "units_per_em": 1000,
+   "glyph_count": 13,
+   "outline_format": "truetype",
+   "ascender": 763,
+   "descender": -219,
+   "line_gap": 66,
+   "underline_position": -94,
+   "underline_thickness": 42,
+   "strikeout_position": 269,
+   "strikeout_size": 46,
+   "x_height": 486,
+   "cap_height": 689,
+   "subscript_y_offset": 133,
+   "superscript_y_offset": 470
+  },
+  "advances": {
+   "0": 400,
+   "1": 225,
+   "2": 452,
+   "3": 202,
+   "4": 435,
+   "5": 412,
+   "6": 448,
+   "7": 468,
+   "8": 403,
+   "9": 428,
+   "10": 240,
+   "11": 0,
+   "12": 452
+  },
+  "outlines": {
+   "0": [["M", 40.4, 0], ["L", 360.401, 0], ["L", 360.401, 700], ["L", 40.4, 700], ["Z"]],
+   "1": [],
+   "2": [["M", 25, 0], ["L", 138.001, 0], ["L", 172.001, 160], ["L", 331.001, 160], ["L", 362.001, 0], ["L", 484.002, 0], ["L", 285.001, 682], ["L", 227.001, 682], ["Z"]],
+   "3": [["M", 63, 0], ["L", 104, 0], ["L", 145.001, 0], ["L", 145.001, 350], ["L", 145.001, 700], ["L", 104, 700], ["L", 63, 700], ["L", 63, 350], ["Z"]],
+   "4": [["M", 67.6, 0], ["L", 388.002, 0], ["L", 388.002, 700], ["L", 67.6, 700], ["Z"]],
+   "5": [["M", 25, 615], ["L", 25, 700], ["L", 423.002, 700], ["L", 423.002, 615], ["L", 246.001, 615], ["L", 246.001, 0], ["L", 202.001, 0], ["L", 202.001, 615], ["Z"]],
+   "6": [["M", 14.4, 700], ["L", 99.107, 700], ["L", 247.601, 91], ["L", 397.108, 700], ["L", 482.402, 700], ["L", 290.401, 0], ["L", 206.401, 0], ["Z"]],
+   "7": [["M", 32.6, 0], ["L", 145.601, 0], ["L", 179.601, 140], ["L", 338.601, 140], ["L", 369.601, 0], ["L", 491.602, 0], ["L", 261.401, 722], ["Z"]],
+   "8": [["M", 67.6, 0], ["L", 372.001, 0], ["L", 372.001, 740], ["L", 67.6, 740], ["Z"]],
+   "9": [["M", 25, 635], ["L", 25, 720], ["L", 439.002, 720], ["L", 439.002, 635], ["L", 246.001, 635], ["L", 246.001, 0], ["L", 202.001, 0], ["L", 202.001, 635], ["Z"]],
+   "10": [["M", 48, 0], ["L", 119, 0], ["L", 183.001, 150], ["L", 119.6, 150], ["Z"]],
+   "11": [["M", -192.001, 720], ["L", -121, 720], ["L", -57, 870], ["L", -119.6, 870], ["Z"]],
+   "12": [["M", 25, 0], ["L", 138.001, 0], ["L", 172.001, 160], ["L", 331.001, 160], ["L", 362.001, 0], ["L", 484.002, 0], ["L", 285.001, 682], ["L", 227.001, 682], ["Z"], ["M", 192.001, 619], ["L", 263.001, 619], ["L", 327.001, 769], ["L", 263.601, 769], ["Z"]]
+  },
+  "outline_tolerance": 1
+ }
+}
