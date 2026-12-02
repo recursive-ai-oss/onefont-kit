@@ -1,0 +1,42 @@
+{
+ "id": "harfbuzz:shape/oriya/seed-l02-w07",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/oriya",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "seed"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+  "seed": "tests/testdata/complex/oriya.txt line 2"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansOriya-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Orya",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 12, "cluster": 0, "ax": 809, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/sinhala/reph-prebase-matra",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/sinhala",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "tags": [
+  "reph",
+  "matra"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansSinhala-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Sinh",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 151, "cluster": 0, "ax": 690, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 21, "cluster": 2, "ax": 1007, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 86, "cluster": 2, "ax": 0, "ay": 0, "dx": -642, "dy": 0}
+  ]
+ }
+}

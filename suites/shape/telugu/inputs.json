@@ -1,0 +1,1346 @@
+{
+ "font": {
+  "path": "NotoSansTelugu-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Telu",
+ "language": null,
+ "features": [],
+ "tags": [
+  "indic",
+  "telugu"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/telugu",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-l01-w01",
+   "codepoints": [
+    3093
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w02",
+   "codepoints": [
+    3093,
+    3134
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w03",
+   "codepoints": [
+    3093,
+    3135
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w04",
+   "codepoints": [
+    3093,
+    3136
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w05",
+   "codepoints": [
+    3093,
+    3137
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w06",
+   "codepoints": [
+    3093,
+    3138
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w07",
+   "codepoints": [
+    3093,
+    3139
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w08",
+   "codepoints": [
+    3093,
+    3142
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w09",
+   "codepoints": [
+    3093,
+    3143
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w10",
+   "codepoints": [
+    3093,
+    3144
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w11",
+   "codepoints": [
+    3093,
+    3146
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w12",
+   "codepoints": [
+    3093,
+    3147
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w13",
+   "codepoints": [
+    3093,
+    3148
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w14",
+   "codepoints": [
+    3093,
+    3074
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w15",
+   "codepoints": [
+    3093,
+    3075
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w16",
+   "codepoints": [
+    3093,
+    3073
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w01",
+   "codepoints": [
+    3077
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w02",
+   "codepoints": [
+    3078
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w03",
+   "codepoints": [
+    3079
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w04",
+   "codepoints": [
+    3080
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w05",
+   "codepoints": [
+    3081
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w06",
+   "codepoints": [
+    3082
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w07",
+   "codepoints": [
+    3083
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w08",
+   "codepoints": [
+    3086
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w09",
+   "codepoints": [
+    3087
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w10",
+   "codepoints": [
+    3088
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w11",
+   "codepoints": [
+    3090
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w12",
+   "codepoints": [
+    3091
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w13",
+   "codepoints": [
+    3092
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w14",
+   "codepoints": [
+    3077,
+    3074
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w01",
+   "codepoints": [
+    3093,
+    3149,
+    3093
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w02",
+   "codepoints": [
+    3093,
+    3149,
+    3127
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w03",
+   "codepoints": [
+    3093,
+    3149,
+    3127,
+    3135
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w04",
+   "codepoints": [
+    3093,
+    3149,
+    3120
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w05",
+   "codepoints": [
+    3093,
+    3149,
+    3120,
+    3135
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w06",
+   "codepoints": [
+    3093,
+    3149,
+    3120,
+    3144
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w07",
+   "codepoints": [
+    3120,
+    3149,
+    3093
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w08",
+   "codepoints": [
+    3120,
+    3149,
+    3093,
+    3135
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w09",
+   "codepoints": [
+    3120,
+    3149,
+    3093,
+    3149,
+    3127
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w10",
+   "codepoints": [
+    3108,
+    3149,
+    3120
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w11",
+   "codepoints": [
+    3126,
+    3149,
+    3120
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w12",
+   "codepoints": [
+    3126,
+    3149,
+    3120,
+    3136
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w13",
+   "codepoints": [
+    3128,
+    3149,
+    3108
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w14",
+   "codepoints": [
+    3128,
+    3149,
+    3108,
+    3149,
+    3120
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w15",
+   "codepoints": [
+    3128,
+    3149,
+    3108,
+    3149,
+    3120,
+    3136
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w16",
+   "codepoints": [
+    3112,
+    3149,
+    3112
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w17",
+   "codepoints": [
+    3123,
+    3149,
+    3123
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w18",
+   "codepoints": [
+    3103,
+    3149,
+    3103
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w19",
+   "codepoints": [
+    3107,
+    3149,
+    3105
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w02",
+   "codepoints": [
+    3093,
+    3140
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w03",
+   "codepoints": [
+    3093,
+    3149,
+    3093,
+    3146
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w04",
+   "codepoints": [
+    3114,
+    3149,
+    3120
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w05",
+   "codepoints": [
+    3110,
+    3149,
+    3120
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w06",
+   "codepoints": [
+    3111,
+    3149,
+    3125
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w07",
+   "codepoints": [
+    3129,
+    3149,
+    3118
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w01",
+   "codepoints": [
+    3142
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w02",
+   "codepoints": [
+    3143
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w03",
+   "codepoints": [
+    3144
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w04",
+   "codepoints": [
+    3146
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w05",
+   "codepoints": [
+    3147
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w06",
+   "codepoints": [
+    3148
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w07",
+   "codepoints": [
+    3149
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w08",
+   "codepoints": [
+    3134
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w09",
+   "codepoints": [
+    3135
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w10",
+   "codepoints": [
+    3074
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w01",
+   "codepoints": [
+    160,
+    3142
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w02",
+   "codepoints": [
+    9676,
+    3147
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w01",
+   "codepoints": [
+    3108,
+    3142,
+    3122,
+    3137,
+    3095,
+    3137
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w02",
+   "codepoints": [
+    3117,
+    3134,
+    3127
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w03",
+   "codepoints": [
+    3108,
+    3142,
+    3122,
+    3074,
+    3095,
+    3134,
+    3107
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w04",
+   "codepoints": [
+    3078,
+    3074,
+    3111,
+    3149,
+    3120
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w05",
+   "codepoints": [
+    3114,
+    3149,
+    3120,
+    3110,
+    3143,
+    3126,
+    3149
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w06",
+   "codepoints": [
+    3128,
+    3149,
+    3125,
+    3134,
+    3108,
+    3074,
+    3108,
+    3149,
+    3120,
+    3149,
+    3119,
+    3074
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l08-w01",
+   "codepoints": [
+    3175,
+    3176,
+    3177
+   ],
+   "seed": "tests/testdata/complex/telugu.txt line 8",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "reph-two-consonants",
+   "codepoints": [
+    3120,
+    3149,
+    3093,
+    3149,
+    3108
+   ],
+   "tags": [
+    "reph",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "reph-zwj",
+   "codepoints": [
+    3120,
+    3149,
+    8205,
+    3093
+   ],
+   "tags": [
+    "reph",
+    "zwj"
+   ]
+  },
+  {
+   "name": "reph-zwnj",
+   "codepoints": [
+    3120,
+    3149,
+    8204,
+    3093
+   ],
+   "tags": [
+    "reph",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "reph-only",
+   "codepoints": [
+    3120,
+    3149
+   ],
+   "tags": [
+    "reph"
+   ]
+  },
+  {
+   "name": "reph-off",
+   "codepoints": [
+    3120,
+    3149,
+    3093
+   ],
+   "tags": [
+    "reph",
+    "feature-off"
+   ],
+   "features": [
+    "-rphf"
+   ]
+  },
+  {
+   "name": "half-form",
+   "codepoints": [
+    3093,
+    3149,
+    3108
+   ],
+   "tags": [
+    "half"
+   ]
+  },
+  {
+   "name": "half-form-off",
+   "codepoints": [
+    3093,
+    3149,
+    3108
+   ],
+   "tags": [
+    "half",
+    "feature-off"
+   ],
+   "features": [
+    "-half"
+   ]
+  },
+  {
+   "name": "half-form-zwj",
+   "codepoints": [
+    3093,
+    3149,
+    8205,
+    3108
+   ],
+   "tags": [
+    "half",
+    "zwj"
+   ]
+  },
+  {
+   "name": "half-form-zwnj",
+   "codepoints": [
+    3093,
+    3149,
+    8204,
+    3108
+   ],
+   "tags": [
+    "half",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "trailing-virama",
+   "codepoints": [
+    3093,
+    3149
+   ],
+   "tags": [
+    "virama"
+   ]
+  },
+  {
+   "name": "virama-zwj-final",
+   "codepoints": [
+    3093,
+    3149,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "virama-zwnj-final",
+   "codepoints": [
+    3093,
+    3149,
+    8204
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "below-base-ya",
+   "codepoints": [
+    3093,
+    3149,
+    3119
+   ],
+   "tags": [
+    "post-base"
+   ]
+  },
+  {
+   "name": "below-base-va",
+   "codepoints": [
+    3093,
+    3149,
+    3125
+   ],
+   "tags": [
+    "below-base"
+   ]
+  },
+  {
+   "name": "below-base-ra-matra",
+   "codepoints": [
+    3093,
+    3149,
+    3120,
+    3137
+   ],
+   "tags": [
+    "below-base",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-three",
+   "codepoints": [
+    3093,
+    3149,
+    3108,
+    3149,
+    3120
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-prebase-matra",
+   "codepoints": [
+    3093,
+    3149,
+    3108,
+    3135
+   ],
+   "tags": [
+    "conjunct",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-cjct-off",
+   "codepoints": [
+    3093,
+    3149,
+    3108
+   ],
+   "tags": [
+    "conjunct",
+    "feature-off"
+   ],
+   "features": [
+    "-cjct",
+    "-half",
+    "-akhn"
+   ]
+  },
+  {
+   "name": "conjunct-blwf-off",
+   "codepoints": [
+    3093,
+    3149,
+    3120
+   ],
+   "tags": [
+    "below-base",
+    "feature-off"
+   ],
+   "features": [
+    "-blwf",
+    "-vatu"
+   ]
+  },
+  {
+   "name": "nukta",
+   "codepoints": [
+    3093,
+    3132
+   ],
+   "tags": [
+    "nukta"
+   ]
+  },
+  {
+   "name": "nukta-matra",
+   "codepoints": [
+    3093,
+    3132,
+    3135
+   ],
+   "tags": [
+    "nukta",
+    "matra"
+   ]
+  },
+  {
+   "name": "nukta-conjunct",
+   "codepoints": [
+    3093,
+    3132,
+    3149,
+    3108
+   ],
+   "tags": [
+    "nukta",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "nukta-ccmp-off",
+   "codepoints": [
+    3093,
+    3132
+   ],
+   "tags": [
+    "nukta",
+    "feature-off"
+   ],
+   "features": [
+    "-ccmp",
+    "-nukt"
+   ]
+  },
+  {
+   "name": "broken-after-space",
+   "codepoints": [
+    32,
+    3134
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-after-nbsp",
+   "codepoints": [
+    160,
+    3135
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-after-dotted-circle",
+   "codepoints": [
+    9676,
+    3135
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-nbsp-virama-ra",
+   "codepoints": [
+    160,
+    3149,
+    3120
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "joiner-alone",
+   "codepoints": [
+    8205,
+    3093
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "joiner-after-consonant",
+   "codepoints": [
+    3093,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "non-joiner-after-consonant",
+   "codepoints": [
+    3093,
+    8204,
+    3093
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "two-syllables",
+   "codepoints": [
+    3093,
+    3135,
+    3108,
+    3134
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "syllable-run",
+   "codepoints": [
+    3093,
+    3134,
+    3108,
+    3135,
+    3120,
+    3137,
+    3093,
+    3074
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "marks-off",
+   "codepoints": [
+    3093,
+    3137,
+    3074
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-mark",
+    "-mkmk",
+    "-abvm",
+    "-blwm"
+   ]
+  },
+  {
+   "name": "kern-off",
+   "codepoints": [
+    3093,
+    3135,
+    3108,
+    3134
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-kern",
+    "-dist"
+   ]
+  },
+  {
+   "name": "rra-below",
+   "codepoints": [
+    3093,
+    3149,
+    3121
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "length-mark",
+   "codepoints": [
+    3093,
+    3157
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "ai-length-mark",
+   "codepoints": [
+    3093,
+    3158
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "nga-conjunct",
+   "codepoints": [
+    3097,
+    3149,
+    3093
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  }
+ ]
+}

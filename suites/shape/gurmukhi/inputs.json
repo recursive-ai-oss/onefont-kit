@@ -1,0 +1,1131 @@
+{
+ "font": {
+  "path": "NotoSansGurmukhi-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Guru",
+ "language": null,
+ "features": [],
+ "tags": [
+  "indic",
+  "gurmukhi"
+ ],
+ "revision": "a1a41f3335345f2cae2ea82a10c50a1d625dcc86",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/gurmukhi",
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos"
+ ],
+ "cases": [
+  {
+   "name": "seed-l01-w01",
+   "codepoints": [
+    2581
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w02",
+   "codepoints": [
+    2581,
+    2622
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w03",
+   "codepoints": [
+    2581,
+    2623
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w04",
+   "codepoints": [
+    2581,
+    2624
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w05",
+   "codepoints": [
+    2581,
+    2625
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w06",
+   "codepoints": [
+    2581,
+    2626
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w07",
+   "codepoints": [
+    2581,
+    2631
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w08",
+   "codepoints": [
+    2581,
+    2632
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w09",
+   "codepoints": [
+    2581,
+    2635
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w10",
+   "codepoints": [
+    2581,
+    2636
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w11",
+   "codepoints": [
+    2581,
+    2562
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w12",
+   "codepoints": [
+    2581,
+    2672
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w13",
+   "codepoints": [
+    2581,
+    2563
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w14",
+   "codepoints": [
+    2581,
+    2673
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w15",
+   "codepoints": [
+    2581,
+    2673,
+    2581
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l01-w16",
+   "codepoints": [
+    2581,
+    2620
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 1",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w01",
+   "codepoints": [
+    2565
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w02",
+   "codepoints": [
+    2566
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w03",
+   "codepoints": [
+    2567
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w04",
+   "codepoints": [
+    2568
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w05",
+   "codepoints": [
+    2569
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w06",
+   "codepoints": [
+    2570
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w07",
+   "codepoints": [
+    2575
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w08",
+   "codepoints": [
+    2576
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w09",
+   "codepoints": [
+    2579
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w10",
+   "codepoints": [
+    2580
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l02-w11",
+   "codepoints": [
+    2565,
+    2562
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 2",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w01",
+   "codepoints": [
+    2602,
+    2637,
+    2608
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w02",
+   "codepoints": [
+    2602,
+    2637,
+    2608,
+    2623
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w03",
+   "codepoints": [
+    2616,
+    2637,
+    2613
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w04",
+   "codepoints": [
+    2617,
+    2637,
+    2606
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w05",
+   "codepoints": [
+    2608,
+    2637,
+    2581
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w06",
+   "codepoints": [
+    2581,
+    2637,
+    2617
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w07",
+   "codepoints": [
+    2598,
+    2637,
+    2608
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w08",
+   "codepoints": [
+    2581,
+    2637,
+    2608
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w09",
+   "codepoints": [
+    2581,
+    2637,
+    2607
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w10",
+   "codepoints": [
+    2616,
+    2637,
+    2596
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w11",
+   "codepoints": [
+    2616,
+    2620
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w12",
+   "codepoints": [
+    2582,
+    2620
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w13",
+   "codepoints": [
+    2583,
+    2620
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w14",
+   "codepoints": [
+    2588,
+    2620
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w15",
+   "codepoints": [
+    2603,
+    2620
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l03-w16",
+   "codepoints": [
+    2610,
+    2620
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 3",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w01",
+   "codepoints": [
+    2623
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w02",
+   "codepoints": [
+    2562
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w03",
+   "codepoints": [
+    2637
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l04-w04",
+   "codepoints": [
+    2622
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 4",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w01",
+   "codepoints": [
+    160,
+    2623
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l05-w02",
+   "codepoints": [
+    9676,
+    2631
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 5",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w01",
+   "codepoints": [
+    2602,
+    2672,
+    2588,
+    2622,
+    2604,
+    2624
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w02",
+   "codepoints": [
+    2605,
+    2622,
+    2616,
+    2620,
+    2622
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w03",
+   "codepoints": [
+    2616,
+    2596,
+    2623
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w04",
+   "codepoints": [
+    2616,
+    2637,
+    2608,
+    2624
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w05",
+   "codepoints": [
+    2565,
+    2581,
+    2622,
+    2610
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w06",
+   "codepoints": [
+    2583,
+    2625,
+    2608,
+    2606,
+    2625,
+    2582,
+    2624
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l06-w07",
+   "codepoints": [
+    2602,
+    2637,
+    2608,
+    2631,
+    2606
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 6",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "seed-l07-w01",
+   "codepoints": [
+    2663,
+    2664,
+    2665
+   ],
+   "seed": "tests/testdata/complex/gurmukhi.txt line 7",
+   "tags": [
+    "seed"
+   ]
+  },
+  {
+   "name": "sign-candrabindu",
+   "codepoints": [
+    2581,
+    2561
+   ],
+   "tags": [
+    "sign"
+   ]
+  },
+  {
+   "name": "reph-prebase-matra",
+   "codepoints": [
+    2608,
+    2637,
+    2581,
+    2623
+   ],
+   "tags": [
+    "reph",
+    "matra"
+   ]
+  },
+  {
+   "name": "reph-two-consonants",
+   "codepoints": [
+    2608,
+    2637,
+    2581,
+    2637,
+    2596
+   ],
+   "tags": [
+    "reph",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "reph-zwj",
+   "codepoints": [
+    2608,
+    2637,
+    8205,
+    2581
+   ],
+   "tags": [
+    "reph",
+    "zwj"
+   ]
+  },
+  {
+   "name": "reph-zwnj",
+   "codepoints": [
+    2608,
+    2637,
+    8204,
+    2581
+   ],
+   "tags": [
+    "reph",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "reph-only",
+   "codepoints": [
+    2608,
+    2637
+   ],
+   "tags": [
+    "reph"
+   ]
+  },
+  {
+   "name": "reph-off",
+   "codepoints": [
+    2608,
+    2637,
+    2581
+   ],
+   "tags": [
+    "reph",
+    "feature-off"
+   ],
+   "features": [
+    "-rphf"
+   ]
+  },
+  {
+   "name": "half-form",
+   "codepoints": [
+    2581,
+    2637,
+    2596
+   ],
+   "tags": [
+    "half"
+   ]
+  },
+  {
+   "name": "half-form-off",
+   "codepoints": [
+    2581,
+    2637,
+    2596
+   ],
+   "tags": [
+    "half",
+    "feature-off"
+   ],
+   "features": [
+    "-half"
+   ]
+  },
+  {
+   "name": "half-form-zwj",
+   "codepoints": [
+    2581,
+    2637,
+    8205,
+    2596
+   ],
+   "tags": [
+    "half",
+    "zwj"
+   ]
+  },
+  {
+   "name": "half-form-zwnj",
+   "codepoints": [
+    2581,
+    2637,
+    8204,
+    2596
+   ],
+   "tags": [
+    "half",
+    "zwnj"
+   ]
+  },
+  {
+   "name": "trailing-virama",
+   "codepoints": [
+    2581,
+    2637
+   ],
+   "tags": [
+    "virama"
+   ]
+  },
+  {
+   "name": "virama-zwj-final",
+   "codepoints": [
+    2581,
+    2637,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "virama-zwnj-final",
+   "codepoints": [
+    2581,
+    2637,
+    8204
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "below-base-va",
+   "codepoints": [
+    2581,
+    2637,
+    2613
+   ],
+   "tags": [
+    "below-base"
+   ]
+  },
+  {
+   "name": "below-base-ra-matra",
+   "codepoints": [
+    2581,
+    2637,
+    2608,
+    2625
+   ],
+   "tags": [
+    "below-base",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-three",
+   "codepoints": [
+    2581,
+    2637,
+    2596,
+    2637,
+    2608
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-prebase-matra",
+   "codepoints": [
+    2581,
+    2637,
+    2596,
+    2623
+   ],
+   "tags": [
+    "conjunct",
+    "matra"
+   ]
+  },
+  {
+   "name": "conjunct-cjct-off",
+   "codepoints": [
+    2581,
+    2637,
+    2596
+   ],
+   "tags": [
+    "conjunct",
+    "feature-off"
+   ],
+   "features": [
+    "-cjct",
+    "-half",
+    "-akhn"
+   ]
+  },
+  {
+   "name": "conjunct-blwf-off",
+   "codepoints": [
+    2581,
+    2637,
+    2608
+   ],
+   "tags": [
+    "below-base",
+    "feature-off"
+   ],
+   "features": [
+    "-blwf",
+    "-vatu"
+   ]
+  },
+  {
+   "name": "nukta-matra",
+   "codepoints": [
+    2581,
+    2620,
+    2623
+   ],
+   "tags": [
+    "nukta",
+    "matra"
+   ]
+  },
+  {
+   "name": "nukta-conjunct",
+   "codepoints": [
+    2581,
+    2620,
+    2637,
+    2596
+   ],
+   "tags": [
+    "nukta",
+    "conjunct"
+   ]
+  },
+  {
+   "name": "nukta-ccmp-off",
+   "codepoints": [
+    2581,
+    2620
+   ],
+   "tags": [
+    "nukta",
+    "feature-off"
+   ],
+   "features": [
+    "-ccmp",
+    "-nukt"
+   ]
+  },
+  {
+   "name": "broken-after-space",
+   "codepoints": [
+    32,
+    2622
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-after-dotted-circle",
+   "codepoints": [
+    9676,
+    2623
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-nbsp-virama-ra",
+   "codepoints": [
+    160,
+    2637,
+    2608
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "joiner-alone",
+   "codepoints": [
+    8205,
+    2581
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "joiner-after-consonant",
+   "codepoints": [
+    2581,
+    8205
+   ],
+   "tags": [
+    "zwj"
+   ]
+  },
+  {
+   "name": "non-joiner-after-consonant",
+   "codepoints": [
+    2581,
+    8204,
+    2581
+   ],
+   "tags": [
+    "zwnj"
+   ]
+  },
+  {
+   "name": "two-syllables",
+   "codepoints": [
+    2581,
+    2623,
+    2596,
+    2622
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "syllable-run",
+   "codepoints": [
+    2581,
+    2622,
+    2596,
+    2623,
+    2608,
+    2625,
+    2581,
+    2562
+   ],
+   "tags": [
+    "syllable"
+   ]
+  },
+  {
+   "name": "marks-off",
+   "codepoints": [
+    2581,
+    2625,
+    2562
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-mark",
+    "-mkmk",
+    "-abvm",
+    "-blwm"
+   ]
+  },
+  {
+   "name": "kern-off",
+   "codepoints": [
+    2581,
+    2623,
+    2596,
+    2622
+   ],
+   "tags": [
+    "feature-off"
+   ],
+   "features": [
+    "-kern",
+    "-dist"
+   ]
+  },
+  {
+   "name": "addak",
+   "codepoints": [
+    2673,
+    2581
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "udaat",
+   "codepoints": [
+    2581,
+    2641
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "ra-below-matra",
+   "codepoints": [
+    2581,
+    2637,
+    2608,
+    2623
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  },
+  {
+   "name": "ura-ayra",
+   "codepoints": [
+    2675,
+    2565,
+    2565,
+    2622,
+    2565,
+    2632
+   ],
+   "tags": [
+    "script-specific"
+   ]
+  }
+ ]
+}
