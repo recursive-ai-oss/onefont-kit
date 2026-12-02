@@ -1,0 +1,116 @@
+{
+ "id": "own:parse/notosansbatak-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansBatak-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "07586c8b979768561390f8db42ea5796f9985e4c1e2e4f9c66dc22dec49ecb3b",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansBatak-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 6, 8, 13, 15, 21, 23, 31, 39, 41, 46, 51, 54, 58, 62, 64, 69, 70, 77, 82, 85]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 500,
+    "lsb": 63
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "6": {
+    "advance": 594,
+    "lsb": 48
+   },
+   "8": {
+    "advance": 1126,
+    "lsb": 54
+   },
+   "13": {
+    "advance": 1058,
+    "lsb": 54
+   },
+   "15": {
+    "advance": 1080,
+    "lsb": 68
+   },
+   "21": {
+    "advance": 990,
+    "lsb": 54
+   },
+   "23": {
+    "advance": 956,
+    "lsb": 54
+   },
+   "31": {
+    "advance": 1056,
+    "lsb": 54
+   },
+   "39": {
+    "advance": 953,
+    "lsb": 63
+   },
+   "41": {
+    "advance": 1054,
+    "lsb": 39
+   },
+   "46": {
+    "advance": 801,
+    "lsb": 68
+   },
+   "51": {
+    "advance": 1056,
+    "lsb": 54
+   },
+   "54": {
+    "advance": 1070,
+    "lsb": 54
+   },
+   "58": {
+    "advance": 1056,
+    "lsb": 54
+   },
+   "62": {
+    "advance": 990,
+    "lsb": 68
+   },
+   "64": {
+    "advance": 913,
+    "lsb": 54
+   },
+   "69": {
+    "advance": 483,
+    "lsb": 15
+   },
+   "70": {
+    "advance": 327,
+    "lsb": 15
+   },
+   "77": {
+    "advance": 0,
+    "lsb": -143
+   },
+   "82": {
+    "advance": 1107,
+    "lsb": 112
+   },
+   "85": {
+    "advance": 0,
+    "lsb": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "harfbuzz:shape/chakma/conjunct-triple",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "conjunct"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansChakma-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Cakm",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 33, "cluster": 0, "ax": 988, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 127, "cluster": 0, "ax": 0, "ay": 0, "dx": -263, "dy": 0},
+   {"gid": 141, "cluster": 0, "ax": 0, "ay": 0, "dx": -167, "dy": -360}
+  ]
+ }
+}

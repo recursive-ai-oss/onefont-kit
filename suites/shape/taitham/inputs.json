@@ -1,0 +1,513 @@
+{
+ "font": {
+  "path": "NotoSansTaiTham-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Lana",
+ "language": null,
+ "features": [],
+ "tags": [
+  "taitham",
+  "use"
+ ],
+ "revision": null,
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "cases": [
+  {
+   "name": "consonant-1a20",
+   "codepoints": [
+    6688
+   ],
+   "tags": [
+    "cluster"
+   ]
+  },
+  {
+   "name": "consonant-1a21",
+   "codepoints": [
+    6689
+   ],
+   "tags": [
+    "cluster"
+   ]
+  },
+  {
+   "name": "consonant-1a26",
+   "codepoints": [
+    6694
+   ],
+   "tags": [
+    "cluster"
+   ]
+  },
+  {
+   "name": "consonant-1a45",
+   "codepoints": [
+    6725
+   ],
+   "tags": [
+    "cluster"
+   ]
+  },
+  {
+   "name": "consonant-vowel-1a20-1a63",
+   "codepoints": [
+    6688,
+    6755
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-1a20-1a64",
+   "codepoints": [
+    6688,
+    6756
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-1a20-1a69",
+   "codepoints": [
+    6688,
+    6761
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-1a20-1a6e",
+   "codepoints": [
+    6688,
+    6766
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-1a20-1a72",
+   "codepoints": [
+    6688,
+    6770
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-vowel-1a20-1a75",
+   "codepoints": [
+    6688,
+    6773
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-two-vowels-1a21",
+   "codepoints": [
+    6689,
+    6755,
+    6773
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-sign-1a74",
+   "codepoints": [
+    6694,
+    6772
+   ],
+   "tags": [
+    "sign"
+   ]
+  },
+  {
+   "name": "consonant-sign-1a7a",
+   "codepoints": [
+    6694,
+    6778
+   ],
+   "tags": [
+    "sign"
+   ]
+  },
+  {
+   "name": "consonant-sign-1a7c",
+   "codepoints": [
+    6694,
+    6780
+   ],
+   "tags": [
+    "sign"
+   ]
+  },
+  {
+   "name": "consonant-vowel-sign",
+   "codepoints": [
+    6689,
+    6756,
+    6772
+   ],
+   "tags": [
+    "sign",
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-medial-1a55",
+   "codepoints": [
+    6688,
+    6741
+   ],
+   "tags": [
+    "medial"
+   ]
+  },
+  {
+   "name": "consonant-medial-1a56",
+   "codepoints": [
+    6688,
+    6742
+   ],
+   "tags": [
+    "medial"
+   ]
+  },
+  {
+   "name": "consonant-two-medials",
+   "codepoints": [
+    6689,
+    6741,
+    6742
+   ],
+   "tags": [
+    "medial"
+   ]
+  },
+  {
+   "name": "consonant-medial-vowel",
+   "codepoints": [
+    6688,
+    6741,
+    6755
+   ],
+   "tags": [
+    "medial",
+    "vowel"
+   ]
+  },
+  {
+   "name": "consonant-virama",
+   "codepoints": [
+    6688,
+    6752
+   ],
+   "tags": [
+    "virama"
+   ]
+  },
+  {
+   "name": "conjunct-1-2",
+   "codepoints": [
+    6688,
+    6752,
+    6689
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-2-1",
+   "codepoints": [
+    6689,
+    6752,
+    6688
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-3-4",
+   "codepoints": [
+    6694,
+    6752,
+    6725
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-triple",
+   "codepoints": [
+    6688,
+    6752,
+    6689,
+    6752,
+    6694
+   ],
+   "tags": [
+    "conjunct"
+   ]
+  },
+  {
+   "name": "conjunct-vowel",
+   "codepoints": [
+    6688,
+    6752,
+    6689,
+    6755
+   ],
+   "tags": [
+    "conjunct",
+    "vowel"
+   ]
+  },
+  {
+   "name": "conjunct-sign",
+   "codepoints": [
+    6688,
+    6752,
+    6689,
+    6772
+   ],
+   "tags": [
+    "conjunct",
+    "sign"
+   ]
+  },
+  {
+   "name": "conjunct-zwj",
+   "codepoints": [
+    6688,
+    6752,
+    8205,
+    6689
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "conjunct-zwnj",
+   "codepoints": [
+    6688,
+    6752,
+    8204,
+    6689
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "virama-zwnj-end",
+   "codepoints": [
+    6688,
+    6752,
+    8204
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "broken-virama-first",
+   "codepoints": [
+    6752,
+    6688
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-virama-alone",
+   "codepoints": [
+    6752
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-double-virama",
+   "codepoints": [
+    6688,
+    6752,
+    6752,
+    6689
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "consonant-zwj",
+   "codepoints": [
+    6688,
+    8205
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "consonant-zwnj",
+   "codepoints": [
+    6688,
+    8204
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "broken-vowel-alone",
+   "codepoints": [
+    6755
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-vowel-first-prebase",
+   "codepoints": [
+    6773,
+    6688
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "broken-sign-alone",
+   "codepoints": [
+    6772
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "dotted-circle-vowel",
+   "codepoints": [
+    9676,
+    6756
+   ],
+   "tags": [
+    "broken"
+   ]
+  },
+  {
+   "name": "two-clusters",
+   "codepoints": [
+    6688,
+    6755,
+    6689,
+    6756
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-three",
+   "codepoints": [
+    6694,
+    6756,
+    6688,
+    6755,
+    6725
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "words-with-space",
+   "codepoints": [
+    6688,
+    6755,
+    32,
+    6689,
+    6756,
+    32,
+    6694
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "zero-width-space-between",
+   "codepoints": [
+    6688,
+    8203,
+    6689
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "digits",
+   "codepoints": [
+    6784,
+    6785,
+    6786,
+    6787,
+    6788
+   ],
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "feature-off-ccmp",
+   "codepoints": [
+    6688,
+    6752,
+    6689,
+    6755
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-ccmp"
+   ]
+  },
+  {
+   "name": "feature-off-liga",
+   "codepoints": [
+    6688,
+    6752,
+    6689,
+    6755
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-liga"
+   ]
+  }
+ ]
+}

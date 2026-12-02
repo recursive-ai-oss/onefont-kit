@@ -1,0 +1,41 @@
+{
+ "id": "harfbuzz:shape/kharoshthi/zero-width-space-between",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "word"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansKharoshthi-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Khar",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 18, "cluster": 2, "ax": 584, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 1, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 14, "cluster": 0, "ax": 795, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

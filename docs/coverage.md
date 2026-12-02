@@ -112,13 +112,13 @@ Case counts are those at the time of writing: `parse` 303, `shape` 1,772, `segme
 | S6 | `ShapingOptions.Script` | Forces the script of the whole run (an OpenType tag), so digits shape as Arabic | `shape` `script_mode` `forced` (`shape-forced-script`) and `inferred` (`shape-inferred-script`) | `harfbuzz:shape/control/forced-*`, `harfbuzz:shape/control/inferred-*` | covered |
 | S7 | script shaper: Latin, Greek, Cyrillic (generic) | ligatures, kerning, marks, `locl` | `shape` | `latin`, `mixed` groups | covered |
 | S8 | script shaper: Arabic joining | Joining forms, lam-alef, marks, tatweel, joiners | `shape` | `arabic` group (59 cases) | covered |
-| S9 | script shaper: Syriac and N'Ko (joining shaper) | As Arabic, with their own joining data | `shape` | no font for either script | unmapped |
+| S9 | script shaper: Syriac and N'Ko (joining shaper) | As Arabic, with their own joining data | `shape` | `syriac` (93 cases), `nko` (60); the Alaph forms are a recorded `intended` deviation | covered |
 | S10 | script shaper: Hebrew | Points and cantillation attach through `mark`/`mkmk` | `shape` | `hebrew` group | covered |
 | S11 | Indic shaper (Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam) | Syllables, reph, pre-base matras, half forms, feature order, broken clusters | `shape` | nine groups, 1,050 cases | covered |
 | S12 | Universal Shaping Engine: Khmer, Myanmar, Sinhala, Tibetan, Balinese, Javanese | Clusters, coeng, medials, kinzi, stacks | `shape` | six groups, 356 cases | covered |
-| S13 | Universal Shaping Engine: the other scripts of its list | As above for the remaining USE scripts | `shape` | no fonts | unmapped |
+| S13 | Universal Shaping Engine: the other scripts of its list | As above for the remaining USE scripts | `shape` | `taitham`, `batak`, `cham`, `kharoshthi`, `sundanese`, `chakma`, `tirhuta`, `grantha` groups (345 cases) | covered |
 | S14 | Thai and Lao shaper | SARA AM split, tone mark stacking, pre-base vowels | `shape` | `thai`, `lao` groups | covered |
-| S15 | CJK: ideographs, kana, Hangul, `locl`, `palt`, `halt`, `vert`, width features | Script tables `hani`, `kana`, `hang`; per-language forms | `shape` | `cjk` group (35 cases; one Hangul case, which is a missing glyph) | partial |
+| S15 | CJK: ideographs, kana, Hangul, `locl`, `palt`, `halt`, `vert`, width features | Script tables `hani`, `kana`, `hang`; per-language forms | `shape` | `cjk` group (35 cases) and `hangul` (77 cases: jamo composition, `ljmo`/`vjmo`/`tjmo`, fillers, kana rows) | covered |
 | S16 | run-internal script stretches; `DFLT`, `dflt`, `latn` fallback | Each stretch shaped with its script's features; spaces and digits join the stretch they are in | `shape` with a mixed text | `mixed` group (19 cases) | covered |
 | S17 | `rightToLeft`; offsets for display order | Direction of the run; kerning does not cross a direction change | `shape` `direction` | 103 `rtl` cases | covered |
 | S18 | missing glyph, `ShapedCluster.HasMissingGlyph` | Glyph 0 for an unmapped character, flagged on the cluster | `shape` (gid 0) | `digits-missing`, `missing-hangul` and others | covered |
@@ -261,6 +261,9 @@ tool, never a library under test. Sizes: S about a day, M two to three days, L a
 - **Fonts.** Subsets of OFL Noto fonts for Syriac, N'Ko and the USE scripts the library lists (to be taken
   from its documentation: Brahmi, Tai Tham, Cham, Tai Viet and the like), a fuller Hangul and kana sample
   from the CJK font; `SOURCE.md` rows and the licence text for each.
+- **Done.** Groups `syriac`, `nko`, eight USE scripts and `hangul`. Mongolian has no group: the reference library's
+  documentation names Arabic, Syriac and N'Ko for joining and says nothing of Mongolian or its free variation
+  selectors, so there is no claim to test.
 
 ### 7. shape: every lookup type, format and flag (L). Row S2
 

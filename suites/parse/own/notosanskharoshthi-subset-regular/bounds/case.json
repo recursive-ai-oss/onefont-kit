@@ -1,0 +1,65 @@
+{
+ "id": "own:parse/notosanskharoshthi-subset-regular/bounds",
+ "suite": "parse",
+ "origin": "harfbuzz",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/glyf"],
+ "tags": [],
+ "requires": ["parse-bounds"],
+ "provenance": {
+  "font": "NotoSansKharoshthi-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "fa6b525807a1212869103deb493b279533631ecfb43752cd4d6d06c9ee34cebd",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansKharoshthi-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "bounds": [0, 1, 9, 22, 34, 46, 59, 71, 151]
+   }
+  }
+ },
+ "expect": {
+  "bounds": {
+   "0": {
+    "tight": [94, 0, 505, 714],
+    "control": [94, 0, 505, 714]
+   },
+   "1": {
+    "tight": [0, 0, 0, 0],
+    "control": [0, 0, 0, 0]
+   },
+   "9": {
+    "tight": [-481, -10, -54, 247],
+    "control": [-481, -10, -54, 247]
+   },
+   "22": {
+    "tight": [78, -17, 581, 721],
+    "control": [78, -17, 581, 721]
+   },
+   "34": {
+    "tight": [99, -15, 564, 729],
+    "control": [99, -15, 564, 729]
+   },
+   "46": {
+    "tight": [88, -16, 740, 716],
+    "control": [88, -16, 740, 716]
+   },
+   "59": {
+    "tight": [33, -8, 477, 608],
+    "control": [33, -8, 477, 608]
+   },
+   "71": {
+    "tight": [11, 169, 999, 484],
+    "control": [11, 169, 999, 484]
+   },
+   "151": {
+    "tight": [105, -13, 677, 732],
+    "control": [105, -13, 677, 732]
+   }
+  }
+ }
+}

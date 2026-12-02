@@ -1,0 +1,708 @@
+{
+ "font": {
+  "path": "NotoSansNKo-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "rtl",
+ "script": "Nkoo",
+ "language": null,
+ "features": [],
+ "tags": [
+  "nko",
+  "joining"
+ ],
+ "revision": null,
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/nko",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "cases": [
+  {
+   "name": "letter-7ca",
+   "codepoints": [
+    1994
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-7cb",
+   "codepoints": [
+    1995
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-7cc",
+   "codepoints": [
+    1996
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-7d2",
+   "codepoints": [
+    2002
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-7d3",
+   "codepoints": [
+    2003
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-7de",
+   "codepoints": [
+    2014
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-7e1",
+   "codepoints": [
+    2017
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-7e3",
+   "codepoints": [
+    2019
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-7e7",
+   "codepoints": [
+    2023
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "letter-7e9",
+   "codepoints": [
+    2025
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "vowel-7c1",
+   "codepoints": [
+    1985
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "vowel-7ce",
+   "codepoints": [
+    1998
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "vowel-7cf",
+   "codepoints": [
+    1999
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "vowel-7d0",
+   "codepoints": [
+    2000
+   ],
+   "tags": [
+    "vowel"
+   ]
+  },
+  {
+   "name": "word-nko",
+   "codepoints": [
+    2002,
+    2014,
+    1999
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-mansa",
+   "codepoints": [
+    2017,
+    1994,
+    2034,
+    2011,
+    1994
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-ba",
+   "codepoints": [
+    2003,
+    1994,
+    2027
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-sebe",
+   "codepoints": [
+    2011,
+    2003,
+    1997
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-kan",
+   "codepoints": [
+    2014,
+    1994,
+    2034
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-jamana",
+   "codepoints": [
+    2005,
+    1994,
+    2017,
+    1994,
+    2019,
+    1994
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-fasa",
+   "codepoints": [
+    2013,
+    1994,
+    2011,
+    1994
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-bamanankan",
+   "codepoints": [
+    2003,
+    1994,
+    2017,
+    1994,
+    2002,
+    1994,
+    2014,
+    1994,
+    2034
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-dioula",
+   "codepoints": [
+    2000,
+    1994,
+    2021
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "word-long",
+   "codepoints": [
+    2014,
+    2014,
+    2014,
+    2014,
+    2014
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "words-with-space",
+   "codepoints": [
+    2002,
+    2014,
+    1999,
+    32,
+    2017,
+    1994,
+    2034
+   ],
+   "tags": [
+    "word"
+   ]
+  },
+  {
+   "name": "tone-7eb",
+   "codepoints": [
+    2014,
+    1994,
+    2027
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "tone-7ec",
+   "codepoints": [
+    2014,
+    1994,
+    2028
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "tone-7ed",
+   "codepoints": [
+    2014,
+    1994,
+    2029
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "tone-7ee",
+   "codepoints": [
+    2014,
+    1994,
+    2030
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "tone-7ef",
+   "codepoints": [
+    2014,
+    1994,
+    2031
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "tone-7f0",
+   "codepoints": [
+    2014,
+    1994,
+    2032
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "tone-7f1",
+   "codepoints": [
+    2014,
+    1994,
+    2033
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "tone-7f2",
+   "codepoints": [
+    2014,
+    1994,
+    2034
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "tone-7f3",
+   "codepoints": [
+    2014,
+    1994,
+    2035
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "marks-stacked",
+   "codepoints": [
+    2014,
+    1994,
+    2027,
+    2035
+   ],
+   "tags": [
+    "mark",
+    "stack"
+   ]
+  },
+  {
+   "name": "mark-alone",
+   "codepoints": [
+    2027
+   ],
+   "tags": [
+    "mark",
+    "broken"
+   ]
+  },
+  {
+   "name": "mark-after-space",
+   "codepoints": [
+    32,
+    2027
+   ],
+   "tags": [
+    "mark",
+    "broken"
+   ]
+  },
+  {
+   "name": "mark-dotted-circle",
+   "codepoints": [
+    9676,
+    2027
+   ],
+   "tags": [
+    "mark",
+    "broken"
+   ]
+  },
+  {
+   "name": "mark-between-joining",
+   "codepoints": [
+    2014,
+    2027,
+    2014
+   ],
+   "tags": [
+    "mark"
+   ]
+  },
+  {
+   "name": "lajanyalan-between",
+   "codepoints": [
+    2014,
+    2042,
+    2014
+   ],
+   "tags": [
+    "lajanyalan"
+   ]
+  },
+  {
+   "name": "lajanyalan-after",
+   "codepoints": [
+    2014,
+    2042
+   ],
+   "tags": [
+    "lajanyalan"
+   ]
+  },
+  {
+   "name": "lajanyalan-before",
+   "codepoints": [
+    2042,
+    2014
+   ],
+   "tags": [
+    "lajanyalan"
+   ]
+  },
+  {
+   "name": "tatweel-between",
+   "codepoints": [
+    2014,
+    1600,
+    2014
+   ],
+   "tags": [
+    "tatweel"
+   ]
+  },
+  {
+   "name": "zwj-between-letters",
+   "codepoints": [
+    2014,
+    8205,
+    2014
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "zwnj-between-letters",
+   "codepoints": [
+    2014,
+    8204,
+    2014
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "zwj-after-letter",
+   "codepoints": [
+    2014,
+    8205
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "zwj-before-letter",
+   "codepoints": [
+    8205,
+    2014
+   ],
+   "tags": [
+    "joiner"
+   ]
+  },
+  {
+   "name": "digits",
+   "codepoints": [
+    1984,
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993
+   ],
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "digits-in-word",
+   "codepoints": [
+    2014,
+    1994,
+    32,
+    1985,
+    1986,
+    1987
+   ],
+   "tags": [
+    "digits"
+   ]
+  },
+  {
+   "name": "punctuation",
+   "codepoints": [
+    2039,
+    2040,
+    2041
+   ],
+   "tags": [
+    "punctuation"
+   ]
+  },
+  {
+   "name": "currency",
+   "codepoints": [
+    2046,
+    2047
+   ],
+   "tags": [
+    "currency"
+   ]
+  },
+  {
+   "name": "high-low-tone-apostrophes",
+   "codepoints": [
+    2036,
+    2037
+   ],
+   "tags": [
+    "punctuation"
+   ]
+  },
+  {
+   "name": "non-joining-letters",
+   "codepoints": [
+    1985,
+    1986,
+    1987
+   ],
+   "tags": [
+    "isolated"
+   ]
+  },
+  {
+   "name": "feature-off-init",
+   "codepoints": [
+    2002,
+    2014,
+    1999,
+    2014,
+    1994,
+    2034
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-init"
+   ]
+  },
+  {
+   "name": "feature-off-medi",
+   "codepoints": [
+    2002,
+    2014,
+    1999,
+    2014,
+    1994,
+    2034
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-medi"
+   ]
+  },
+  {
+   "name": "feature-off-fina",
+   "codepoints": [
+    2002,
+    2014,
+    1999,
+    2014,
+    1994,
+    2034
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-fina"
+   ]
+  },
+  {
+   "name": "feature-off-ccmp",
+   "codepoints": [
+    2002,
+    2014,
+    1999,
+    2014,
+    1994,
+    2034
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-ccmp"
+   ]
+  },
+  {
+   "name": "feature-off-aalt",
+   "codepoints": [
+    2002,
+    2014,
+    1999,
+    2014,
+    1994,
+    2034
+   ],
+   "tags": [
+    "feature"
+   ],
+   "features": [
+    "-aalt"
+   ]
+  },
+  {
+   "name": "language-bm",
+   "codepoints": [
+    2002,
+    2014,
+    1999
+   ],
+   "tags": [
+    "language"
+   ],
+   "language": "bm"
+  },
+  {
+   "name": "script-arab-forced",
+   "codepoints": [
+    2002,
+    2014,
+    1999
+   ],
+   "tags": [
+    "script"
+   ],
+   "script": "Arab"
+  }
+ ]
+}

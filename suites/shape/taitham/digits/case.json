@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/taitham/digits",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "digits"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansTaiTham-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Lana",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 599, "cluster": 0, "ax": 604, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 603, "cluster": 1, "ax": 624, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 605, "cluster": 2, "ax": 534, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 607, "cluster": 3, "ax": 671, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 604, "cluster": 4, "ax": 662, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

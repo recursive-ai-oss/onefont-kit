@@ -1,0 +1,45 @@
+{
+ "id": "own:parse/notosanscjkkr-subset-hangul/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff#table-directory"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansCJKkr-Subset-Hangul.otf",
+  "face": 0,
+  "font_sha256": "ed9d44f5f4b48adcd6bc15ff1dc587c58a8c9380de3ae6196571ebba5e95296a",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansCJKkr-Subset-Hangul.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["BASE", "CFF ", "GPOS", "GSUB", "OS/2", "VORG", "cmap", "head", "hhea", "hmtx", "maxp", "name", "post", "vhea", "vmtx", "COLR", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "BASE": true,
+   "CFF ": true,
+   "GPOS": true,
+   "GSUB": true,
+   "OS/2": true,
+   "VORG": true,
+   "cmap": true,
+   "head": true,
+   "hhea": true,
+   "hmtx": true,
+   "maxp": true,
+   "name": true,
+   "post": true,
+   "vhea": true,
+   "vmtx": true,
+   "COLR": false,
+   "ZZZZ": false
+  }
+ }
+}

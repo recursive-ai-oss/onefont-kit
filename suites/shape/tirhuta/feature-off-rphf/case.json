@@ -1,0 +1,44 @@
+{
+ "id": "harfbuzz:shape/tirhuta/feature-off-rphf",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/use",
+  "https://www.unicode.org/versions/latest/"
+ ],
+ "tags": [
+  "feature"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansTirhuta-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Tirh",
+   "language": null,
+   "features": [
+    "-rphf"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 21, "cluster": 0, "ax": 807, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 72, "cluster": 0, "ax": 0, "ay": 0, "dx": -247, "dy": 0},
+   {"gid": 26, "cluster": 2, "ax": 567, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 54, "cluster": 2, "ax": 266, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
