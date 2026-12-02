@@ -1,0 +1,120 @@
+{
+ "id": "own:parse/notosansbalinese-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansBalinese-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "a7af023b2c04d79928f7b9dc77a2ec6a51d1143e26decd531eac7d3281b950c4",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansBalinese-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 13, 24, 32, 37, 49, 61, 64, 72, 83, 95, 107, 118, 127, 130, 159, 191, 223, 255, 286, 318, 350]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "13": {
+    "advance": 1252,
+    "lsb": 0
+   },
+   "24": {
+    "advance": 1064,
+    "lsb": 41
+   },
+   "32": {
+    "advance": 1428,
+    "lsb": 63
+   },
+   "37": {
+    "advance": 1087,
+    "lsb": 54
+   },
+   "49": {
+    "advance": 882,
+    "lsb": 63
+   },
+   "61": {
+    "advance": 0,
+    "lsb": -436
+   },
+   "64": {
+    "advance": 0,
+    "lsb": -785
+   },
+   "72": {
+    "advance": 288,
+    "lsb": -193
+   },
+   "83": {
+    "advance": 965,
+    "lsb": 63
+   },
+   "95": {
+    "advance": 568,
+    "lsb": 2
+   },
+   "107": {
+    "advance": 0,
+    "lsb": -370
+   },
+   "118": {
+    "advance": 606,
+    "lsb": 61
+   },
+   "127": {
+    "advance": 0,
+    "lsb": 0
+   },
+   "130": {
+    "advance": 594,
+    "lsb": 48
+   },
+   "159": {
+    "advance": 0,
+    "lsb": -100
+   },
+   "191": {
+    "advance": 0,
+    "lsb": -699
+   },
+   "223": {
+    "advance": 0,
+    "lsb": -600
+   },
+   "255": {
+    "advance": 1119,
+    "lsb": 60
+   },
+   "286": {
+    "advance": 380,
+    "lsb": -373
+   },
+   "318": {
+    "advance": 1304,
+    "lsb": 40
+   },
+   "350": {
+    "advance": 1256,
+    "lsb": 37
+   }
+  }
+ }
+}

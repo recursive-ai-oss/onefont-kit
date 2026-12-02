@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosanscjk-subset/names",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/name"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansCJK-Subset.otf",
+  "face": 0,
+  "font_sha256": "03c961b5ceb97d7c6f1a71e3db98ec679321a1687c647c5e8a35e8b8636c9cf0",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansCJK-Subset.otf", "face": 0}],
+  "args": {
+   "queries": {
+    "names": ["family", "subfamily", "full", "postscript"]
+   }
+  }
+ },
+ "expect": {
+  "names": {
+   "family": "Noto Sans CJK JP",
+   "subfamily": "Regular",
+   "full": "Noto Sans CJK JP",
+   "postscript": "NotoSansCJKjp-Regular"
+  }
+ }
+}

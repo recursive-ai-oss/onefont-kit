@@ -1,0 +1,169 @@
+# `parse`
+
+What a library reads out of one font face: which tables it has, its metrics, its names, the character map, the
+advance and bearing of glyphs, and glyph outlines. Plus what it says about a font it cannot read.
+
+## Request
+
+`fonts`: one font, `{"path", "face", "base64"}` ([case-format.md](case-format.md)). `face` is the index in a
+TrueType Collection and 0 for a single font.
+
+`args.queries` is an object with any of these keys; the answer has the same keys:
+
+| Query | Value in the request | What is answered |
+|---|---|---|
+| `tables` | list of 4-character table tags | for each tag, whether the font's table directory lists it |
+| `metrics` | list of metric names (below) | each named value |
+| `names` | list of roles: `family`, `subfamily`, `full`, `postscript` | the name string of each role, `null` when the font has none |
+| `cmap` | list of code points (integers 0 to 0x10FFFF) | the glyph id of each, 0 when the font maps none |
+| `glyphs` | list of glyph ids | each glyph's `advance` and `lsb` |
+| `outlines` | list of glyph ids | each glyph's outline commands |
+| `load` | `true` | nothing: the font is only loaded |
+
+A request asks only for what a case checks, so a library that lacks one query declines that case with
+`unsupported` and the others still run. Keys of an object answer (a tag, a metric name, a code point, a glyph
+id) are strings; a code point or glyph id is written in decimal.
+
+## Answer
+
+```json
+{"status": "ok",
+ "tables": {"head": true, "COLR": false},
+ "metrics": {"units_per_em": 1000, "outline_format": "truetype"},
+ "names": {"family": "Noto Sans", "postscript": "NotoSans-Regular"},
+ "cmap": {"65": 36, "4194303": 0},
+ "glyphs": {"36": {"advance": 639, "lsb": 8}},
+ "outlines": {"36": [["M", 8, 0], ["L", 238, 714], ["Z"]]}}
+```
+
+All numbers are integers, except coordinates in `outlines`.
+
+### `metrics`
+
+Every value is in font units and is the number the table field states; a library that derives its own value
+(for example, an ascender from a different table) differs from the contract.
+
+| Name | Source |
+|---|---|
+| `units_per_em` | `head.unitsPerEm` |
+| `glyph_count` | `maxp.numGlyphs` |
+| `outline_format` | `"truetype"` when the font has a `glyf` table, `"cff"` when it has a `CFF ` table |
+| `ascender`, `descender`, `line_gap` | `hhea.ascender`, `hhea.descender` (negative below the baseline), `hhea.lineGap` |
+| `weight` | `OS/2.usWeightClass` |
+| `underline_position`, `underline_thickness` | `post.underlinePosition`, `post.underlineThickness` |
+| `strikeout_position`, `strikeout_size` | `OS/2.yStrikeoutPosition`, `OS/2.yStrikeoutSize` |
+| `x_height`, `cap_height` | `OS/2.sxHeight`, `OS/2.sCapHeight`; 0 when the `OS/2` version is below 2 |
+| `subscript_y_offset`, `superscript_y_offset` | `OS/2.ySubscriptYOffset`, `OS/2.ySuperscriptYOffset` |
+
+### `names`
+
+The string is the name record with the role's name ID, looked up as the `name` table specification says
+Windows software does: platform 3, language 0x409 (English, United States); if none, the Macintosh
+English record (platform 1, language 0). The IDs are `family`: 16 (typographic family), else 1;
+`subfamily`: 17, else 2; `full`: 4; `postscript`: 6. A case asks only for roles the font has, so `null`
+is the answer only for a font without the record.
+
+### `cmap`
+
+The glyph id the font's Unicode character map gives a code point. The map is the best Unicode subtable, in
+the order the `cmap` specification's recommendations give: Windows UCS-4 (3, 10), Unicode full repertoire
+(0, 4 or 0, 6), Windows BMP (3, 1), then Unicode BMP. A code point the map lacks, or a supplementary one
+the BMP-only map cannot hold, is 0. Variation sequences (format 14) are not part of this operation yet.
+
+### `glyphs`
+
+`advance` is the glyph's advance width from `hmtx`, `lsb` its left side bearing from `hmtx`, both unsigned
+and signed as the table stores them. A glyph at or after `hhea.numberOfHMetrics` has the last advance and
+the bearing from the trailing array. A case asks only for glyph ids below `glyph_count`.
+
+### `outlines`
+
+A glyph's outline in font units, y up, unhinted, as a list of commands:
+
+| Command | Meaning |
+|---|---|
+| `["M", x, y]` | start a contour at a point |
+| `["L", x, y]` | line to a point |
+| `["Q", cx, cy, x, y]` | quadratic curve with control point and end point (TrueType) |
+| `["C", c1x, c1y, c2x, c2y, x, y]` | cubic curve (OpenType-CFF) |
+| `["Z"]` | close the contour |
+
+Every contour is `M`, segments, `Z`. Composite glyphs are resolved: the components' contours with their
+offsets and transforms applied, in component order. A glyph with no outline (a space) is `[]`. TrueType curves
+stay quadratic and CFF curves stay cubic: a library never converts one to the other. A TrueType contour's
+implied on-curve points (the midpoint between two consecutive off-curve points, which the format leaves
+unwritten) are made explicit, so every `Q` ends on a point of the curve; the midpoint of two integer
+coordinates may be a half, so coordinates are JSON numbers, not only integers.
+
+**Canonical form.** A font does not say where a contour starts, and a library may or may not write the
+line that closes a contour. Two correct libraries can differ in both. The judge therefore compares
+`canonical_outline` of each side (`tools/onefont_kit/ops/parse.py`):
+
+1. A line that does not move is dropped. The line that returns to the start point is made explicit, and
+   dropped again at the end: `Z` is the closing line.
+2. Each contour is rotated to start at the lowest vertex (smallest x, then smallest y; among equal vertices
+   the rotation whose command list sorts first).
+3. A contour with no segments is dropped.
+4. Coordinates are compared in thousandths of a unit, so a 32-bit float that stores 348.5 equals 348.5, and 0.1
+   equals 0.1000000015.
+
+The contour order and each contour's winding direction are kept: they are the font's, and the winding decides
+what is filled. A contour that is left open (no `Z`), a `Z` before an `M`, or a command with the wrong
+number of numbers is a failed case.
+
+### Errors
+
+A font the library refuses answers `status: "error"` with `error.category` one of:
+
+| Category | Meaning |
+|---|---|
+| `invalid-font` | the bytes are not a font the specification allows: truncated, a table outside the file, a field outside its range |
+| `unsupported-format` | a valid font in a form the library does not read (WOFF, WOFF2, CFF2, a variable-font feature) |
+| `face-index-out-of-range` | `face` is not a face of the file |
+
+An exception outside the library's own error types is `crash`, always a failure.
+
+## Judging
+
+A case states what it expects in `expect`:
+
+- **Values** (`tables`, `metrics`, `names`, `cmap`, `glyphs`, `outlines`): every requested entry is compared
+  in full; the answer must have exactly the requested keys.
+- **`{"error": "<category>"}`**: the font breaks a rule that no reader can look past (no table directory, a
+  table outside the file, `unitsPerEm` outside 16 to 16384, a collection face that does not exist). The
+  answer must be an error of that category, whether the library notices when loading or when it first reads
+  the damaged table: the request asks for something from every table the font needs.
+- **`{"robust": true}`**: the damage leaves the specification open (corrupt glyph data, a font cut
+  short, a WOFF wrapper a library may or may not read). Either an `ok` answer or an error of one of the
+  three categories passes. A crash, a hang past the timeout, or another error category fails. This is a named,
+  narrower comparison: it checks that the library survives, not what it answers.
+
+## Cases
+
+`suites/parse/own/`: for each face of each font in `fonts/` (both faces of the collection), the cases `tables`,
+`metrics-core`, `metrics-line`, `metrics-os2-post`, `names`, `cmap`, `glyphs` and `outlines`, with ids such as
+`own:parse/notosans-subset-face1/outlines`; and `hostile/`, damaged fonts made by `tools/record/hostile.py`
+from a small subset (a byte edit each, recorded in the case's `provenance.note`) and kept under
+`fonts/hostile/`. The sampled glyphs and code points are a spread over the font, the first and last, the
+glyphs past `numberOfHMetrics`, composite glyphs, empty glyphs, and code points the font does not map
+(0, 0xFFFF, 0x10FFFF and the ones next to the mapped range).
+
+## Recording
+
+Expectations are recorded from the font bytes, not from any library under test, by
+`tools/record/parse.py` in a venv that holds these wheels (installed as prebuilt binaries):
+
+| Tool | Version | Used for |
+|---|---|---|
+| uharfbuzz | 0.57.0 (HarfBuzz 15.0.0) | nominal glyph (`cmap` answers), advances, outlines through draw callbacks |
+| fonttools | 4.69.1 (`ttx` command line) | the table directory, `head`, `hhea`, `maxp`, `post`, `OS/2`, `name`, `hmtx`, `cmap` tables as the bytes state them |
+
+```
+uv venv --python 3.13 venv && VIRTUAL_ENV=venv uv pip install uharfbuzz==0.57.0 fonttools==4.69.1
+venv/bin/python tools/record/parse.py            # rewrite suites/parse/own/ and fonts/hostile/
+venv/bin/python tools/record/parse.py --check    # fail when a committed file differs
+```
+
+The recorder checks, for every code point and glyph it records, that HarfBuzz and the table dump agree, and
+stops if they do not. Its `provenance` in each case names the HarfBuzz, uharfbuzz and fontTools versions and the
+font's SHA-256. The runner never calls it.

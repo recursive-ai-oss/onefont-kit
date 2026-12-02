@@ -1,0 +1,202 @@
+"""`parse`: what a library reads out of one font face (docs/ops-parse.md).
+
+A request holds a set of queries; the answer holds one entry per query, and every entry is compared in
+full. Outlines are compared in a canonical form (`canonical_outline`) so that two correct libraries agree
+even though the font format lets them choose a contour's start point and how to close a contour.
+"""
+
+from .. import jsoneq
+from . import is_int, not_ok
+
+NAME = "parse"
+
+ERROR_CLASSES = ("invalid-font", "unsupported-format", "face-index-out-of-range")
+TABLE_TAG_LEN = 4
+ROLES = ("family", "subfamily", "full", "postscript")
+METRICS = (
+    "units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap", "weight",
+    "underline_position", "underline_thickness", "strikeout_position", "strikeout_size", "x_height",
+    "cap_height", "subscript_y_offset", "superscript_y_offset",
+)
+OUTLINE_FORMATS = ("truetype", "cff")
+# Coordinates are compared at this resolution: a font stores integers or halves (the implied on-curve point
+# between two TrueType off-curve points) and a library may hold them as 32-bit floats.
+SCALE = 1000
+VERBS = {"M": 2, "L": 2, "Q": 4, "C": 6, "Z": 0}
+
+
+class OutlineError(ValueError):
+    pass
+
+
+def _num(v):
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        raise OutlineError(f"not a number: {v!r}")
+    if v != v or v in (float("inf"), float("-inf")):
+        raise OutlineError(f"not a finite number: {v!r}")
+    return round(v * SCALE)
+
+
+def _contours(commands) -> list:
+    """Split a command list into contours: each a start point and a list of segments (verb, points...)."""
+    if not isinstance(commands, list):
+        raise OutlineError("outline is not a list of commands")
+    contours, cur, pos = [], None, None
+    for cmd in commands:
+        if not isinstance(cmd, list) or not cmd or cmd[0] not in VERBS:
+            raise OutlineError(f"bad command {cmd!r}")
+        verb, nums = cmd[0], cmd[1:]
+        if len(nums) != VERBS[verb]:
+            raise OutlineError(f"{verb} takes {VERBS[verb]} numbers, got {len(nums)}")
+        pts = [(_num(nums[i]), _num(nums[i + 1])) for i in range(0, len(nums), 2)]
+        if verb == "M":
+            if cur is not None:
+                raise OutlineError("M inside an open contour (every contour ends with Z)")
+            cur, pos = [pts[0], []], pts[0]
+        elif verb == "Z":
+            if cur is None:
+                raise OutlineError("Z without M")
+            contours.append(cur)
+            cur = None
+        else:
+            if cur is None:
+                raise OutlineError(f"{verb} outside a contour")
+            cur[1].append((verb, *pts))
+    if cur is not None:
+        raise OutlineError("contour without Z")
+    return contours
+
+
+def _canonical_contour(start, segs):
+    # Make the closing line explicit, drop lines that do not move, then pick the rotation that starts
+    # lowest. A contour of nothing draws nothing and is dropped.
+    cyc, pos = [], start
+    for seg in segs:
+        if seg[0] == "L" and seg[1] == pos:
+            continue
+        cyc.append((pos, seg))
+        pos = seg[-1]
+    if pos != start:
+        cyc.append((pos, ("L", start)))
+    if not cyc:
+        return None
+    best = None
+    for i in range(len(cyc)):
+        rot = cyc[i:] + cyc[:i]
+        key = [rot[0][0]] + [s for _, s in rot]
+        if best is None or key < best:
+            best = key
+    start, segs = best[0], best[1:]
+    if segs[-1][0] == "L" and segs[-1][1] == start:
+        segs = segs[:-1]  # the closing line is what Z does
+    return start, segs
+
+
+def canonical_outline(commands) -> list:
+    """The canonical form of an outline: every contour as `M`, its segments, `Z`, with the closing line
+    left to `Z`, the start at the lowest (x, then y) vertex, coordinates in thousandths, and nothing for
+    a contour that draws nothing. Contour order and winding direction are kept."""
+    out = []
+    for start, segs in _contours(commands):
+        c = _canonical_contour(start, segs)
+        if c is not None:
+            out.append(c)
+    return out
+
+
+def _unscale(n: int):
+    v = n / SCALE
+    return int(v) if n % SCALE == 0 else v
+
+
+def outline_commands(canon) -> list:
+    """The canonical form as the command lists a case file holds."""
+    cmds = []
+    for start, segs in canon:
+        cmds.append(["M", _unscale(start[0]), _unscale(start[1])])
+        for seg in segs:
+            cmds.append([seg[0]] + [_unscale(n) for p in seg[1:] for n in p])
+        cmds.append(["Z"])
+    return cmds
+
+
+def _compare(kind: str, want, got):
+    """None when equal, else the first difference."""
+    if kind == "outlines":
+        if got.keys() != want.keys():
+            return f"outlines: expected glyphs {sorted(want)}, got {sorted(got)}"
+        for gid, w in want.items():
+            try:
+                g = canonical_outline(got[gid])
+            except OutlineError as e:
+                return f"outlines[{gid}]: {e}"
+            if g != canonical_outline(w):
+                return f"outlines[{gid}]: expected {_short(outline_commands(canonical_outline(w)))}, got {_short(outline_commands(g))}"
+        return None
+    if got.keys() != want.keys():
+        return f"{kind}: expected keys {sorted(want)}, got {sorted(got)}"
+    for key, w in want.items():
+        if not jsoneq.equal(got[key], w):
+            return f"{kind}[{key}]: expected {_short(w)}, got {_short(got[key])}"
+    return None
+
+
+def _short(v, n=240):
+    import json
+    s = json.dumps(v, ensure_ascii=False)
+    return s if len(s) <= n else s[:n] + "..."
+
+
+def _check_shape(kind: str, asked, got):
+    """A malformed answer entry (wrong type) is a failure whatever the expectation says."""
+    if not isinstance(got, dict):
+        return f"{kind} is not an object"
+    for key, v in got.items():
+        if kind == "tables" and not isinstance(v, bool):
+            return f"tables[{key}] is not a boolean"
+        if kind == "metrics" and key == "outline_format":
+            if v not in OUTLINE_FORMATS:
+                return f"metrics[outline_format] is {v!r}"
+        elif kind == "metrics" and not is_int(v):
+            return f"metrics[{key}] is not an integer"
+        if kind == "names" and not (v is None or isinstance(v, str)):
+            return f"names[{key}] is not a string or null"
+        if kind in ("cmap",) and not is_int(v):
+            return f"cmap[{key}] is not an integer"
+        if kind == "glyphs" and not (isinstance(v, dict) and all(is_int(x) for x in v.values())):
+            return f"glyphs[{key}] is not an object of integers"
+    return None
+
+
+def judge(case, response, args):
+    want = case.expect
+    if "error" in want:
+        # The font is invalid whichever way a library reads it: it has to say so, in the named class.
+        if response.get("status") != "error":
+            return f"expected error {want['error']}, got {response.get('status')}"
+        cat = (response.get("error") or {}).get("category")
+        return None if cat == want["error"] else f"expected error {want['error']}, got {cat!r}"
+    if want.get("robust"):
+        # Damaged in a way the format leaves open: answering or refusing cleanly are both right.
+        st = response.get("status")
+        if st == "ok":
+            return None
+        if st == "error" and (response.get("error") or {}).get("category") in ERROR_CLASSES:
+            return None
+        return not_ok(response) or "error outside the parse error classes"
+    bad = not_ok(response)
+    if bad:
+        return bad
+    for kind in args["queries"]:
+        if kind not in want:
+            continue
+        got = response.get(kind)
+        if got is None:
+            return f"{kind}: no answer"
+        shape = _check_shape(kind, want[kind], got)
+        if shape:
+            return shape
+        diff = _compare(kind, want[kind], got)
+        if diff:
+            return diff
+    return None

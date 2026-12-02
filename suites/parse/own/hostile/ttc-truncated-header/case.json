@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/ttc-truncated-header",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "hostile/ttc-truncated-header.ttf",
+  "face": 0,
+  "font_sha256": "a256cb0219b0ea590448c0b3a1ad522b9fbccf0114dbc499d2ec658ef2d99f79",
+  "note": "a collection cut inside its header",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/ttc-truncated-header.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "error": "invalid-font"
+ }
+}

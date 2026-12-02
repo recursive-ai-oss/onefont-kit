@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/woff-container",
+ "suite": "parse",
+ "origin": "own",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "hostile/woff-container.woff",
+  "face": 0,
+  "font_sha256": "a884277e2c326813951670acfe0ca105ebbc8b514c0404d3c19a6abf27b73910",
+  "note": "the font in an uncompressed WOFF 1.0 container; a library may read WOFF or refuse it",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/woff-container.woff", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

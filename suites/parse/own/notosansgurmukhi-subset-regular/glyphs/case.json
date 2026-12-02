@@ -1,0 +1,120 @@
+{
+ "id": "own:parse/notosansgurmukhi-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansGurmukhi-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "c2057e4070e1b3eb238b4ecc198f81572c02543fb6fc818f5159f813399874d3",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansGurmukhi-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 7, 16, 17, 25, 34, 42, 51, 60, 68, 69, 78, 85, 102, 119, 136, 153, 170, 175, 184, 186, 187]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "7": {
+    "advance": 816,
+    "lsb": -7
+   },
+   "16": {
+    "advance": 598,
+    "lsb": -7
+   },
+   "17": {
+    "advance": 750,
+    "lsb": -7
+   },
+   "25": {
+    "advance": 575,
+    "lsb": -7
+   },
+   "34": {
+    "advance": 648,
+    "lsb": -7
+   },
+   "42": {
+    "advance": 674,
+    "lsb": -7
+   },
+   "51": {
+    "advance": 259,
+    "lsb": -182
+   },
+   "60": {
+    "advance": 598,
+    "lsb": -7
+   },
+   "68": {
+    "advance": 551,
+    "lsb": 42
+   },
+   "69": {
+    "advance": 551,
+    "lsb": 45
+   },
+   "78": {
+    "advance": 662,
+    "lsb": -7
+   },
+   "85": {
+    "advance": 757,
+    "lsb": -7
+   },
+   "102": {
+    "advance": 577,
+    "lsb": -7
+   },
+   "119": {
+    "advance": 0,
+    "lsb": -517
+   },
+   "136": {
+    "advance": 557,
+    "lsb": -7
+   },
+   "153": {
+    "advance": 662,
+    "lsb": -7
+   },
+   "170": {
+    "advance": 551,
+    "lsb": 47
+   },
+   "175": {
+    "advance": 551,
+    "lsb": 44
+   },
+   "184": {
+    "advance": 566,
+    "lsb": 80
+   },
+   "186": {
+    "advance": 35,
+    "lsb": -398
+   },
+   "187": {
+    "advance": 35,
+    "lsb": -471
+   }
+  }
+ }
+}

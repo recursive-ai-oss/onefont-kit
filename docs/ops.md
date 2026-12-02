@@ -2,13 +2,12 @@
 
 An operation is a verb the kit asks a library to perform, with a canonical answer the kit can compare.
 One page per operation defines its `args`, its canonical answer and how the judge compares. The five
-operations below are the family's contract; all but `parse` have their own page, and `parse` is a sketch that
-its page replaces when its suite lands.
+operations below are the family's contract, each with its own page.
 
 | Operation | Page | Suite |
 |---|---|---|
 | `bidi` | [ops-bidi.md](ops-bidi.md) | `bidi` |
-| `parse` | sketch below | `parse` |
+| `parse` | [ops-parse.md](ops-parse.md) | `parse` |
 | `shape` | [ops-shape.md](ops-shape.md) | `shape` |
 | `segment` | [ops-segment.md](ops-segment.md) | `segment` |
 | `fallback` | [ops-fallback.md](ops-fallback.md) | `fallback` |
@@ -31,13 +30,4 @@ A case that names an operation with no handler is a load error.
 - Numbers are JSON integers; a judge rejects a float or a boolean where an integer is expected.
 
 ## Sketches
-
-### `parse`
-
-Input: one font (`fonts`, with its face index). Answer: a JSON summary of the face: the table tags it has;
-`head`, `hhea`, `OS/2` and `post` metrics; selected `name` records; the `cmap` lookups for the code points
-the case lists (`args`); and, for the glyph ids the case lists, advances and outlines as path commands
-(`M`, `L`, `Q`, `C`, `Z`) in font units. Expectations come from the OpenType specification applied to the
-bytes and from a reference shaper's black-box answers (nominal glyph, advances, extents, outlines). The
-whole summary is compared.
 

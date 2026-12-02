@@ -1,0 +1,124 @@
+{
+ "id": "own:parse/notosansthai-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansThai-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "8faefaff5a03b5205909ae78b4343068605dd6edacc1c9cc58e6876dce955976",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansThai-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 11, 23, 24, 34, 42, 45, 52, 57, 68, 80, 91, 92, 94, 97, 100, 102, 106, 112, 114, 119, 121, 125]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 767,
+    "lsb": 18
+   },
+   "11": {
+    "advance": 565,
+    "lsb": 58
+   },
+   "23": {
+    "advance": 614,
+    "lsb": 81
+   },
+   "24": {
+    "advance": 598,
+    "lsb": 44
+   },
+   "34": {
+    "advance": 0,
+    "lsb": -402
+   },
+   "42": {
+    "advance": 0,
+    "lsb": -331
+   },
+   "45": {
+    "advance": 0,
+    "lsb": -499
+   },
+   "52": {
+    "advance": 595,
+    "lsb": 78
+   },
+   "57": {
+    "advance": 0,
+    "lsb": -445
+   },
+   "68": {
+    "advance": 603,
+    "lsb": 19
+   },
+   "80": {
+    "advance": 295,
+    "lsb": 96
+   },
+   "91": {
+    "advance": 0,
+    "lsb": -574
+   },
+   "92": {
+    "advance": 0,
+    "lsb": -388
+   },
+   "94": {
+    "advance": 720,
+    "lsb": 58
+   },
+   "97": {
+    "advance": 628,
+    "lsb": 81
+   },
+   "100": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "102": {
+    "advance": 0,
+    "lsb": -466
+   },
+   "106": {
+    "advance": 609,
+    "lsb": 84
+   },
+   "112": {
+    "advance": 603,
+    "lsb": 19
+   },
+   "114": {
+    "advance": 636,
+    "lsb": 63
+   },
+   "119": {
+    "advance": 594,
+    "lsb": 48
+   },
+   "121": {
+    "advance": 0,
+    "lsb": -270
+   },
+   "125": {
+    "advance": 570,
+    "lsb": 58
+   }
+  }
+ }
+}

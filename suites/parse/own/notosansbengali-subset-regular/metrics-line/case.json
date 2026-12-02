@@ -1,0 +1,31 @@
+{
+ "id": "own:parse/notosansbengali-subset-regular/metrics-line",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hhea"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansBengali-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "0efa39b67554296c6ae21b4d759b3f562369a4bf5b81d33de4c88b81bee5d00a",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansBengali-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["ascender", "descender", "line_gap"]
+   }
+  }
+ },
+ "expect": {
+  "metrics": {
+   "ascender": 917,
+   "descender": -408,
+   "line_gap": 0
+  }
+ }
+}

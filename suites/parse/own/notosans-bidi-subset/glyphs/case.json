@@ -1,0 +1,124 @@
+{
+ "id": "own:parse/notosans-bidi-subset/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSans-Bidi-Subset.ttf",
+  "face": 0,
+  "font_sha256": "7e55e39420e33af1fdbc3d7ea3622659b49038f3de60b9ddc560cbdf9cbef520",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSans-Bidi-Subset.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 112, 222, 230, 402, 461, 539, 643, 691, 693, 921, 1058, 1151, 1382, 1416, 1612, 1842, 2072, 2303, 2368, 2391, 2413, 2533]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "112": {
+    "advance": 428,
+    "lsb": 55
+   },
+   "222": {
+    "advance": 728,
+    "lsb": 61
+   },
+   "230": {
+    "advance": 741,
+    "lsb": 0
+   },
+   "402": {
+    "advance": 556,
+    "lsb": 97
+   },
+   "461": {
+    "advance": 637,
+    "lsb": 85
+   },
+   "539": {
+    "advance": 490,
+    "lsb": 12
+   },
+   "643": {
+    "advance": 588,
+    "lsb": 38
+   },
+   "691": {
+    "advance": 480,
+    "lsb": 33
+   },
+   "693": {
+    "advance": 480,
+    "lsb": 33
+   },
+   "921": {
+    "advance": 596,
+    "lsb": 69
+   },
+   "1058": {
+    "advance": 0,
+    "lsb": -40
+   },
+   "1151": {
+    "advance": 500,
+    "lsb": -3
+   },
+   "1382": {
+    "advance": 0,
+    "lsb": 40
+   },
+   "1416": {
+    "advance": 532,
+    "lsb": 65
+   },
+   "1612": {
+    "advance": 1244,
+    "lsb": 30
+   },
+   "1842": {
+    "advance": 685,
+    "lsb": 30
+   },
+   "2072": {
+    "advance": 2223,
+    "lsb": 30
+   },
+   "2303": {
+    "advance": 739,
+    "lsb": -25
+   },
+   "2368": {
+    "advance": 942,
+    "lsb": 32
+   },
+   "2391": {
+    "advance": 643,
+    "lsb": 19
+   },
+   "2413": {
+    "advance": 529,
+    "lsb": 28
+   },
+   "2533": {
+    "advance": 0,
+    "lsb": 50
+   }
+  }
+ }
+}

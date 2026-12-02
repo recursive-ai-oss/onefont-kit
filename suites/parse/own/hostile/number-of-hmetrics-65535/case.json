@@ -1,0 +1,29 @@
+{
+ "id": "own:parse/hostile/number-of-hmetrics-65535",
+ "suite": "parse",
+ "origin": "own",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff"],
+ "tags": ["hostile"],
+ "provenance": {
+  "font": "hostile/number-of-hmetrics-65535.ttf",
+  "face": 0,
+  "font_sha256": "4394592559be0012e6359cbd9ec909f74ee21458853016c886a41be2e5cdb1ff",
+  "note": "hhea.numberOfHMetrics is 65535",
+  "recipe": "tools/record/hostile.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "hostile/number-of-hmetrics-65535.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "metrics": ["units_per_em", "glyph_count", "outline_format", "ascender", "descender", "line_gap"],
+    "cmap": [32, 1488],
+    "glyphs": [0, 1, 2],
+    "outlines": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

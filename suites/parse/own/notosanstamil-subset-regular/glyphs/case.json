@@ -1,0 +1,120 @@
+{
+ "id": "own:parse/notosanstamil-subset-regular/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansTamil-Subset-Regular.ttf",
+  "face": 0,
+  "font_sha256": "5f89ebf10530eab4b53dcb2c9f15f188777bda5cefddd6fe9f8e4108f47b697e",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansTamil-Subset-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 5, 14, 17, 22, 30, 35, 38, 46, 52, 54, 63, 69, 71, 87, 104, 122, 139, 156, 174, 175, 191]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "5": {
+    "advance": 1313,
+    "lsb": 29
+   },
+   "14": {
+    "advance": 985,
+    "lsb": 52
+   },
+   "17": {
+    "advance": 1044,
+    "lsb": 88
+   },
+   "22": {
+    "advance": 1648,
+    "lsb": 57
+   },
+   "30": {
+    "advance": 869,
+    "lsb": 45
+   },
+   "35": {
+    "advance": 1172,
+    "lsb": 86
+   },
+   "38": {
+    "advance": 1619,
+    "lsb": 47
+   },
+   "46": {
+    "advance": 1160,
+    "lsb": 57
+   },
+   "52": {
+    "advance": 1070,
+    "lsb": 57
+   },
+   "54": {
+    "advance": 825,
+    "lsb": 49
+   },
+   "63": {
+    "advance": 875,
+    "lsb": 88
+   },
+   "69": {
+    "advance": 1027,
+    "lsb": 38
+   },
+   "71": {
+    "advance": 1965,
+    "lsb": 57
+   },
+   "87": {
+    "advance": 963,
+    "lsb": 88
+   },
+   "104": {
+    "advance": 1214,
+    "lsb": 83
+   },
+   "122": {
+    "advance": 789,
+    "lsb": 47
+   },
+   "139": {
+    "advance": 1152,
+    "lsb": 68
+   },
+   "156": {
+    "advance": 1347,
+    "lsb": 57
+   },
+   "174": {
+    "advance": 572,
+    "lsb": 63
+   },
+   "175": {
+    "advance": 572,
+    "lsb": 54
+   },
+   "191": {
+    "advance": 562,
+    "lsb": 57
+   }
+  }
+ }
+}

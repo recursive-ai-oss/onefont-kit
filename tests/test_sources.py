@@ -21,7 +21,7 @@ class VendoredDataTests(unittest.TestCase):
 
     def test_every_font_has_its_sha256_in_fonts_source_and_a_licence_text_beside_it(self):
         fonts = ROOT / "fonts"
-        files = [p for p in fonts.rglob("*") if p.suffix.lower() in (".ttf", ".otf", ".ttc")]
+        files = [p for p in fonts.rglob("*") if p.suffix.lower() in (".ttf", ".otf", ".ttc", ".woff", ".woff2")]
         note = (fonts / "SOURCE.md").read_text("utf-8")
         for p in files:
             digest = hashlib.sha256(p.read_bytes()).hexdigest()

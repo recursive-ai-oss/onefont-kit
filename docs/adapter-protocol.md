@@ -77,7 +77,7 @@ then one response per `run`, with the same `id`:
 | `status` | Fields |
 |---|---|
 | `ok` | the operation's fields |
-| `error` | `error`: `{"category", "message"}`. The library refused the input. Categories: `limit`, `syntax`, `other` |
+| `error` | `error`: `{"category", "message"}`. The library refused the input. Categories: `limit`, `syntax`, `other`, or the ones the operation's page defines (`parse` has its own) |
 | `unsupported` | `reason`: a short sentence. The adapter declines this case |
 | `crash` | `detail`: a short sentence. The library failed with an exception outside its own error types. A defect in the library; the case fails and the adapter keeps serving |
 
