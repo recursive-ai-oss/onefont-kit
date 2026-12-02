@@ -1,0 +1,43 @@
+{
+ "id": "own:shape/robust/variable-hvar-item-count-65535-wght-700",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-hvar-item-count-65535.ttf",
+  "face": 0,
+  "font_sha256": "e5ef3974a4b80581778673373f1813ffe74f356d51cb4ab6237e8b628b641d26",
+  "note": "HVAR's first item data says it holds 65535 rows, at wght 700",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "robust/variable-hvar-item-count-65535.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "variations": {
+    "wght": 700
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/gsub-context-calls-itself",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gsub-context-calls-itself.ttf",
+  "face": 0,
+  "font_sha256": "46709e4e5951eeb70ce8e27922da30b0f1cdab2290100a683713671dcb799fbb",
+  "note": "a context lookup whose only action is to apply the same lookup at the same position",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGH",
+  "fonts": [
+   {
+    "path": "robust/gsub-context-calls-itself.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

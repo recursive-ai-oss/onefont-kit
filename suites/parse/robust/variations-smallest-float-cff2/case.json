@@ -1,0 +1,78 @@
+{
+ "id": "own:parse/robust/variations-smallest-float-cff2",
+ "suite": "parse",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "NotoSansCJK-Variable-Subset.otf",
+  "face": 0,
+  "font_sha256": "4dcda1da75855f70eaf5b973b2f91548c19f4a0e95ed081065549f1c6715bc71",
+  "note": "variations smallest-float, CFF2 font",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [
+   {
+    "path": "NotoSansCJK-Variable-Subset.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "queries": {
+    "metrics": [
+     "units_per_em",
+     "glyph_count",
+     "outline_format"
+    ],
+    "cmap": [
+     65
+    ],
+    "axes": true,
+    "advances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "outlines": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "variations": {
+    "wght": 1e-45,
+    "wdth": -1e-45
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "own:shape/robust/gpos-mark-to-base-where-marks-are-bases",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gpos-mark-to-base-where-marks-are-bases.ttf",
+  "face": 0,
+  "font_sha256": "c4e99ec1ee1a2e7bf4cf6c606b2905efc314eb7bc1d95751068ae896bf487780",
+  "note": "a mark-to-base lookup whose base coverage includes the marks and a font with no GDEF, so every mark attaches to the mark before it, and the first to a letter",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "robust/gpos-mark-to-base-where-marks-are-bases.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "own:shape/robust/gsub-lookup-offsets-all-zero",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout",
+  "damaged"
+ ],
+ "provenance": {
+  "font": "robust/gsub-lookup-offsets-all-zero.ttf",
+  "face": 0,
+  "font_sha256": "fae9848f7e5d7b626163805003e9cf879750801fea54e0199c514d2c342bbd18",
+  "note": "every lookup offset in the lookup list is 0, so each lookup starts at the list's own header",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHA\u0301\u0302",
+  "fonts": [
+   {
+    "path": "robust/gsub-lookup-offsets-all-zero.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

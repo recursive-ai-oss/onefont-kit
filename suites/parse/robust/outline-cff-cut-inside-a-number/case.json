@@ -1,0 +1,49 @@
+{
+ "id": "own:parse/robust/outline-cff-cut-inside-a-number",
+ "suite": "parse",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/glyf",
+  "https://learn.microsoft.com/typography/opentype/spec/cff",
+  "https://adobe-type-tools.github.io/font-tech-notes/pdfs/5177.Type2.pdf"
+ ],
+ "tags": [
+  "robust",
+  "outline",
+  "limit"
+ ],
+ "provenance": {
+  "font": "robust/cff-limits.otf",
+  "face": 0,
+  "font_sha256": "5b144144eea085323ed26f37e277bcade8627f1ff539f21201210007a146d8cf",
+  "note": "glyph 11 of the synthetic CFF font: cut inside a number; the outline is asked for",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [
+   {
+    "path": "robust/cff-limits.otf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "queries": {
+    "metrics": [
+     "units_per_em",
+     "glyph_count",
+     "outline_format"
+    ],
+    "advances": [
+     11
+    ],
+    "outlines": [
+     11
+    ]
+   }
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

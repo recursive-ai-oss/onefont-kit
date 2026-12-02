@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/gsub-coverage-ranges-8000",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gsub-coverage-ranges-8000.ttf",
+  "face": 0,
+  "font_sha256": "db93dbb97af64b30ec730a2245df6022abc9037081556bd35f8b22f2e86324c1",
+  "note": "a coverage table (format 2) of 8000 ranges covering ids up to 63999",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGH",
+  "fonts": [
+   {
+    "path": "robust/gsub-coverage-ranges-8000.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

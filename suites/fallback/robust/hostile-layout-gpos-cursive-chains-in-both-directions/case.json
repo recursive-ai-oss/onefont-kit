@@ -1,0 +1,40 @@
+{
+ "id": "own:fallback/robust/hostile-layout-gpos-cursive-chains-in-both-directions",
+ "suite": "fallback",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "fonts": [
+   "NotoSans-Subset-Regular.ttf",
+   "robust/gpos-cursive-chains-in-both-directions.ttf"
+  ],
+  "note": "the layout font gpos-cursive-chains-in-both-directions first in a chain, with its letters in the text",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "fallback",
+  "text": "AAAA ABAB \u05e9\u05dc\u05d5\u05dd",
+  "fonts": [
+   {
+    "path": "robust/gpos-cursive-chains-in-both-directions.ttf",
+    "face": 0
+   },
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "robust": true
+ }
+}

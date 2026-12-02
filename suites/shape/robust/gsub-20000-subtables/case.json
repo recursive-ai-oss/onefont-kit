@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/gsub-20000-subtables",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gsub-20000-subtables.ttf",
+  "face": 0,
+  "font_sha256": "defacb3ca99e5e4ecfaad153f086404b988ee7af8260ad672909809c79653491",
+  "note": "one lookup of 20000 subtables that are one subtable, none of which matches the text",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGH",
+  "fonts": [
+   {
+    "path": "robust/gsub-20000-subtables.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

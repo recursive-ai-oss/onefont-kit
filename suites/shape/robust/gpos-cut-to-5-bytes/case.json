@@ -1,0 +1,41 @@
+{
+ "id": "own:shape/robust/gpos-cut-to-5-bytes",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout",
+  "damaged"
+ ],
+ "provenance": {
+  "font": "robust/gpos-cut-to-5-bytes.ttf",
+  "face": 0,
+  "font_sha256": "cda37243e3a6a662f17de0b703114189f7cf9ca2b3b2c8bc7f18a35069a16da2",
+  "note": "the GPOS table is only its first 5 of 448 bytes",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHA\u0301\u0302",
+  "fonts": [
+   {
+    "path": "robust/gpos-cut-to-5-bytes.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

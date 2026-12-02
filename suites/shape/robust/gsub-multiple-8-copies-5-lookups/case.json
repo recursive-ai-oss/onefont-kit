@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/gsub-multiple-8-copies-5-lookups",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gsub-multiple-8-copies-5-lookups.ttf",
+  "face": 0,
+  "font_sha256": "2417ea0b619f98d76b844bb85be84a5df2c141ad78f49bece9813be61b7cb384",
+  "note": "five lookups in a row turn each A into 8 glyphs: 32768 glyphs per character, unbounded",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "ABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGHABCDEFGH",
+  "fonts": [
+   {
+    "path": "robust/gsub-multiple-8-copies-5-lookups.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

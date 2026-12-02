@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/variable-gvar-header-bytes-replaced",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "hostile/variable-gvar-header-bytes-replaced.ttf",
+  "face": 0,
+  "font_sha256": "cdb876025051d70f61366ad8f836bcdd64aaa3b6b811bf269199b9bd6cc3375e",
+  "note": "variable-gvar-header-bytes-replaced.ttf from the hostile corpus, shaped",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "hostile/variable-gvar-header-bytes-replaced.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

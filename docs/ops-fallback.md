@@ -47,6 +47,15 @@ the index of the font in the request's `fonts`. They tile the text from 0 to the
 points, in order, with no gap and no overlap; each run is non-empty; no two neighbouring runs have the same
 font. An empty text has no runs: `[]`.
 
+## Errors and robust mode
+
+A library that cannot read one of the fonts answers `error` with `invalid-font`, and one that refuses a chain
+longer than it holds answers `error` with `limit` (the other categories of [ops-shape.md](ops-shape.md#errors) are
+possible too). Only a `robust` case may expect that: `"expect": {"robust": true}` passes with an `ok` answer that
+tiles the text as described below, or with an `error` in those categories, and fails with a crash or a hang.
+`suites/fallback/robust/` has chains whose first or last font is damaged, chains led by a hostile layout font, and
+chains of 32 to 1000 copies of one font.
+
 ## Comparison
 
 All of it: every triple, in order. The judge rejects an answer that does not tile the text, names a font

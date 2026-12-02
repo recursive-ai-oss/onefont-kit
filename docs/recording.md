@@ -56,3 +56,13 @@ A new group is a new `suites/shape/<group>/inputs.json`.
 Inputs come from the tests and test data of onefont-csharp at the revision the case's `provenance.revision`
 names, and from cases written for the kit. The library's golden digests are not used: they are hashes of its
 own output.
+
+## Robustness cases
+
+`tools/record/robust.py` writes `fonts/robust/` and the `robust/` directories of the `shape`, `parse` and `fallback`
+suites. They have no expected values (`{"robust": true}`), so the tool needs no HarfBuzz and no third-party package:
+the fonts are assembled byte by byte by `tools/record/sfnt.py`, or are byte edits of `NotoSans-Variable-Subset.ttf`.
+`python3 tools/record/robust.py` rewrites them, `--check` fails on a missing, extra or differing file or a font
+without its `fonts/SOURCE.md` row, and `--source-rows` prints those rows. As a sanity check of the hostile layout
+fonts, HarfBuzz 15.0.0 (uharfbuzz 0.57.0) shapes every one of them at once, refusing the glyph bombs by its own
+limits.

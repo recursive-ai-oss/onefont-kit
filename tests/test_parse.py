@@ -159,7 +159,7 @@ class SuiteTests(unittest.TestCase):
                     if kind != "axes":
                         self.assertEqual(len(asked), len(c.expect[kind]), c.id)
             else:
-                self.assertIn("hostile", c.id)
+                self.assertTrue("hostile" in c.id or "/robust/" in c.id, c.id)
 
     def test_every_face_of_every_font_is_covered(self):
         ids = {c.id for c in cases.load_suite("parse")}

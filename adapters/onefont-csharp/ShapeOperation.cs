@@ -88,21 +88,26 @@ internal sealed class ShapeOperation : IOperation
             }
             catch (FontFormatException e)
             {
-                throw new OperationError("font", e.Message);
+                throw new OperationError("invalid-font", e.Message);
             }
 
             _faces[(font.Path, font.Face)] = face;
         }
 
-        face = Variations.Instance(face, args);
         var run = new ShapedRun();
         try
         {
+            face = Variations.Instance(face, args);
             TextShaping.ShapeRun(text.ToString(), face, run, rtl, options);
         }
         catch (FontFormatException e)
         {
-            throw new OperationError("font", e.Message);
+            throw new OperationError("invalid-font", e.Message);
+        }
+        catch (ArgumentException e)
+        {
+            // The library refuses a run longer than TextShaping.MaxRunLength with an ArgumentException.
+            throw new OperationError("limit", e.Message);
         }
 
         var glyphs = new List<(int Gid, int Cluster, int Ax, int Dx, int Dy)>();

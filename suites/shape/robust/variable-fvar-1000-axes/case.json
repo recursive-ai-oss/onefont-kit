@@ -1,0 +1,40 @@
+{
+ "id": "own:shape/robust/variable-fvar-1000-axes",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/otvarcommonformats",
+  "https://learn.microsoft.com/typography/opentype/spec/fvar",
+  "https://learn.microsoft.com/typography/opentype/spec/gvar"
+ ],
+ "tags": [
+  "robust",
+  "variations"
+ ],
+ "provenance": {
+  "font": "robust/variable-fvar-1000-axes.ttf",
+  "face": 0,
+  "font_sha256": "886e77a1894e7f1038d83c76c2ad07d8d852e48f1b0b09ba6edfefc6edaf4fd5",
+  "note": "fvar declares 1000 axes (the first two are the font's own); gvar, avar and HVAR still describe two",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": "AVAToWaffle fi",
+  "fonts": [
+   {
+    "path": "robust/variable-fvar-1000-axes.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}

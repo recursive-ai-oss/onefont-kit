@@ -153,6 +153,7 @@ A font the library refuses answers `status: "error"` with `error.category` one o
 | `unsupported-variations` | the request has `variations`, the font has an `fvar` table, and the library does not read variations ([variations.md](variations.md#unsupported)) |
 | `unsupported-format` | a valid font in a form the library does not read (WOFF, WOFF2, CFF2, a variable-font feature) |
 | `face-index-out-of-range` | `face` is not a face of the file |
+| `limit` | the font is within the format but over a limit of the library (a glyph with too many points, composites nested too deep, a charstring that runs too long); allowed in `robust` mode only |
 
 A case written for a font a library cannot read at all (a `CFF2` font for a library without `CFF2`) is
 answered with `invalid-font` or `unsupported-format`; the case fails and the library's deviations say why.
@@ -201,6 +202,20 @@ beyond an axis's range (their expectation is the clamped instance's), an axis th
 default named explicitly. The `hostile/variable-*` cases are the TrueType variable font with its `fvar`, `avar`,
 `gvar`, `HVAR` or `MVAR` table truncated or its fields corrupted, each asked at the default instance and at
 `wght=700` in `robust` mode.
+
+## Robustness cases
+
+`suites/parse/robust/` (ids `own:parse/robust/<name>`, all `{"robust": true}`) asks for the outline of one glyph at
+a time from two synthetic fonts that break the limits a library has to keep: a TrueType font with a glyph of 60,000
+points, one of 32,767 contours, composites nested 200 deep, a composite that doubles at each of 40 levels, one of
+20,000 components, one 30 wide and 6 deep, a two-glyph cycle, a component that does not exist and a composite cut
+short; and a CFF font with subroutines that double at each of 40 levels (local and global), call themselves or each
+other, nest 1000 deep, draw 270,000 segments by repeated calls, take 200 operands, call an index that does not exist
+or end in the middle of a number. It also runs the wide hostile variable fonts (an `fvar` with 65, 200 and 1000 axes
+and 5000 instances, `avar` maps that cannot be inverted or hold 30,000 pairs, `gvar` tuple counts at the format's
+maximum, `HVAR` and `MVAR` counts of 65535) at the default instance and at `wght=700`, and requests whose
+`variations` hold the largest finite float, the smallest, two hundred unknown tags and values far outside the axes.
+`tools/record/robust.py` builds the fonts (`fonts/robust/`) and writes the cases; `--check` verifies them.
 
 ## Recording
 

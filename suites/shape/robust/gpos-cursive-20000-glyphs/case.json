@@ -1,0 +1,42 @@
+{
+ "id": "own:shape/robust/gpos-cursive-20000-glyphs",
+ "suite": "shape",
+ "origin": "own",
+ "refs": [
+  "https://learn.microsoft.com/typography/opentype/spec/gsub",
+  "https://learn.microsoft.com/typography/opentype/spec/gpos",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "robust",
+  "layout"
+ ],
+ "provenance": {
+  "font": "robust/gpos-cursive-20000-glyphs.ttf",
+  "face": 0,
+  "font_sha256": "886f3a37c91aa41c44c9abbb3a7416d4aadf8f68cb04f289c1c45e6ce036d482",
+  "note": "a cursive chain 20000 glyphs long",
+  "recipe": "tools/record/robust.py"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "robust/gpos-cursive-20000-glyphs.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "robust": true
+ }
+}
