@@ -1,0 +1,45 @@
+{
+ "font": {
+  "path": "nogpos/NotoSansArabic-NoGPOS.ttf",
+  "face": 0
+ },
+ "direction": "rtl",
+ "script": "Arab",
+ "language": null,
+ "features": [],
+ "tags": [
+  "marks",
+  "no-gpos",
+  "arabic"
+ ],
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://www.unicode.org/reports/tr44/#Canonical_Combining_Class_Values"
+ ],
+ "cases": [
+  {
+   "name": "fatha",
+   "text": "بَ"
+  },
+  {
+   "name": "kasra",
+   "text": "بِ"
+  },
+  {
+   "name": "shadda-fatha",
+   "text": "بَّ"
+  },
+  {
+   "name": "tanween",
+   "text": "بً"
+  },
+  {
+   "name": "superscript-alef",
+   "text": "بٰ"
+  },
+  {
+   "name": "word",
+   "text": "بِسْم"
+  }
+ ]
+}

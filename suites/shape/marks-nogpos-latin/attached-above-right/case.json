@@ -1,0 +1,43 @@
+{
+ "id": "harfbuzz:shape/marks-nogpos-latin/attached-above-right",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr44/#Canonical_Combining_Class_Values",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "marks",
+  "no-gpos",
+  "latin"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "class 216, attached, no gap"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "nogpos/NotoSans-Shaping-NoGPOS.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 89, "cluster": 0, "ax": 529, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1072, "cluster": 0, "ax": 0, "ay": 0, "dx": -108, "dy": -10}
+  ]
+ }
+}

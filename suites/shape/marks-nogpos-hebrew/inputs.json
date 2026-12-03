@@ -1,0 +1,62 @@
+{
+ "font": {
+  "path": "nogpos/NotoSansHebrew-NoGPOS.ttf",
+  "face": 0
+ },
+ "direction": "rtl",
+ "script": "Hebr",
+ "language": null,
+ "features": [],
+ "tags": [
+  "marks",
+  "no-gpos",
+  "hebrew"
+ ],
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/hebrew",
+  "https://www.unicode.org/reports/tr44/#Canonical_Combining_Class_Values"
+ ],
+ "cases": [
+  {
+   "name": "sheva",
+   "text": "אְ",
+   "note": "Hebrew points sit under the letter"
+  },
+  {
+   "name": "hiriq-dagesh",
+   "text": "בִּ"
+  },
+  {
+   "name": "holam",
+   "text": "אֹ"
+  },
+  {
+   "name": "shin-dot",
+   "text": "שׁ"
+  },
+  {
+   "name": "sin-dot",
+   "text": "שׂ"
+  },
+  {
+   "name": "shin-dot-and-qamats",
+   "text": "שָׁ"
+  },
+  {
+   "name": "rafe",
+   "text": "בֿ"
+  },
+  {
+   "name": "cantillation-above",
+   "text": "א֮"
+  },
+  {
+   "name": "cantillation-below",
+   "text": "א֭"
+  },
+  {
+   "name": "word",
+   "text": "שָׁלוֹם"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosansarabic-nogpos/axes",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar"],
+ "tags": [],
+ "provenance": {
+  "font": "nogpos/NotoSansArabic-NoGPOS.ttf",
+  "face": 0,
+  "font_sha256": "41442fb672159a75f01d933268ea371db4034ac8c730e586f4f75e121ec39268",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "nogpos/NotoSansArabic-NoGPOS.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "axes": true,
+    "instance_names": true
+   }
+  }
+ },
+ "expect": {
+  "axes": {
+   "axes": [],
+   "instances": []
+  },
+  "instance_names": []
+ }
+}

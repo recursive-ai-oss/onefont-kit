@@ -1,0 +1,34 @@
+{
+ "font": {
+  "path": "nogpos/NotoSans-Shaping-NoGPOS.ttf",
+  "face": 0
+ },
+ "direction": "rtl",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "tags": [
+  "marks",
+  "no-gpos",
+  "latin",
+  "rtl"
+ ],
+ "refs": [
+  "https://www.unicode.org/reports/tr44/#Canonical_Combining_Class_Values",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "cases": [
+  {
+   "name": "above-rtl",
+   "text": "x̀"
+  },
+  {
+   "name": "below-and-above-rtl",
+   "text": "x̣́"
+  },
+  {
+   "name": "run-rtl",
+   "text": "Wx́ m̂"
+  }
+ ]
+}

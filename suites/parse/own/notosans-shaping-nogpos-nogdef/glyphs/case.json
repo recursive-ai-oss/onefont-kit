@@ -1,0 +1,132 @@
+{
+ "id": "own:parse/notosans-shaping-nogpos-nogdef/glyphs",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/hmtx"],
+ "tags": [],
+ "provenance": {
+  "font": "nogpos/NotoSans-Shaping-NoGPOS-NoGDEF.ttf",
+  "face": 0,
+  "font_sha256": "f66831882a6bd1ba7ae0f8421b1a5812ae6e6dba2de9a0417d207c654891859e",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "nogpos/NotoSans-Shaping-NoGPOS-NoGDEF.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "glyphs": [0, 1, 76, 107, 150, 214, 225, 299, 321, 333, 428, 446, 535, 549, 616, 642, 698, 749, 795, 856, 963, 1070, 1099, 1174, 1175, 1177]
+   }
+  }
+ },
+ "expect": {
+  "glyphs": {
+   "0": {
+    "advance": 600,
+    "lsb": 94
+   },
+   "1": {
+    "advance": 260,
+    "lsb": 0
+   },
+   "76": {
+    "advance": 534,
+    "lsb": 85
+   },
+   "107": {
+    "advance": 509,
+    "lsb": 40
+   },
+   "150": {
+    "advance": 781,
+    "lsb": 61
+   },
+   "214": {
+    "advance": 556,
+    "lsb": 97
+   },
+   "225": {
+    "advance": 615,
+    "lsb": 55
+   },
+   "299": {
+    "advance": 731,
+    "lsb": 90
+   },
+   "321": {
+    "advance": 418,
+    "lsb": 40
+   },
+   "333": {
+    "advance": 268,
+    "lsb": 72
+   },
+   "428": {
+    "advance": 907,
+    "lsb": 97
+   },
+   "446": {
+    "advance": 1052,
+    "lsb": 97
+   },
+   "535": {
+    "advance": 640,
+    "lsb": 6
+   },
+   "549": {
+    "advance": 1095,
+    "lsb": 55
+   },
+   "616": {
+    "advance": 696,
+    "lsb": 97
+   },
+   "642": {
+    "advance": 750,
+    "lsb": 1
+   },
+   "698": {
+    "advance": 725,
+    "lsb": 54
+   },
+   "749": {
+    "advance": 613,
+    "lsb": 79
+   },
+   "795": {
+    "advance": 840,
+    "lsb": 51
+   },
+   "856": {
+    "advance": 599,
+    "lsb": 74
+   },
+   "963": {
+    "advance": 400,
+    "lsb": 55
+   },
+   "1070": {
+    "advance": 0,
+    "lsb": -88
+   },
+   "1099": {
+    "advance": 0,
+    "lsb": -145
+   },
+   "1174": {
+    "advance": 258,
+    "lsb": 85
+   },
+   "1175": {
+    "advance": 258,
+    "lsb": -55
+   },
+   "1177": {
+    "advance": 258,
+    "lsb": -55
+   }
+  }
+ }
+}

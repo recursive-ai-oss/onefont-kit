@@ -1,0 +1,35 @@
+{
+ "id": "own:parse/notosans-shaping-nogpos/style",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/os2", "https://learn.microsoft.com/typography/opentype/spec/head"],
+ "tags": [],
+ "provenance": {
+  "font": "nogpos/NotoSans-Shaping-NoGPOS.ttf",
+  "face": 0,
+  "font_sha256": "b0dbd0bd25244010eb3ae44e7bcb261a53132aaa975ab0f531dc9a365a7f24f3",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1",
+  "fields": {
+   "fsSelection": 320,
+   "usWeightClass": 400,
+   "macStyle": 0
+  }
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "nogpos/NotoSans-Shaping-NoGPOS.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "style": true
+   }
+  }
+ },
+ "expect": {
+  "style": {
+   "is_bold": false,
+   "is_italic": false
+  }
+ }
+}

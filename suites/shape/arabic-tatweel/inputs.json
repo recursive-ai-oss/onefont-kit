@@ -23,6 +23,15 @@
    "text": "ـ"
   },
   {
+   "name": "tatweel-pair",
+   "text": "ــ",
+   "note": "two tatweels join each other: the first takes its initial form and the second its final form, 740 units in all"
+  },
+  {
+   "name": "tatweel-triple",
+   "text": "ـــ"
+  },
+  {
    "name": "tatweel-before-beh",
    "text": "ـب",
    "note": "U+0640 is joining type C: it joins on both sides, so the beh after it takes its final form and the tatweel its initial form"

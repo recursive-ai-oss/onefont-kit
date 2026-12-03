@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/marks-nogpos-latin-rtl/run-rtl",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr44/#Canonical_Combining_Class_Values",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "tags": [
+  "marks",
+  "no-gpos",
+  "latin",
+  "rtl"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "nogpos/NotoSans-Shaping-NoGPOS.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Latn",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 78, "cluster": 4, "ax": 935, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1051, "cluster": 4, "ax": 0, "ay": 0, "dx": -470, "dy": 2},
+   {"gid": 1, "cluster": 3, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 89, "cluster": 1, "ax": 529, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1049, "cluster": 1, "ax": 0, "ay": 0, "dx": -40, "dy": -4},
+   {"gid": 56, "cluster": 0, "ax": 930, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

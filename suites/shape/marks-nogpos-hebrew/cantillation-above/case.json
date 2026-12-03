@@ -1,0 +1,42 @@
+{
+ "id": "harfbuzz:shape/marks-nogpos-hebrew/cantillation-above",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/hebrew",
+  "https://www.unicode.org/reports/tr44/#Canonical_Combining_Class_Values"
+ ],
+ "tags": [
+  "marks",
+  "no-gpos",
+  "hebrew"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "nogpos/NotoSansHebrew-NoGPOS.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Hebr",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 145, "cluster": 0, "ax": 0, "ay": 0, "dx": -50, "dy": 10},
+   {"gid": 1, "cluster": 0, "ax": 632, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

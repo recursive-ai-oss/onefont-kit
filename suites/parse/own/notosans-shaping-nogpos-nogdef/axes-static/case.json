@@ -1,0 +1,32 @@
+{
+ "id": "own:parse/notosans-shaping-nogpos-nogdef/axes",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/fvar"],
+ "tags": [],
+ "provenance": {
+  "font": "nogpos/NotoSans-Shaping-NoGPOS-NoGDEF.ttf",
+  "face": 0,
+  "font_sha256": "f66831882a6bd1ba7ae0f8421b1a5812ae6e6dba2de9a0417d207c654891859e",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "nogpos/NotoSans-Shaping-NoGPOS-NoGDEF.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "axes": true,
+    "instance_names": true
+   }
+  }
+ },
+ "expect": {
+  "axes": {
+   "axes": [],
+   "instances": []
+  },
+  "instance_names": []
+ }
+}

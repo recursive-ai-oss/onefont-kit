@@ -1,0 +1,124 @@
+{
+ "font": {
+  "path": "nogpos/NotoSans-Shaping-NoGPOS.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "tags": [
+  "marks",
+  "no-gpos",
+  "latin"
+ ],
+ "refs": [
+  "https://www.unicode.org/reports/tr44/#Canonical_Combining_Class_Values",
+  "https://learn.microsoft.com/typography/opentype/spec/gdef"
+ ],
+ "cases": [
+  {
+   "name": "above",
+   "text": "x̀",
+   "note": "a mark of class 230 is centred over the base and lifted above it"
+  },
+  {
+   "name": "above-wide-base",
+   "text": "Ẅ"
+  },
+  {
+   "name": "above-low-base",
+   "text": "m̂"
+  },
+  {
+   "name": "below",
+   "text": "x̣",
+   "note": "class 220 under the base: the glyph is already below the baseline, so it is not moved up"
+  },
+  {
+   "name": "below-and-above",
+   "text": "x̣́"
+  },
+  {
+   "name": "stacked-above",
+   "text": "x̀́",
+   "note": "a second mark of the same class rises over the first"
+  },
+  {
+   "name": "stacked-same-mark",
+   "text": "x̀̀"
+  },
+  {
+   "name": "stacked-below",
+   "text": "x̣̣"
+  },
+  {
+   "name": "above-right",
+   "text": "x̕",
+   "note": "class 232 is aligned with the base's advance edge"
+  },
+  {
+   "name": "attached-above-right",
+   "text": "x̛",
+   "note": "class 216, attached, no gap"
+  },
+  {
+   "name": "attached-below",
+   "text": "x̧",
+   "note": "class 202 touches the bottom of the base"
+  },
+  {
+   "name": "overlay",
+   "text": "m̴",
+   "note": "class 1 is centred, not moved vertically"
+  },
+  {
+   "name": "iota-subscript",
+   "text": "ᾳ",
+   "note": "class 240"
+  },
+  {
+   "name": "double-below",
+   "text": "x͜",
+   "note": "class 233 is centred on the base's advance edge"
+  },
+  {
+   "name": "double-above",
+   "text": "x͝"
+  },
+  {
+   "name": "mark-after-mark-class-change",
+   "text": "x̀̕",
+   "note": "a mark of another class is placed against the base alone"
+  },
+  {
+   "name": "deprecated-mark",
+   "text": "a̓",
+   "note": "U+0343 is canonically U+0313"
+  },
+  {
+   "name": "run",
+   "text": "Wxṃ́ ẍ"
+  },
+  {
+   "name": "leading-mark",
+   "text": "́x",
+   "note": "a mark with no base is not moved"
+  },
+  {
+   "name": "after-space",
+   "text": " ́",
+   "note": "a base with no outline has an empty box"
+  },
+  {
+   "name": "after-zwj",
+   "text": "x‍̀",
+   "note": "default-ignorable characters between base and mark are skipped"
+  },
+  {
+   "name": "enclosing-mark",
+   "text": "a҈",
+   "note": "U+0488 is enclosing: with the font's glyph classes it is zeroed like a nonspacing mark"
+  }
+ ]
+}

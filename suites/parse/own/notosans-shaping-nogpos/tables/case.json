@@ -1,0 +1,44 @@
+{
+ "id": "own:parse/notosans-shaping-nogpos/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff#table-directory"],
+ "tags": [],
+ "provenance": {
+  "font": "nogpos/NotoSans-Shaping-NoGPOS.ttf",
+  "face": 0,
+  "font_sha256": "b0dbd0bd25244010eb3ae44e7bcb261a53132aaa975ab0f531dc9a365a7f24f3",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "nogpos/NotoSans-Shaping-NoGPOS.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["GDEF", "GSUB", "OS/2", "cmap", "gasp", "glyf", "head", "hhea", "hmtx", "loca", "maxp", "name", "post", "COLR", "vhea", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "GDEF": true,
+   "GSUB": true,
+   "OS/2": true,
+   "cmap": true,
+   "gasp": true,
+   "glyf": true,
+   "head": true,
+   "hhea": true,
+   "hmtx": true,
+   "loca": true,
+   "maxp": true,
+   "name": true,
+   "post": true,
+   "COLR": false,
+   "vhea": false,
+   "ZZZZ": false
+  }
+ }
+}

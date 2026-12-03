@@ -1,0 +1,42 @@
+{
+ "id": "harfbuzz:shape/marks-nogpos-arabic/superscript-alef",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://www.unicode.org/reports/tr44/#Canonical_Combining_Class_Values"
+ ],
+ "tags": [
+  "marks",
+  "no-gpos",
+  "arabic"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "nogpos/NotoSansArabic-NoGPOS.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 59, "cluster": 0, "ax": 0, "ay": 0, "dx": 421, "dy": -68},
+   {"gid": 69, "cluster": 0, "ax": 993, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
