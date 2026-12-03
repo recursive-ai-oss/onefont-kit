@@ -1,0 +1,51 @@
+{
+ "id": "harfbuzz:shape/feature-ranges/non-bmp-indices-count-code-points",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://harfbuzz.github.io/harfbuzz-hb-common.html#hb-feature-t",
+  "https://developer.mozilla.org/docs/Web/CSS/font-feature-settings",
+  "docs/ops-shape.md"
+ ],
+ "tags": [
+  "feature-ranges"
+ ],
+ "requires": [
+  "shape-feature-ranges"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "the range counts code points, not UTF-16 units or bytes"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "-liga[5:7]"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 0, "cluster": 0, "ax": 600, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 1, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 339, "cluster": 2, "ax": 602, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 4, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 71, "cluster": 5, "ax": 344, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 74, "cluster": 6, "ax": 258, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

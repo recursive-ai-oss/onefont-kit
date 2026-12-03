@@ -38,7 +38,7 @@ from record import geometry, hostile, identity, variable  # noqa: E402
 
 SUITE = ROOT / "suites" / "parse" / "own"
 FONTS = ROOT / "fonts"
-SKIP_DIRS = {"hostile", "robust", "derived", "lookups"}  # lookups: synthetic fonts for the shape suite, not parse subjects
+SKIP_DIRS = {"hostile", "robust", "derived", "lookups", "colour"}  # lookups: synthetic fonts for the shape suite; colour: a bitmap-only font for the fallback suite; neither is a parse subject
 ABSENT_TABLES = ["COLR", "vhea", "ZZZZ"]
 CMAP_SAMPLE = 36
 GLYPH_SAMPLE = 24

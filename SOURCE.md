@@ -14,6 +14,13 @@ beside it with the URL, the release and the SHA-256 of every file; a kit self-te
 - `suites/parse/own/`: expectations recorded from the bytes of `fonts/` with uharfbuzz 0.57.0 (HarfBuzz 15.0.0) and fontTools 4.69.1 (`ttx`), both prebuilt wheels used as black boxes; see `docs/ops-parse.md`, Recording. Our own data, CC0.
 - `suites/property/unicode/`: the Unicode Character Database 17.0.0 data files for joining type, East Asian
   width and scripts: `ArabicShaping.txt`, `DerivedJoiningType.txt`, `EastAsianWidth.txt`, `Scripts.txt`.
+- `suites/shape/{grapheme-clusters,feature-ranges,arabic-tatweel}`: recorded from HarfBuzz 15.0.0 (`uharfbuzz` 0.57.0)
+  like the rest of `suites/shape/`, texts written for the kit. Feature ranges are passed to HarfBuzz as
+  `(start, end, value)` triples; a grapheme cluster case lists its UAX #29 clusters by hand and the recorder
+  replaces each glyph's HarfBuzz cluster by the start of the grapheme cluster that holds it, so only the cluster
+  values come from the specification, the glyphs from HarfBuzz (`docs/ops-shape.md`).
+- `suites/fallback/own/emoji/`: as the rest of `suites/fallback/own/`, with the emoji-sequence rule of
+  UTS #51 (`docs/ops-fallback.md`) applied by `tools/record/fallback.py`.
 - `fonts/`: the shared font corpus, with its own `SOURCE.md` and licence texts (see `docs/case-format.md`).
 
 - `suites/fallback/own/`: not vendored but recorded. Coverage of the Noto subsets in `fonts/` comes from

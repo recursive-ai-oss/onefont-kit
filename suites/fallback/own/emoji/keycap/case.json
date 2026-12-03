@@ -1,0 +1,71 @@
+{
+ "id": "own:fallback/emoji/keycap",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "emoji"
+ ],
+ "requires": [
+  "fallback-emoji-presentation"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; emoji sequences take the first colour font that covers them",
+  "why": "a keycap sequence is an emoji sequence: the colour font that covers its digit draws it although the text font covers the digit too"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   49,
+   65039,
+   8419,
+   32,
+   35,
+   65039,
+   8419,
+   49
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "colour/NotoColorEmoji-subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "emoji_presentation": true
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    3,
+    1
+   ],
+   [
+    3,
+    4,
+    0
+   ],
+   [
+    4,
+    7,
+    1
+   ],
+   [
+    7,
+    8,
+    0
+   ]
+  ]
+ }
+}

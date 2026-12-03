@@ -1,0 +1,64 @@
+{
+ "font": {
+  "path": "NotoSansArabic-Regular.ttf",
+  "face": 0
+ },
+ "direction": "rtl",
+ "script": "Arab",
+ "language": null,
+ "features": [],
+ "tags": [
+  "arabic",
+  "joining",
+  "tatweel"
+ ],
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://www.unicode.org/reports/tr44/#Joining_Type",
+  "https://www.unicode.org/Public/17.0.0/ucd/ArabicShaping.txt"
+ ],
+ "cases": [
+  {
+   "name": "tatweel-alone",
+   "text": "ـ"
+  },
+  {
+   "name": "tatweel-before-beh",
+   "text": "ـب",
+   "note": "U+0640 is joining type C: it joins on both sides, so the beh after it takes its final form and the tatweel its initial form"
+  },
+  {
+   "name": "tatweel-after-beh",
+   "text": "بـ"
+  },
+  {
+   "name": "tatweel-between-behs",
+   "text": "بـب"
+  },
+  {
+   "name": "tatweels-around-beh",
+   "text": "ــبــ"
+  },
+  {
+   "name": "tatweel-before-alef",
+   "text": "بـا"
+  },
+  {
+   "name": "tatweel-after-alef",
+   "text": "اـب",
+   "note": "alef joins only to the right, so it cannot join the tatweel after it"
+  },
+  {
+   "name": "tatweel-with-fatha",
+   "text": "بَـب"
+  },
+  {
+   "name": "tatweel-before-space",
+   "text": "بـ ب"
+  },
+  {
+   "name": "tatweel-in-word",
+   "text": "مـــحمد"
+  }
+ ]
+}

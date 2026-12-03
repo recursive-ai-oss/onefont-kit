@@ -13,7 +13,8 @@
   "latin-bidi": [["NotoSans-Subset-Regular.ttf", 0], ["NotoSans-Bidi-Subset.ttf", 0]],
   "bidi-deva": [["NotoSans-Bidi-Subset.ttf", 0], ["NotoSansDevanagari-Subset-Regular.ttf", 0]],
   "latin-deva": [["NotoSans-Subset-Regular.ttf", 0], ["NotoSansDevanagari-Subset-Regular.ttf", 0]],
-  "thai-arabic": [["NotoSansThai-Subset-Regular.ttf", 0], ["NotoSansArabic-Subset-Regular.ttf", 0]]
+  "thai-arabic": [["NotoSansThai-Subset-Regular.ttf", 0], ["NotoSansArabic-Subset-Regular.ttf", 0]],
+  "latin-emoji": [["NotoSans-Subset-Regular.ttf", 0], ["colour/NotoColorEmoji-subset.ttf", 0]]
  },
  "cases": [
   {"name": "mix/all-scripts-in-order", "chain": "mix", "tags": ["scripts"],
@@ -85,6 +86,13 @@
   {"name": "edge/one-character", "chain": "mix-reversed", "tags": ["edge"],
    "why": "a text of one cluster is one run",
    "clusters": ["\u0645"]},
+  {"name": "emoji/keycap-plain-rule", "chain": "latin-emoji", "tags": ["emoji"], "why": "without the option the first font that covers the digit draws a keycap sequence: the plain rule, as for any cluster", "clusters": ["1\ufe0f\u20e3", "#\ufe0f\u20e3"]},
+  {"name": "emoji/keycap", "chain": "latin-emoji", "tags": ["emoji"], "emoji_presentation": true, "why": "a keycap sequence is an emoji sequence: the colour font that covers its digit draws it although the text font covers the digit too", "clusters": ["1\ufe0f\u20e3", " ", "#\ufe0f\u20e3", "1"]},
+  {"name": "emoji/vs16-on-digit", "chain": "latin-emoji", "tags": ["emoji"], "emoji_presentation": true, "why": "a digit with the emoji variation selector asks for emoji presentation; the digit alone does not", "clusters": ["1", "1\ufe0f", "1"]},
+  {"name": "emoji/vs15-stays-text", "chain": "latin-emoji", "tags": ["emoji"], "emoji_presentation": true, "why": "the text variation selector (U+FE0E) keeps the plain rule, and a keycap with it is not an emoji sequence", "clusters": ["1\ufe0e", "1\ufe0e\u20e3"]},
+  {"name": "emoji/no-colour-font-covers", "chain": "latin-emoji", "tags": ["emoji"], "emoji_presentation": true, "why": "the copyright sign with the emoji selector: the colour font lacks it, so the plain rule applies and the text font draws it", "clusters": ["\u00a9\ufe0f", "\u00a9"]},
+  {"name": "emoji/sequences-only-colour-covers", "chain": "latin-emoji", "tags": ["emoji"], "emoji_presentation": true, "why": "pictographs, a modifier sequence, a flag and a ZWJ family that only the colour font covers", "clusters": ["\ud83d\ude00", "\ud83d\udc4d\ud83c\udffd", "\ud83c\uddfa\ud83c\uddf8", "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67", "\u2764\ufe0f"]},
+  {"name": "emoji/text-between", "chain": "latin-emoji", "tags": ["emoji"], "emoji_presentation": true, "why": "Latin text with an emoji keycap in the middle: three runs, the middle one in the colour font", "clusters": ["N", "o", ".", " ", "1\ufe0f\u20e3", " ", "o", "k"]},
   {"name": "shaped/mix-rtl-scripts", "chain": "mix", "tags": ["shaped"], "why": "Latin, Arabic, Hebrew and CJK in a chain of six fonts: each run shaped with its own font, the single spaces between them with the first; right to left, as a paragraph with Arabic and Hebrew is", "shape": {"direction": "rtl", "language": null, "features": []}, "clusters": ["H", "i", " ", "\u0645", "\u0631", " ", "\u05e9", "\u05dc", " ", "\u65e5", "\u672c"]},
   {"name": "shaped/mix-indic-thai", "chain": "mix", "tags": ["shaped"], "why": "Latin, Devanagari (reordered vowel sign, conjunct) and Thai in one chain, left to right", "shape": {"direction": "ltr", "language": null, "features": []}, "clusters": ["H", "i", " ", "\u0915\u093f", " ", "\u0915\u094d\u0937", " ", "\u0e01\u0e34", "\u0e32"]},
   {"name": "shaped/latin-arabic-rtl", "chain": "latin-arabic", "tags": ["shaped"], "why": "the same text as one right-to-left paragraph: each run's glyphs are in display order, the runs in text order", "shape": {"direction": "rtl", "language": null, "features": []}, "clusters": ["1", "2", " ", "a", "b", " ", "\u0645", "\u0631", " ", "3"]},

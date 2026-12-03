@@ -1,6 +1,9 @@
 package main
 
 import (
+	"strconv"
+	"strings"
+
 	"recursiveai.org/go/onefont"
 )
 
@@ -10,6 +13,8 @@ func init() {
 	capability("shape-inferred-script")
 	capability("shape-origins")
 	capability("shape-runs")
+	capability("shape-grapheme-clusters")
+	capability("shape-feature-ranges")
 }
 
 // shapeArgs are the arguments of a shape request (docs/ops-shape.md).
@@ -21,7 +26,9 @@ type shapeArgs struct {
 	Variations map[string]float64 `json:"variations"`
 	ScriptMode string             `json:"script_mode"`
 	Origins    bool               `json:"origins"`
-	Runs       []struct {
+	// ClusterLevel is "grapheme" for clusters that are UAX #29 grapheme clusters.
+	ClusterLevel string `json:"cluster_level"`
+	Runs         []struct {
 		Start     int    `json:"start"`
 		End       int    `json:"end"`
 		Direction string `json:"direction"`
@@ -59,20 +66,72 @@ func shapeFont(req *request, variations map[string]float64) (onefont.Font, error
 	return face, nil
 }
 
-// featureOptions turns language and feature settings into options.
-func featureOptions(language *string, features []string) ([]onefont.ShapeOption, error) {
+// featureOptions turns language and feature settings into options. A setting
+// may carry a range of code point indices, "tag[a:b]", "tag[a:]", "tag[:b]"
+// or "tag[a]"; offsets maps a code point index to a byte offset of the text
+// (one entry more than the text has code points).
+func featureOptions(language *string, features []string, offsets []int) ([]onefont.ShapeOption, error) {
 	var opts []onefont.ShapeOption
 	if language != nil {
 		opts = append(opts, onefont.WithLanguage(*language))
 	}
 	for _, s := range features {
-		f, err := onefont.ParseFeature(s)
+		open := strings.IndexByte(s, '[')
+		if open < 0 {
+			f, err := onefont.ParseFeature(s)
+			if err != nil {
+				return nil, &opError{"syntax", err.Error()}
+			}
+			opts = append(opts, onefont.WithFeatures(f))
+			continue
+		}
+		closing := strings.IndexByte(s, ']')
+		if closing < open {
+			return nil, &opError{"syntax", "unclosed feature range in " + s}
+		}
+		f, err := onefont.ParseFeature(s[:open] + s[closing+1:])
 		if err != nil {
 			return nil, &opError{"syntax", err.Error()}
 		}
-		opts = append(opts, onefont.WithFeatures(f))
+		first, last, err := parseIndexRange(s[open+1:closing], len(offsets)-1)
+		if err != nil {
+			return nil, &opError{"syntax", err.Error()}
+		}
+		opts = append(opts, onefont.WithFeatureRanges(onefont.FeatureRange{
+			Feature: f, Start: offsets[first], End: offsets[last],
+		}))
 	}
 	return opts, nil
+}
+
+// parseIndexRange reads "a:b", "a:", ":b" or "a" as code point indices,
+// clamped to the text of n code points. An empty or reversed range comes back
+// with last == first.
+func parseIndexRange(s string, n int) (first, last int, err error) {
+	clamp := func(v int) int { return min(max(v, 0), n) }
+	a, b, isRange := strings.Cut(s, ":")
+	first, last = 0, n
+	if a != "" {
+		v, err := strconv.Atoi(a)
+		if err != nil {
+			return 0, 0, err
+		}
+		first = clamp(v)
+		if !isRange {
+			return first, clamp(v + 1), nil
+		}
+	}
+	if b != "" {
+		v, err := strconv.Atoi(b)
+		if err != nil {
+			return 0, 0, err
+		}
+		last = clamp(v)
+	}
+	if last < first {
+		last = first
+	}
+	return first, last, nil
 }
 
 // writeRunGlyphs writes the glyphs of run as a JSON array. Clusters (and
@@ -133,9 +192,14 @@ func opShape(req *request) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	opts, err := featureOptions(args.Language, args.Features)
+	text, offsets := utf8Text(cps)
+	at := byteToCodePoint(offsets)
+	opts, err := featureOptions(args.Language, args.Features, offsets)
 	if err != nil {
 		return nil, err
+	}
+	if args.ClusterLevel == "grapheme" {
+		opts = append(opts, onefont.WithGraphemeClusters())
 	}
 	if args.Origins {
 		opts = append(opts, onefont.WithOrigins())
@@ -144,8 +208,6 @@ func opShape(req *request) ([]byte, error) {
 	if args.Script != nil {
 		script = *args.Script
 	}
-	text, offsets := utf8Text(cps)
-	at := byteToCodePoint(offsets)
 	var w jw
 
 	if args.Runs != nil {

@@ -182,6 +182,19 @@ names, WOFF and WOFF2 reading, colour glyphs, hinting, vertical layout and verti
 combining marks. The reference library says so in its documentation. If the family later wants any of them
 in every language, that is a scope decision first and a kit extension after.
 
+## Beyond the reference library
+
+Capabilities some libraries offer that the reference library does not, each behind a capability name, so a
+library without it declines those cases (`unsupported`) and is judged on the rest.
+
+| Row | What it does | Kit operation and args | Covered by |
+|---|---|---|---|
+| X1 | Clusters that are UAX #29 grapheme clusters, conjuncts included (GB9c) | `shape` `cluster_level` `grapheme` (`shape-grapheme-clusters`) | `suites/shape/grapheme-clusters` (11 cases) |
+| X2 | Features over a range of the text | `shape` `features` `tag[a:b]` (`shape-feature-ranges`) | `suites/shape/feature-ranges` (18 cases) |
+| X3 | Emoji sequences drawn by a colour font | `fallback` `emoji_presentation` (`fallback-emoji-presentation`) | `own:fallback/emoji/*` (7 cases) |
+| X4 | Reading WOFF and WOFF2 | `parse` of a WOFF or WOFF2 font; a library that does not read them deviates | `own:parse/woff2-notosans-subset-regular/*` (5 cases) |
+| X5 | Tatweel (U+0640) joins on both sides | `shape` | `suites/shape/arabic-tatweel` (10 cases) |
+
 ## Gaps: work packages
 
 Each package is a set of the unmapped and partial rows above, sized to one engineer's unit of work. The

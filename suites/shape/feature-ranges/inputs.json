@@ -1,0 +1,162 @@
+{
+ "font": {
+  "path": "NotoSans-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Latn",
+ "language": null,
+ "features": [],
+ "tags": [
+  "feature-ranges"
+ ],
+ "refs": [
+  "https://harfbuzz.github.io/harfbuzz-hb-common.html#hb-feature-t",
+  "https://developer.mozilla.org/docs/Web/CSS/font-feature-settings",
+  "docs/ops-shape.md"
+ ],
+ "cases": [
+  {
+   "name": "liga-off-everywhere",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[0:8]"
+   ],
+   "note": "a range over the whole text is the same as no range"
+  },
+  {
+   "name": "liga-off-second-word",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[3:5]"
+   ]
+  },
+  {
+   "name": "liga-off-second-component",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[1:2]"
+   ],
+   "note": "the range holds only the second letter of the first ligature, which is enough to stop it"
+  },
+  {
+   "name": "liga-off-open-end",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[3:]"
+   ]
+  },
+  {
+   "name": "liga-off-open-start",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[:3]"
+   ]
+  },
+  {
+   "name": "liga-off-single-index",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[6]"
+   ],
+   "note": "[6] is the one character at index 6, the f of fl"
+  },
+  {
+   "name": "liga-off-second-letter-of-fl",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[7]"
+   ]
+  },
+  {
+   "name": "liga-on-in-range",
+   "text": "fi fi fl",
+   "features": [
+    "-liga",
+    "liga[3:5]"
+   ],
+   "note": "switched off everywhere, then on again for the second word"
+  },
+  {
+   "name": "liga-value-in-range-after-global",
+   "text": "fi fi fl",
+   "features": [
+    "liga[3:5]=0",
+    "liga[6:8]=0"
+   ]
+  },
+  {
+   "name": "empty-range",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[5:5]"
+   ]
+  },
+  {
+   "name": "reversed-range",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[5:3]"
+   ]
+  },
+  {
+   "name": "range-past-the-end",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[100:200]"
+   ]
+  },
+  {
+   "name": "kern-off-first-pair",
+   "text": "AV AV",
+   "features": [
+    "-kern[0:2]"
+   ]
+  },
+  {
+   "name": "kern-off-ranged-and-liga-off-ranged",
+   "text": "AV fi",
+   "features": [
+    "-kern[0:2]",
+    "-liga[3:5]"
+   ]
+  },
+  {
+   "name": "smcp-in-range",
+   "text": "Hello World",
+   "features": [
+    "smcp[6:11]"
+   ]
+  },
+  {
+   "name": "two-ranges-one-tag",
+   "text": "fi fi fl",
+   "features": [
+    "-liga[0:2]",
+    "-liga[6:8]"
+   ]
+  },
+  {
+   "name": "non-bmp-indices-count-code-points",
+   "text": "😀 fi fi",
+   "features": [
+    "-liga[5:7]"
+   ],
+   "note": "the range counts code points, not UTF-16 units or bytes"
+  },
+  {
+   "name": "arabic-rtl-range",
+   "font": {
+    "path": "NotoSansArabic-Subset-Regular.ttf",
+    "face": 0
+   },
+   "direction": "rtl",
+   "script": "Arab",
+   "text": "لا لا",
+   "features": [
+    "-rlig[3:5]"
+   ],
+   "note": "indices are logical positions in the text, whatever the direction"
+  }
+ ]
+}

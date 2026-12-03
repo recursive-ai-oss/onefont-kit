@@ -17,11 +17,11 @@ bytes, see [case-format.md](case-format.md)). `input` is empty.
 | `script` | An ISO 15924 code in title case (`Latn`, `Arab`, `Hebr`, `Hani`, `Hira`, `Grek`, `Cyrl`). The script the reference shapes the run with. A library that works the script out from the text may ignore it; a case is never written so that the script cannot be told from its text, except where its note says so. |
 | `language` | A BCP 47 tag (`tr`, `zh-Hans`, `ur`) or `null` for none. |
 | `variations` | Optional. An object from axis tag to user-space value selecting an instance of a variable font (`{"wght": 700}`); see [variations.md](variations.md). The glyphs' advances, the positioning lookups' adjustments and the lookups `FeatureVariations` selects are those of the instance. Absent: the default instance. A library that does not read variations answers `error` with category `unsupported-variations` for a font with an `fvar` table. |
-| `features` | A list of feature settings, applied in order after the script's defaults, later ones replacing earlier ones. One setting is `tag` or `+tag` (value 1), `-tag` (value 0) or `tag=N` (value N, for example `salt=2`, `kern=0`), with a four-letter OpenType feature tag. Ranges (`tag[3:5]`) are not used. |
+| `features` | A list of feature settings, applied in order after the script's defaults, later ones replacing earlier ones. One setting is `tag` or `+tag` (value 1), `-tag` (value 0) or `tag=N` (value N, for example `salt=2`, `kern=0`), with a four-letter OpenType feature tag. A range after the tag, `tag[3:5]`, limits a setting to the characters from index 3 up to but not including 5 (capability `shape-feature-ranges`; see Feature ranges below). |
 
 Vertical text is not part of the operation.
 
-Three further arguments are optional. A case that uses one names the capability in its `requires`, so a library
+Four further arguments are optional. A case that uses one names the capability in its `requires`, so a library
 that does not offer it declines those cases (`unsupported`) and is still judged on all the others.
 
 | Field | Capability | Values |
@@ -29,6 +29,7 @@ that does not offer it declines those cases (`unsupported`) and is still judged 
 | `script_mode` | `shape-forced-script`, `shape-inferred-script` | `forced`: the run is shaped as `script`, a code the text need not agree with (Arabic letters as `Latn`, digits as `Arab`, a Devanagari consonant and vowel sign as `Latn`). A library that picks the script from the characters cannot offer it. `inferred`: `script` is `null`, and the library works the script out from the text; the run is shaped with the script of its first character that has a script of its own (digits, spaces and punctuation have none), and with no script when none does. A case's `provenance.note` names the script HarfBuzz worked out. Absent: as before, `script` is what the reference shapes with and a library may work it out itself. |
 | `origins` | `shape-origins` | `true`: every glyph of the answer also has `codepoint` and `order` (see Origins below). |
 | `runs` | `shape-runs` | A list of `{"start", "end", "direction"}` that tile the case text (code point indices, `end` exclusive), replacing the top-level `direction`. The text is shaped as these runs in order, each on its own as in the sequence of calls a paragraph layout makes; see Runs below. `script` then is the script carried in before the first run, or `null`. |
+| `cluster_level` | `shape-grapheme-clusters` | `"grapheme"`: clusters are extended grapheme clusters instead of the reference's default level; see Grapheme clusters below. Absent: the default level. |
 
 ## Answer
 
@@ -69,6 +70,27 @@ Clusters are the reference's default cluster level (level 0, monotone graphemes)
 
 A UTF-16 library maps a UTF-16 cluster start to the index of the code point it begins; a UTF-8 library maps
 a byte offset. A surrogate pair counts once.
+
+### Grapheme clusters
+
+With `cluster_level` `"grapheme"` every glyph's `cluster` is the code point index of the first character of the UAX #29 extended
+grapheme cluster (Unicode 17.0.0, with the conjunct rule GB9c) that holds the character the default level gives it. Glyphs, advances and
+offsets are those of the default level; only the cluster values merge. The two levels differ where a script
+stacks consonants with a virama: HarfBuzz starts a new cluster at the consonant after a half form, so Devanagari
+`स्ते` (four code points) is two clusters at the default level, and one grapheme cluster under GB9c. The case lists its grapheme
+clusters (`clusters` in the group's `inputs.json`) and the recorder shapes the joined text with HarfBuzz and
+replaces each cluster by the start of its grapheme cluster. Expectations are therefore HarfBuzz's glyphs with
+UAX #29's boundaries, not HarfBuzz's cluster values.
+
+### Feature ranges
+
+A setting `tag[a:b]` (also `+tag[a:b]`, `-tag[a:b]` and `tag[a:b]=N`) applies only to the characters at code point
+indices a up to but not including b of the case text: `[a:]` runs to the end, `[:b]` starts at 0 and `[a]` is the one
+character a. Indices are logical (text) positions, whatever the direction. A glyph is inside a range when its cluster at the reference's default level is. A ligature forms only when every
+character it would join has the feature on, so a range that turns the feature off and holds any one of them (even the
+second letter alone) stops it, as in `hb-shape`. Settings of one tag
+apply in the order given, later ones over earlier ones where they overlap; a setting without a range
+covers the whole text. An empty or reversed range, or one past the end, changes nothing.
 
 ### Origins
 

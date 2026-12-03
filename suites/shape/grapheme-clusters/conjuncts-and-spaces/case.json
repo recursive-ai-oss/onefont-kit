@@ -1,0 +1,50 @@
+{
+ "id": "harfbuzz:shape/grapheme-clusters/conjuncts-and-spaces",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#GB9c",
+  "docs/ops-shape.md"
+ ],
+ "tags": [
+  "grapheme-clusters"
+ ],
+ "requires": [
+  "shape-grapheme-clusters"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Deva",
+   "language": null,
+   "features": [],
+   "cluster_level": "grapheme"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 88, "cluster": 0, "ax": 717, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 3, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 193, "cluster": 4, "ax": 389, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 69, "cluster": 4, "ax": 570, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 38, "cluster": 4, "ax": 0, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 8, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 479, "cluster": 9, "ax": 259, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 54, "cluster": 9, "ax": 768, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

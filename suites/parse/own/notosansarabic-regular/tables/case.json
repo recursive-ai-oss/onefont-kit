@@ -1,0 +1,44 @@
+{
+ "id": "own:parse/notosansarabic-regular/tables",
+ "suite": "parse",
+ "origin": "spec",
+ "refs": ["https://learn.microsoft.com/typography/opentype/spec/otff#table-directory"],
+ "tags": [],
+ "provenance": {
+  "font": "NotoSansArabic-Regular.ttf",
+  "face": 0,
+  "font_sha256": "bd86ca02f087d7f3c3788ba458fb6b73744c7639ed276b8d870dba6def6c40d0",
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "fonttools": "4.69.1"
+ },
+ "operation": {
+  "type": "parse",
+  "fonts": [{"path": "NotoSansArabic-Regular.ttf", "face": 0}],
+  "args": {
+   "queries": {
+    "tables": ["GDEF", "GPOS", "GSUB", "OS/2", "cmap", "glyf", "head", "hhea", "hmtx", "loca", "maxp", "name", "post", "COLR", "vhea", "ZZZZ"]
+   }
+  }
+ },
+ "expect": {
+  "tables": {
+   "GDEF": true,
+   "GPOS": true,
+   "GSUB": true,
+   "OS/2": true,
+   "cmap": true,
+   "glyf": true,
+   "head": true,
+   "hhea": true,
+   "hmtx": true,
+   "loca": true,
+   "maxp": true,
+   "name": true,
+   "post": true,
+   "COLR": false,
+   "vhea": false,
+   "ZZZZ": false
+  }
+ }
+}

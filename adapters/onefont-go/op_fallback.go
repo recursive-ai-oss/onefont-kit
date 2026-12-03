@@ -9,6 +9,7 @@ import (
 func init() {
 	register("fallback", opFallback)
 	capability("fallback-shape")
+	capability("fallback-emoji-presentation")
 }
 
 // opFallback chooses a font per grapheme cluster from the request's font set
@@ -25,7 +26,8 @@ func opFallback(req *request) ([]byte, error) {
 	chain := onefont.NewFallbackChain(fonts...)
 
 	var args struct {
-		Shape *struct {
+		EmojiPresentation bool `json:"emoji_presentation"`
+		Shape             *struct {
 			Direction string   `json:"direction"`
 			Language  *string  `json:"language"`
 			Features  []string `json:"features"`
@@ -33,6 +35,9 @@ func opFallback(req *request) ([]byte, error) {
 	}
 	if err := req.decodeArgs(&args); err != nil {
 		return nil, err
+	}
+	if args.EmojiPresentation {
+		chain = chain.WithEmojiPresentation()
 	}
 	cps := req.codePoints()
 	for _, c := range cps {
@@ -66,7 +71,7 @@ func opFallback(req *request) ([]byte, error) {
 	}
 
 	// Each run shaped alone in its own font, in text order (ShapeRuns resolves no bidi).
-	opts, err := featureOptions(args.Shape.Language, args.Shape.Features)
+	opts, err := featureOptions(args.Shape.Language, args.Shape.Features, offsets)
 	if err != nil {
 		return nil, err
 	}

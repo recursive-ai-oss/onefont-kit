@@ -66,7 +66,16 @@ func opParse(req *request) ([]byte, error) {
 	}
 	q := args.Queries
 	fo := req.Fonts[0]
-	face, err := onefont.Parse(fo.Data, onefont.WithFace(fo.Face))
+	data := fo.Data
+	if onefont.IsWebFont(data) {
+		// WOFF and WOFF2 files are unpacked to the font they hold first.
+		unpacked, err := onefont.UnwrapWebFont(data)
+		if err != nil {
+			return nil, parseError(err)
+		}
+		data = unpacked
+	}
+	face, err := onefont.Parse(data, onefont.WithFace(fo.Face))
 	if err != nil {
 		return nil, parseError(err)
 	}
@@ -390,7 +399,7 @@ func opParse(req *request) ([]byte, error) {
 		w.raw("]")
 	}
 	if q.Faces {
-		n, err := onefont.NumFaces(fo.Data)
+		n, err := onefont.NumFaces(data)
 		if err != nil {
 			return nil, parseError(err)
 		}

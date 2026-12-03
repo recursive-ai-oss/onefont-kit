@@ -17,6 +17,12 @@ corpus path with a face index ([case-format.md](case-format.md)).
 | `shape.language` | A BCP 47 tag or `null`, for every run. |
 | `shape.features` | Feature settings in the syntax of `shape`, applied to every run. |
 
+One more argument is optional, with its own capability:
+
+| Field | Capability | Values |
+|---|---|---|
+| `emoji_presentation` | `fallback-emoji-presentation` | `true`: emoji sequences are drawn by a colour font, as in a browser; see Emoji presentation below. Absent or `false`: the rule below, unchanged. |
+
 ## The rule
 
 1. **Clusters.** The text is cut into extended grapheme clusters, UAX #29 section 3 (Unicode 17.0.0, default
@@ -43,6 +49,16 @@ corpus path with a face index ([case-format.md](case-format.md)).
 A library that shapes through the font set (so that a cluster's glyphs come from its font's own tables) gets
 the same runs from its clusters by merging neighbours with the same font. A lone surrogate code point is not
 tested: libraries disagree about what it is.
+
+### Emoji presentation
+
+With `emoji_presentation`, rule 2 and 3 change for one kind of cluster, an **emoji sequence** (UTS #51): a cluster
+with no U+FE0E (the text variation selector) that holds a U+FE0F, a combining enclosing keycap U+20E3, an
+emoji modifier (U+1F3FB to U+1F3FF), a ZWJ right after an Extended_Pictographic character, or two or more regional
+indicators (a flag). It takes the lowest-numbered font that has colour glyphs (a `CBDT`, `COLR`, `sbix` or `SVG `
+table) and covers the cluster's first code point, even when an earlier font covers it too (the digit of a keycap
+is in the text font as well). When no font has both, the plain rules apply, and every other cluster follows the
+plain rules. The recorder reads the table directory of each font to tell colour fonts.
 
 ## Answer
 

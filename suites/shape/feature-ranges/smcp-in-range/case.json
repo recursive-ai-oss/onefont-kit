@@ -1,0 +1,55 @@
+{
+ "id": "harfbuzz:shape/feature-ranges/smcp-in-range",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://harfbuzz.github.io/harfbuzz-hb-common.html#hb-feature-t",
+  "https://developer.mozilla.org/docs/Web/CSS/font-feature-settings",
+  "docs/ops-shape.md"
+ ],
+ "tags": [
+  "feature-ranges"
+ ],
+ "requires": [
+  "shape-feature-ranges"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [
+    "smcp[6:11]"
+   ]
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 41, "cluster": 0, "ax": 741, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 70, "cluster": 1, "ax": 564, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 77, "cluster": 2, "ax": 258, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 77, "cluster": 3, "ax": 258, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 80, "cluster": 4, "ax": 605, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 1, "cluster": 5, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 56, "cluster": 6, "ax": 920, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 393, "cluster": 7, "ax": 632, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 403, "cluster": 8, "ax": 510, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 388, "cluster": 9, "ax": 439, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 371, "cluster": 10, "ax": 582, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

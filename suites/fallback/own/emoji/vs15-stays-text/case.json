@@ -1,0 +1,53 @@
+{
+ "id": "own:fallback/emoji/vs15-stays-text",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "emoji"
+ ],
+ "requires": [
+  "fallback-emoji-presentation"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; emoji sequences take the first colour font that covers them",
+  "why": "the text variation selector (U+FE0E) keeps the plain rule, and a keycap with it is not an emoji sequence"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   49,
+   65038,
+   49,
+   65038,
+   8419
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "colour/NotoColorEmoji-subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "emoji_presentation": true
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    5,
+    0
+   ]
+  ]
+ }
+}

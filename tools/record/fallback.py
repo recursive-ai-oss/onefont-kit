@@ -33,9 +33,35 @@ def is_invisible(cp: int) -> bool:
             or 0x2028 <= cp <= 0x202E or 0x2060 <= cp <= 0x2064 or 0x2066 <= cp <= 0x206F)
 
 
+def is_emoji_sequence(cps: list) -> bool:
+    """A cluster that asks for emoji presentation (docs/ops-fallback.md, Emoji presentation): no U+FE0E, and a
+    U+FE0F, a keycap U+20E3, an emoji modifier, a ZWJ after a pictograph, or two regional indicators."""
+    if len(cps) < 2 or 0xFE0E in cps:
+        return False
+    if any(c in (0xFE0F, 0x20E3) or 0x1F3FB <= c <= 0x1F3FF for c in cps):
+        return True
+    if any(c == 0x200D and i > 0 and is_pictograph(cps[i - 1]) for i, c in enumerate(cps)):
+        return True
+    return sum(0x1F1E6 <= c <= 0x1F1FF for c in cps) >= 2
+
+
+def is_pictograph(cp: int) -> bool:
+    """Extended_Pictographic for the code points the cases use: the emoji blocks, and the symbols and dingbats that
+    have emoji forms (emoji-data.txt, Unicode 17.0.0)."""
+    return (0x1F300 <= cp <= 0x1FAFF or cp in (0xA9, 0xAE, 0x203C, 0x2049, 0x2122, 0x2139) or 0x2190 <= cp <= 0x21FF
+            or 0x2300 <= cp <= 0x23FF or 0x2600 <= cp <= 0x27BF or 0x2B00 <= cp <= 0x2BFF)
+
+
+COLOUR_TABLES = ("CBDT", "COLR", "sbix", "SVG ")
+
+
 class Fonts:
     def __init__(self):
         self.cache = {}
+
+    def has_colour(self, ref: dict) -> bool:
+        self.covers(ref, 0x20)
+        return any(t in COLOUR_TABLES for t in self.cache[(ref["path"], ref.get("face", 0))].face.table_tags)
 
     def covers(self, ref: dict, cp: int) -> bool:
         key = (ref["path"], ref.get("face", 0))
@@ -46,7 +72,7 @@ class Fonts:
         return gid is not None and gid != 0
 
 
-def runs_for(fonts: Fonts, chain: list, clusters: list) -> list:
+def runs_for(fonts: Fonts, chain: list, clusters: list, emoji: bool = False) -> list:
     """The runs the rule gives: one font per cluster, adjacent clusters of one font merged."""
     runs, pos, prev = [], 0, None
     for text in clusters:
@@ -55,6 +81,8 @@ def runs_for(fonts: Fonts, chain: list, clusters: list) -> list:
             font = prev
         else:
             font = next((i for i, f in enumerate(chain) if fonts.covers(f, cps[0])), 0)
+            if emoji and is_emoji_sequence(cps):
+                font = next((i for i, f in enumerate(chain) if fonts.has_colour(f) and fonts.covers(f, cps[0])), font)
         if runs and runs[-1][2] == font:
             runs[-1][1] = pos + len(cps)
         else:
@@ -101,12 +129,16 @@ def generate() -> dict:
             "tags": c.get("tags", []), "requires": [],
             "provenance": dict(provenance, why=c["why"]),
             "operation": {"type": "fallback", "codepoints": cps, "fonts": chain, "args": {}},
-            "expect": {"runs": runs_for(fonts, chain, c["clusters"])},
+            "expect": {"runs": runs_for(fonts, chain, c["clusters"], bool(c.get("emoji_presentation")))},
         }
         body = None
+        if c.get("emoji_presentation"):
+            case["requires"] = ["fallback-emoji-presentation"]
+            case["operation"]["args"] = {"emoji_presentation": True}
+            case["provenance"]["note"] += "; emoji sequences take the first colour font that covers them"
         if c.get("shape"):
-            case["requires"] = ["fallback-shape"]
-            case["operation"]["args"] = {"shape": c["shape"]}
+            case["requires"] += ["fallback-shape"]
+            case["operation"]["args"] = dict(case["operation"]["args"], shape=c["shape"])
             case["provenance"]["note"] += "; then each run shaped alone by HarfBuzz in its font"
             glyphs = shaped_runs(chain, cps, case["expect"]["runs"], c["shape"], c["name"])
             case["expect"]["run_glyphs"] = [f"@@RUN{i}@@" for i in range(len(glyphs))]

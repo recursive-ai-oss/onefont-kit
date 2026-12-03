@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/grapheme-clusters/virama-at-end",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#GB9c",
+  "docs/ops-shape.md"
+ ],
+ "tags": [
+  "grapheme-clusters"
+ ],
+ "requires": [
+  "shape-grapheme-clusters"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "a virama with no consonant after it is not a conjunct: the cluster ends with the virama"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Deva",
+   "language": null,
+   "features": [],
+   "cluster_level": "grapheme"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 54, "cluster": 0, "ax": 768, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 101, "cluster": 0, "ax": 0, "ay": 0, "dx": -221, "dy": 0},
+   {"gid": 1, "cluster": 2, "ax": 260, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 69, "cluster": 3, "ax": 570, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

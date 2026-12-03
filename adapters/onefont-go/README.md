@@ -27,8 +27,8 @@ unsupported, never as a failure.
 | `op_fallback.go` | `fallback` | `FallbackChain.AppendRuns` and `FallbackChain.ShapeRuns` |
 
 The adapter declares the extra capabilities its operations carry (`parse-kerning`, `parse-bounds`,
-`parse-transform`, `shape-forced-script`, `shape-inferred-script`, `shape-origins`, `shape-runs` and `fallback-shape`). It reads WOFF2 as unsupported: the
-library does not decompress web fonts, and `deviations.json` records the cases that need it.
+`parse-transform`, `shape-forced-script`, `shape-inferred-script`, `shape-origins`, `shape-runs`, `shape-grapheme-clusters`, `shape-feature-ranges`,
+`fallback-shape` and `fallback-emoji-presentation`). A `parse` font that is a WOFF or WOFF2 file is unpacked with `UnwrapWebFont` before it is parsed.
 
 ## Adding an operation
 

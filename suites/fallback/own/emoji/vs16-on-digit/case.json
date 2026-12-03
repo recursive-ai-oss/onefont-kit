@@ -1,0 +1,62 @@
+{
+ "id": "own:fallback/emoji/vs16-on-digit",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "emoji"
+ ],
+ "requires": [
+  "fallback-emoji-presentation"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; emoji sequences take the first colour font that covers them",
+  "why": "a digit with the emoji variation selector asks for emoji presentation; the digit alone does not"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   49,
+   49,
+   65039,
+   49
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "colour/NotoColorEmoji-subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "emoji_presentation": true
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    3,
+    1
+   ],
+   [
+    3,
+    4,
+    0
+   ]
+  ]
+ }
+}

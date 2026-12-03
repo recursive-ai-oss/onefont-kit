@@ -1,0 +1,48 @@
+{
+ "id": "harfbuzz:shape/arabic-tatweel/tatweel-in-word",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://learn.microsoft.com/typography/script-development/arabic",
+  "https://www.unicode.org/reports/tr44/#Joining_Type",
+  "https://www.unicode.org/Public/17.0.0/ucd/ArabicShaping.txt"
+ ],
+ "tags": [
+  "arabic",
+  "joining",
+  "tatweel"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansArabic-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "rtl",
+   "script": "Arab",
+   "language": null,
+   "features": []
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 29, "cluster": 6, "ax": 532, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 78, "cluster": 5, "ax": 578, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 26, "cluster": 4, "ax": 637, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 111, "cluster": 3, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 111, "cluster": 2, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 111, "cluster": 1, "ax": 270, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 79, "cluster": 0, "ax": 525, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

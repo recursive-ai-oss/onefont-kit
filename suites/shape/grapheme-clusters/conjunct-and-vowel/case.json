@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/grapheme-clusters/conjunct-and-vowel",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#GB9c",
+  "docs/ops-shape.md"
+ ],
+ "tags": [
+  "grapheme-clusters"
+ ],
+ "requires": [
+  "shape-grapheme-clusters"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "HarfBuzz starts a second cluster at the half form's consonant; UAX #29 GB9c keeps consonant, virama, consonant and vowel sign in one grapheme cluster"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Deva",
+   "language": null,
+   "features": [],
+   "cluster_level": "grapheme"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 193, "cluster": 0, "ax": 389, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 69, "cluster": 0, "ax": 570, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 38, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

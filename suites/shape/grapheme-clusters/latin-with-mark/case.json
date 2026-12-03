@@ -1,0 +1,46 @@
+{
+ "id": "harfbuzz:shape/grapheme-clusters/latin-with-mark",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#GB9c",
+  "docs/ops-shape.md"
+ ],
+ "tags": [
+  "grapheme-clusters"
+ ],
+ "requires": [
+  "shape-grapheme-clusters"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "the same as the default cluster level"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Latn",
+   "language": null,
+   "features": [],
+   "cluster_level": "grapheme"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 339, "cluster": 0, "ax": 602, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 169, "cluster": 2, "ax": 564, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 68, "cluster": 4, "ax": 480, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

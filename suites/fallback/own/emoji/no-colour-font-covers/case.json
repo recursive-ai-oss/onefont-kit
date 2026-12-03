@@ -1,0 +1,51 @@
+{
+ "id": "own:fallback/emoji/no-colour-font-covers",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "emoji"
+ ],
+ "requires": [
+  "fallback-emoji-presentation"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; emoji sequences take the first colour font that covers them",
+  "why": "the copyright sign with the emoji selector: the colour font lacks it, so the plain rule applies and the text font draws it"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   169,
+   65039,
+   169
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "colour/NotoColorEmoji-subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "emoji_presentation": true
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    3,
+    0
+   ]
+  ]
+ }
+}

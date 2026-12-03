@@ -1,0 +1,118 @@
+{
+ "font": {
+  "path": "NotoSansDevanagari-Subset-Regular.ttf",
+  "face": 0
+ },
+ "direction": "ltr",
+ "script": "Deva",
+ "language": null,
+ "features": [],
+ "tags": [
+  "grapheme-clusters"
+ ],
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#GB9c",
+  "docs/ops-shape.md"
+ ],
+ "cases": [
+  {
+   "name": "conjunct-and-vowel",
+   "clusters": [
+    "स्ते"
+   ],
+   "note": "HarfBuzz starts a second cluster at the half form's consonant; UAX #29 GB9c keeps consonant, virama, consonant and vowel sign in one grapheme cluster"
+  },
+  {
+   "name": "conjunct-ksha",
+   "clusters": [
+    "क्ष"
+   ]
+  },
+  {
+   "name": "three-consonant-conjunct",
+   "clusters": [
+    "स्त्र"
+   ]
+  },
+  {
+   "name": "conjuncts-and-spaces",
+   "clusters": [
+    "क्ष",
+    " ",
+    "स्ते",
+    " ",
+    "कि"
+   ]
+  },
+  {
+   "name": "zwj-inside-conjunct",
+   "clusters": [
+    "क्‍ष"
+   ],
+   "note": "a zero width joiner after the virama is InCB=Extend, so the conjunct stays one cluster"
+  },
+  {
+   "name": "virama-at-end",
+   "clusters": [
+    "क्",
+    " ",
+    "त"
+   ],
+   "note": "a virama with no consonant after it is not a conjunct: the cluster ends with the virama"
+  },
+  {
+   "name": "vowel-sign-before-consonant",
+   "clusters": [
+    "कि",
+    "ती"
+   ],
+   "note": "no conjunct: both clusters equal HarfBuzz's"
+  },
+  {
+   "name": "plain-consonants",
+   "clusters": [
+    "क",
+    "त",
+    "र"
+   ]
+  },
+  {
+   "name": "latin-with-mark",
+   "font": {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   "script": "Latn",
+   "clusters": [
+    "f",
+    "i",
+    "é",
+    "c"
+   ],
+   "note": "the same as the default cluster level"
+  },
+  {
+   "name": "bengali-conjunct",
+   "font": {
+    "path": "NotoSansBengali-Subset-Regular.ttf",
+    "face": 0
+   },
+   "script": "Beng",
+   "clusters": [
+    "ক্ষ",
+    "নি"
+   ]
+  },
+  {
+   "name": "gujarati-conjunct-vowel",
+   "font": {
+    "path": "NotoSansGujarati-Subset-Regular.ttf",
+    "face": 0
+   },
+   "script": "Gujr",
+   "clusters": [
+    "સ્તે"
+   ]
+  }
+ ]
+}

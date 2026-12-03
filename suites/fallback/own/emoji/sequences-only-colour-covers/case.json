@@ -1,0 +1,60 @@
+{
+ "id": "own:fallback/emoji/sequences-only-colour-covers",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "emoji"
+ ],
+ "requires": [
+  "fallback-emoji-presentation"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md; emoji sequences take the first colour font that covers them",
+  "why": "pictographs, a modifier sequence, a flag and a ZWJ family that only the colour font covers"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   128512,
+   128077,
+   127997,
+   127482,
+   127480,
+   128104,
+   8205,
+   128105,
+   8205,
+   128103,
+   10084,
+   65039
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "colour/NotoColorEmoji-subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "emoji_presentation": true
+  }
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    12,
+    1
+   ]
+  ]
+ }
+}

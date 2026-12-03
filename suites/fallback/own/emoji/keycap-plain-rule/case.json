@@ -1,0 +1,50 @@
+{
+ "id": "own:fallback/emoji/keycap-plain-rule",
+ "suite": "fallback",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries",
+  "docs/ops-fallback.md"
+ ],
+ "tags": [
+  "emoji"
+ ],
+ "requires": [],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "coverage from HarfBuzz nominal glyphs over fonts/, then the rule of docs/ops-fallback.md",
+  "why": "without the option the first font that covers the digit draws a keycap sequence: the plain rule, as for any cluster"
+ },
+ "operation": {
+  "type": "fallback",
+  "codepoints": [
+   49,
+   65039,
+   8419,
+   35,
+   65039,
+   8419
+  ],
+  "fonts": [
+   {
+    "path": "NotoSans-Subset-Regular.ttf",
+    "face": 0
+   },
+   {
+    "path": "colour/NotoColorEmoji-subset.ttf",
+    "face": 0
+   }
+  ],
+  "args": {}
+ },
+ "expect": {
+  "runs": [
+   [
+    0,
+    6,
+    0
+   ]
+  ]
+ }
+}

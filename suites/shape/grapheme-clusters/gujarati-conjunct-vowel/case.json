@@ -1,0 +1,45 @@
+{
+ "id": "harfbuzz:shape/grapheme-clusters/gujarati-conjunct-vowel",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#GB9c",
+  "docs/ops-shape.md"
+ ],
+ "tags": [
+  "grapheme-clusters"
+ ],
+ "requires": [
+  "shape-grapheme-clusters"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansGujarati-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Gujr",
+   "language": null,
+   "features": [],
+   "cluster_level": "grapheme"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 163, "cluster": 0, "ax": 429, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 34, "cluster": 0, "ax": 572, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 63, "cluster": 0, "ax": 0, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

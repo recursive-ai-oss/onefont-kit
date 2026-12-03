@@ -55,6 +55,50 @@ def parse_feature(spec: str) -> tuple[str, int]:
     return s, value
 
 
+OPEN_END = 2**32 - 1  # HarfBuzz's "to the end of the buffer"
+
+
+def parse_ranged_feature(spec: str) -> tuple[str, int, int, int]:
+    """One feature with an optional range, in hb-shape's syntax with code point indices: `tag`, `+tag`, `-tag`,
+    `tag=N`, and after the tag `[a:b]` (indices a up to but not including b), `[a:]`, `[:b]` or `[a]` (one character).
+    Returns (tag, value, start, end); without a range the whole text, end OPEN_END."""
+    s = spec.strip()
+    start, end = 0, OPEN_END
+    if "[" in s:
+        head, rest = s.split("[", 1)
+        if "]" not in rest:
+            raise ValueError(f"feature {spec!r}: unclosed range")
+        rng, tail = rest.split("]", 1)
+        s = head + tail
+        if ":" in rng:
+            a, b = rng.split(":", 1)
+            start = int(a) if a else 0
+            end = int(b) if b else OPEN_END
+        else:
+            start, end = int(rng), int(rng) + 1
+    tag, value = parse_feature(s)
+    return tag, value, start, end
+
+
+def hb_features(specs: list) -> dict:
+    """The features argument of hb.shape for a list of settings applied in order. A tag with no range keeps one
+    value (the last wins); a tag with a range gets the list of (start, end, value) HarfBuzz takes, in order, the
+    unranged settings of that tag among them as whole-text entries."""
+    parsed = [parse_ranged_feature(f) for f in specs]
+    out: dict = {}
+    for tag in dict.fromkeys(t for t, *_ in parsed):
+        mine = [(a, b, v) for t, v, a, b in parsed if t == tag]
+        if all(b == OPEN_END and a == 0 for a, b, _ in mine):
+            out[tag] = mine[-1][2]
+        else:
+            out[tag] = mine
+    return out
+
+
+def has_ranges(specs: list) -> bool:
+    return any("[" in f for f in specs)
+
+
 _faces: dict = {}
 
 
@@ -115,9 +159,15 @@ def shape(hb, text: str, font_ref: dict, args: dict) -> list[dict]:
     script = args["script"]
     if args.get("script_mode") == "inferred":
         script = infer_script(hb, cps)
-    features = dict(parse_feature(f) for f in args.get("features", []))
+    features = hb_features(args.get("features", []))
     buf = _run(hb, font, cps, args["direction"], script, args.get("language"), features)
     glyphs = _glyphs(buf)
+    if args.get("cluster_level") == "grapheme":
+        # UAX #29 cluster boundaries are given by the case (the HarfBuzz levels know no conjuncts): a glyph's cluster
+        # becomes the index of the first character of the grapheme cluster that holds its HarfBuzz cluster.
+        starts = args["_graphemes"]
+        for g in glyphs:
+            g["cluster"] = max(x for x in starts if x <= g["cluster"])
     if args.get("origins"):
         # Origins: the character each glyph came from is its cluster at HarfBuzz's character cluster level (a glyph
         # moved by reordering keeps its own character). `order` is the glyph's place in the shaper's output. The
@@ -139,7 +189,7 @@ def shape_runs(hb, text: str, font_ref: dict, args: dict) -> list[dict]:
     object per run: the script it was shaped with and its glyphs, with clusters counted in the whole text."""
     font = font_of(hb, font_ref, args.get("variations"))
     cps = [ord(c) for c in text]
-    features = dict(parse_feature(f) for f in args.get("features", []))
+    features = hb_features(args.get("features", []))
     carried, out, at = args.get("script"), [], 0
     for r in args["runs"]:
         assert r["start"] == at and r["end"] > r["start"], "runs must tile the text"
@@ -187,7 +237,7 @@ def check_instancer_witness(hb, label: str, text: str, font_ref: dict, args: dic
     buf.direction, buf.script = args["direction"], args["script"]
     if args.get("language"):
         buf.language = args["language"]
-    hb.shape(font, buf, dict(parse_feature(f) for f in args.get("features", [])))
+    hb.shape(font, buf, hb_features(args.get("features", [])))
     again = [{"gid": i.codepoint, "cluster": i.cluster, "ax": p.x_advance, "ay": p.y_advance,
               "dx": p.x_offset, "dy": p.y_offset} for i, p in zip(buf.glyph_infos or [], buf.glyph_positions or [])]
     if again != glyphs:
@@ -207,9 +257,13 @@ def render(hb, group: str, spec: dict, case: dict, versions: dict) -> dict[str, 
     def get(key, default=None):
         return case.get(key, spec.get(key, default))
 
-    if "runs" not in case and ("text" in case) == ("codepoints" in case):
+    clusters = case.get("clusters")
+    if "runs" not in case and clusters is None and ("text" in case) == ("codepoints" in case):
         raise ValueError(f"{group}/{case['name']}: give `text` or `codepoints`")
     text = case["text"] if "text" in case else "".join(map(chr, case.get("codepoints", [])))
+    if clusters is not None:
+        # The text as the grapheme clusters UAX #29 makes of it, written by hand (the `grapheme_clusters` cases).
+        text = "".join(clusters)
     if any("\ud800" <= c <= "\udfff" for c in text):
         raise ValueError(f"{group}/{case['name']}: the reference cannot take a lone surrogate")
     font_ref = {"path": get("font")["path"], "face": get("font").get("face", 0)}
@@ -223,6 +277,11 @@ def render(hb, group: str, spec: dict, case: dict, versions: dict) -> dict[str, 
         requires.append("shape-" + case["script_mode"] + "-script")
         if case["script_mode"] == "inferred":
             args["script"] = None
+    if clusters is not None:
+        args["cluster_level"] = "grapheme"
+        requires.append("shape-grapheme-clusters")
+    if has_ranges(args["features"]):
+        requires.append("shape-feature-ranges")
     if case.get("origins"):
         args["origins"] = True
         requires.append("shape-origins")
@@ -245,7 +304,14 @@ def render(hb, group: str, spec: dict, case: dict, versions: dict) -> dict[str, 
         placeholders = {f'"@@RUN{i}@@"': '{"script": ' + json.dumps(r["script"]) + ', "glyphs": ' + glyph_lines(r["glyphs"]) + "}"
                         for i, r in enumerate(shaped)}
     else:
-        glyphs = shape(hb, text, font_ref, args)
+        if clusters is not None:
+            starts, at = [], 0
+            for cl in clusters:
+                starts.append(at)
+                at += len(cl)
+            glyphs = shape(hb, text, font_ref, dict(args, _graphemes=starts))
+        else:
+            glyphs = shape(hb, text, font_ref, args)
         if get("witness") == "instancer":
             witness = check_instancer_witness(hb, f"{group}/{case['name']}", text, font_ref, args, glyphs)
         expect = {"glyphs": "@@GLYPHS@@"}

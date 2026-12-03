@@ -20,3 +20,5 @@ The `Noto*` files are subsets of Noto fonts (OFL 1.1), taken unchanged from onef
 `derived/` holds copies of `NotoSans-Subset-Regular.ttf` with one fact changed (style bits, name records, an empty table, no `OS/2` table) and a WOFF2 copy, for the `parse` suite's identity cases. Each is listed in `SOURCE.md`, made by `tools/record/identity.py`, and keeps the font's licence (SIL OFL 1.1; the original has no Reserved Font Name).
 
 `robust/` holds the fonts of the robustness cases: hostile `GSUB`, `GPOS` and `GDEF` tables, outline-limit fonts and wide variable fonts. The `variable-*` files are byte edits of `NotoSans-Variable-Subset.ttf` and keep its OFL licence. The others are our own synthetic designs (squares for letters, tables assembled byte by byte by `tools/record/robust.py`) with no upstream font in them; they are dedicated to the public domain under CC0 1.0 (`robust/CC0.txt`). They are not usable fonts for text.
+
+`colour/` holds a subset of Noto Color Emoji (bitmap glyphs only, no outlines) for the `fallback` suite's emoji presentation cases. It is not a `parse` subject.

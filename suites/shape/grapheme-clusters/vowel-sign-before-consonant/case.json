@@ -1,0 +1,47 @@
+{
+ "id": "harfbuzz:shape/grapheme-clusters/vowel-sign-before-consonant",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#GB9c",
+  "docs/ops-shape.md"
+ ],
+ "tags": [
+  "grapheme-clusters"
+ ],
+ "requires": [
+  "shape-grapheme-clusters"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0",
+  "note": "no conjunct: both clusters equal HarfBuzz's"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansDevanagari-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Deva",
+   "language": null,
+   "features": [],
+   "cluster_level": "grapheme"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 479, "cluster": 0, "ax": 259, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 54, "cluster": 0, "ax": 768, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 69, "cluster": 2, "ax": 570, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 31, "cluster": 2, "ax": 259, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "harfbuzz:shape/grapheme-clusters/bengali-conjunct",
+ "suite": "shape",
+ "origin": "harfbuzz",
+ "refs": [
+  "https://www.unicode.org/reports/tr29/#GB9c",
+  "docs/ops-shape.md"
+ ],
+ "tags": [
+  "grapheme-clusters"
+ ],
+ "requires": [
+  "shape-grapheme-clusters"
+ ],
+ "provenance": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ },
+ "operation": {
+  "type": "shape",
+  "text": {
+   "file": "text.txt"
+  },
+  "fonts": [
+   {
+    "path": "NotoSansBengali-Subset-Regular.ttf",
+    "face": 0
+   }
+  ],
+  "args": {
+   "direction": "ltr",
+   "script": "Beng",
+   "language": null,
+   "features": [],
+   "cluster_level": "grapheme"
+  }
+ },
+ "expect": {
+  "glyphs": [
+   {"gid": 106, "cluster": 0, "ax": 859, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 58, "cluster": 3, "ax": 266, "ay": 0, "dx": 0, "dy": 0},
+   {"gid": 42, "cluster": 3, "ax": 602, "ay": 0, "dx": 0, "dy": 0}
+  ]
+ }
+}
