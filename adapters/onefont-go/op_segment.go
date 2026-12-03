@@ -7,9 +7,10 @@ func init() { register("segment", opSegment) }
 // opSegment finds line, grapheme, word and sentence boundaries (docs/ops-segment.md).
 func opSegment(req *request) ([]byte, error) {
 	var args struct {
-		Kind      string `json:"kind"`
-		Mandatory bool   `json:"mandatory"`
-		After     *int   `json:"after"`
+		Kind       string `json:"kind"`
+		Mandatory  bool   `json:"mandatory"`
+		Dictionary bool   `json:"dictionary"`
+		After      *int   `json:"after"`
 	}
 	if err := req.decodeArgs(&args); err != nil {
 		return nil, err
@@ -18,7 +19,8 @@ func opSegment(req *request) ([]byte, error) {
 	if hasSurrogate(cps) {
 		return nil, unsupported("surrogate code points are not valid UTF-8")
 	}
-	var s onefont.Segmenter
+	// Cases ask for dictionary line breaking explicitly; the conformance files describe the rules alone.
+	s := onefont.Segmenter{NoDictionary: !args.Dictionary}
 
 	// The library walks the string in bytes and lists the boundaries after 0; the case's
 	// positions are code points and its lists start at 0.
