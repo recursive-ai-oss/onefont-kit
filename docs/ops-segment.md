@@ -15,6 +15,7 @@ Where a text breaks: line break opportunities (UAX #14) and grapheme cluster, wo
 | `kind` | `line`: UAX #14 line break opportunities, default rules, no tailoring. `grapheme`: UAX #29 section 3, extended grapheme clusters. `word`: UAX #29 section 4, rules WB1 to WB999. `sentence`: UAX #29 section 5, rules SB1 to SB998. |
 | `after` | Optional, `word` and `sentence`: ask for the next break after this index instead of the list. The index is a break of the text (`0`, `n` or a position in `breaks`); the answer for any other index is not specified and not tested. |
 | `mandatory` | Optional, `line` only, `true` to ask which breaks are mandatory (see below). Absent means not asked. |
+| `dictionary` | Optional, `line` only. `true` asks for dictionary line breaking: besides the rules of UAX #14, a break between the words of a run of Thai, Lao, Khmer or Burmese letters (class SA, which the annex leaves to a dictionary under LB1). Absent or `false` is the rules alone, which is what every Unicode conformance case asks for. |
 
 The default rules are meant exactly: no locale tailoring, no abbreviation list for sentences, and the
 Unicode release the vendored test files carry (17.0.0). A library on an older or newer Unicode release
@@ -88,3 +89,10 @@ the one integer is compared.
 case for each hard break of rules LB4 and LB5 (BK as U+000B, U+000C, U+2028 and U+2029, CR, LF, CR LF, NL as
 U+0085), for the end of a text that ends with one and one that does not, for a space before one, and for runs
 of them.
+
+`suites/segment/own/line-dictionary/` holds the dictionary cases (`dictionary: true`): short sentences in Thai, Lao, Khmer
+and Burmese, written for the kit. Their expectations are the line break opportunities of Chrome for Testing 156.0.8078.47
+used as a black box (a container of zero width, a break wherever a code point starts a new line), recorded by
+`tools/record/linedict.py` and compared as whole lists like every other case. A browser finds the words with ICU's
+dictionaries and its own method of choosing among the segmentations, which the annex does not specify, so a library with other
+word lists or another method may differ on ambiguous compounds; those are recorded deviations, not a defect of the cases.

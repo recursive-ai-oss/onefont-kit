@@ -20,6 +20,11 @@ beside it with the URL, the release and the SHA-256 of every file; a kit self-te
   HarfBuzz 15.0.0 (`uharfbuzz` 0.57.0, a prebuilt wheel) nominal-glyph lookups, applied by
   `tools/record/fallback.py` to `suites/fallback/recipe.json` (`docs/ops-fallback.md`).
 
+- `suites/segment/own/line-dictionary/`: sentences in Thai, Lao, Khmer and Burmese written for the kit (CC0). Expectations recorded from
+  Chrome for Testing 156.0.8078.47 (linux64, sha256 `e6c94490f0b6b337225aeb2d2a5034858516b7017356980ba94f5176d8774a50`)
+  as a black box by `tools/record/linedict.py`: the line break opportunities of each text laid out at zero width with default
+  line breaking. `docs/ops-segment.md` (`dictionary`).
+
 ## Unicode data files
 
 Files from the Unicode Character Database (every `.txt` under `suites/*/unicode/`) are

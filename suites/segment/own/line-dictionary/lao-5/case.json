@@ -1,0 +1,39 @@
+{
+ "id": "own:segment/line/dictionary/lao-5",
+ "suite": "segment",
+ "origin": "own",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB1",
+  "https://www.w3.org/TR/css-text-3/#line-breaking"
+ ],
+ "tags": [
+  "dictionary"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "a sentence written for the kit; the breaks are those of the browser's default line breaking, which finds words in SA-class runs with a dictionary",
+  "reference": "Google Chrome for Testing 156.0.8078.47, black box, container of zero width (tools/record/linedict.py)"
+ },
+ "operation": {
+  "type": "segment",
+  "text": "ຮ້ານອາຫານແຫ່ງນີ້ເປີດທຸກມື້ ແຕ່ເຊົ້າຈົນຮອດແລງ",
+  "args": {
+   "kind": "line",
+   "dictionary": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   4,
+   9,
+   13,
+   16,
+   20,
+   27,
+   35,
+   38,
+   41,
+   44
+  ]
+ }
+}

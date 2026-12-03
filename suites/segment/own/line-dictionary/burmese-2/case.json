@@ -1,0 +1,39 @@
+{
+ "id": "own:segment/line/dictionary/burmese-2",
+ "suite": "segment",
+ "origin": "own",
+ "refs": [
+  "https://www.unicode.org/reports/tr14/#LB1",
+  "https://www.w3.org/TR/css-text-3/#line-breaking"
+ ],
+ "tags": [
+  "dictionary"
+ ],
+ "requires": [],
+ "provenance": {
+  "note": "a sentence written for the kit; the breaks are those of the browser's default line breaking, which finds words in SA-class runs with a dictionary",
+  "reference": "Google Chrome for Testing 156.0.8078.47, black box, container of zero width (tools/record/linedict.py)"
+ },
+ "operation": {
+  "type": "segment",
+  "text": "ဒီနေ့ရာသီဥတုကောင်းလို့ ပန်းခြံမှာ လမ်းလျှောက်ကြမယ်",
+  "args": {
+   "kind": "line",
+   "dictionary": true
+  }
+ },
+ "expect": {
+  "breaks": [
+   2,
+   5,
+   12,
+   18,
+   23,
+   30,
+   34,
+   45,
+   47,
+   50
+  ]
+ }
+}
